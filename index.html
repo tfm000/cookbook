@@ -14,7 +14,7 @@
 <style>
 @font-face{font-family:Mona;font-weight:200 900;font-stretch:75% 125%;font-display:swap;src:url(fonts/mona-sans-latin-ext.woff2) format("woff2");unicode-range:U+0100-0130,U+0132-0137,U+0139-0148,U+014A-014D,U+0150-0151,U+0154-017E,U+0192,U+0218-021B,U+0237,U+02C7,U+02DD,U+1E80-1E85,U+1E9E,U+20BA,U+20BF,U+2113}
 @font-face{font-family:Mona;font-weight:200 900;font-stretch:75% 125%;font-display:swap;src:url(fonts/mona-sans-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02C6,U+02DA,U+02DC,U+0300-0304,U+0308-0309,U+0323,U+1EA0-1EA1,U+1EA4-1EAD,U+1EB8-1EB9,U+1EBE-1EC7,U+1ECC-1ECD,U+1ED0-1ED9,U+2013-2014,U+2018-201A,U+201C-201E,U+2022,U+2026,U+2039-203A,U+2044,U+20AC,U+2122,U+2191,U+2193,U+2212}
-/* Bottle green acts, yolk is only ever a timer, tomato is only ever a finished timer. --table is the backdrop of the photographs, so that they run into the page. --tint, for the step being cooked, comes from the dish: --h and --c are the hue and strength of its colour. */
+/* Bottle green acts, yolk is only ever a timer, tomato is only ever a finished timer. --table is the backdrop of the photographs, so that they run into the page, and of the banner. --tint, for the step being cooked, comes from the dish: --h and --c are the hue and strength of its colour. */
 :root{color-scheme:light dark;--bg:#fff;--ink:#14231f;--soft:#4c5f58;--line:#d8e1dd;--wash:#f0f4f2;--go:#0f4a3c;--ongo:#fff;--timer:#ffc72e;--ontimer:#14231f;--ring:#c2301b;--onring:#fff;--table:#f4e7dc;--tint:oklch(.94 calc(.055*var(--c,1)) var(--h,85));--side:max(20px,4vw,env(safe-area-inset-left),env(safe-area-inset-right))}
 @media screen and (prefers-color-scheme:dark){:root{--bg:#0e1816;--ink:#e9f1ee;--soft:#a6b8b1;--line:#2c3d38;--wash:#17241f;--go:#9fe0c8;--ongo:#0b2a22;--ring:#ff8468;--onring:#14231f;--table:#1b2623;--tint:oklch(.33 calc(.06*var(--c,1)) var(--h,85))}}
 #kitchen,#plan{--tint:oklch(.94 calc(.055*var(--c,1)) var(--h,85))}
@@ -42,16 +42,16 @@ label:has(input:checked)>span,label:has(input:checked)>span *{color:var(--soft);
 label small{display:block;color:var(--soft);font-size:15px}
 
 /* library */
-.top{display:grid;gap:18px;padding-block:clamp(22px,3vw,40px) clamp(10px,1.4vw,18px)}
+.top{display:grid;gap:18px;max-width:none;padding:clamp(22px,3vw,40px) calc(max(0px,(100% - 1320px)/2) + var(--side)) clamp(20px,2.4vw,34px);background:var(--table)}
 .top h1{white-space:nowrap;font-size:clamp(30px,13vw,46px);font-weight:850;font-stretch:125%;letter-spacing:-.035em;line-height:.9;margin-left:-.05em}
 @media(min-width:660px){.top h1{font-size:clamp(46px,7vw,88px)}}
 .find{display:flex;gap:10px}.find svg{flex:none}
 .seek{flex:1;max-width:460px;position:relative;display:grid;align-items:center}.seek svg{position:absolute;left:18px;pointer-events:none}
 #search{width:100%;min-height:52px;border:2px solid var(--ink);border-radius:99px;background:var(--bg);padding:8px 16px 8px 48px}#search::placeholder{color:var(--soft);opacity:1}
 .find button{min-height:52px}
-#tags{display:grid;gap:14px;background:var(--wash);border-radius:24px;padding:20px}
+#tags{display:grid;gap:14px;background:var(--bg);border-radius:24px;padding:20px}
 #tags div{display:flex;flex-wrap:wrap;gap:8px;align-items:center}#tags span{flex:0 0 100%;font-weight:650}
-#tags button{background:var(--bg)}#tags [aria-pressed=true],#filter[aria-expanded=true]{background:var(--ink);color:var(--bg)}
+#filter{background:var(--bg)}#tags [aria-pressed=true],#filter[aria-expanded=true]{background:var(--ink);color:var(--bg)}
 #tags [data-key=contains][aria-pressed=true]{text-decoration:line-through}
 nav{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--line)}
 #jump{display:flex;gap:4px;overflow-x:auto;padding-block:8px;scrollbar-width:none}nav:has(#jump:empty){display:none}
@@ -167,7 +167,7 @@ dialog header{display:flex;justify-content:space-between;align-items:center;gap:
   .head :is(img,svg){position:absolute;right:0;top:0;height:100%;width:auto;margin:0}
   /* short sections share a row and fill it, three or four cards across */
   #shelf{display:flex;flex-wrap:wrap}#shelf section{--w:min(var(--n),4);flex:var(--w) 0 calc((100% + 24px)/4*var(--w) - 24.1px);max-width:calc(454px*var(--w) - 24px)}.shelf{grid-template-columns:repeat(min(var(--n),4),minmax(0,1fr))}
-  #where .in{padding-block:8px}#where button{flex:none;flex-direction:row;gap:8px;padding:9px 16px;border-radius:0}#where [data-to=shop]{display:none}#where .button{display:inline-flex;margin-left:auto}.top{grid-template-columns:minmax(max-content,1fr) minmax(0,440px);align-items:center}#tags{grid-column:1/-1}h2{font-size:28px}#where button:nth-of-type(2){margin-left:calc(340px + clamp(32px,4vw,64px) - 16px)}
+  #where .in{padding-block:8px}#where button{flex:none;flex-direction:row;gap:8px;padding:9px 16px;border-radius:0}#where [data-to=shop]{display:none}#where .button{display:inline-flex;margin-left:auto}.top{grid-template-columns:minmax(0,1fr) 440px;align-items:center}#tags{grid-column:1/-1}h2{font-size:28px}#where button:nth-of-type(2){margin-left:calc(340px + clamp(32px,4vw,64px) - 16px)}
   #start{display:none!important}
   .page{display:grid;grid-template-columns:340px minmax(0,1fr);column-gap:clamp(32px,4vw,64px);align-items:start}
   #shop{position:sticky;top:62px;max-height:calc(100dvh - 62px - var(--foot,0px));overflow-y:auto;padding-right:10px;margin-right:-10px;scrollbar-width:thin}
