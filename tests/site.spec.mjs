@@ -80,6 +80,27 @@ test('the page has an icon for tabs and for the home screen', async ({page}) => 
   expect(icons[2][2]).toBe(180);
 });
 
+test('the title of the site stays on one line and clear of the search box', async ({page}) => {
+  const many = Array.from({length: 40}, (_, n) => `Tag number ${n}`);
+  await open(page, '', {curry: copy({tags: tags(['India'], [], many)})});
+  await page.getByRole('button', {name: 'Filter'}).click();
+  for (const width of [280, 320, 390, 660, 1000, 1440]) {
+    await page.setViewportSize({width, height: 800});
+    for (const part of ['.find', '#tags']) {
+      const box = await page.locator(part).boundingBox();
+      expect(box.x + box.width).toBeLessThanOrEqual(width);
+    }
+    const {lines, clear} = await page.locator('.top h1').evaluate(h1 => {
+      const text = document.createRange();
+      text.selectNodeContents(h1);
+      const a = text.getBoundingClientRect(), b = document.querySelector('.find').getBoundingClientRect();
+      return {lines: new Set([...text.getClientRects()].map(r => Math.round(r.top))).size, clear: a.right <= b.left || a.bottom <= b.top + 8};
+    });
+    expect({width, lines, clear}).toEqual({width, lines: 1, clear: true});
+    expect(await fits(page)).toBe(true);
+  }
+});
+
 test('sections are in order and recipes are A to Z', async ({page}) => {
   await open(page);
   expect(await page.locator('#shelf h2').allInnerTexts()).toEqual(['Lunches', 'Dinners', 'Desserts', 'Drinks']);
