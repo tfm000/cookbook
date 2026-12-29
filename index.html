@@ -236,7 +236,7 @@ const naming=(ing,unit,n)=>unit===''&&n>1?ing.plural||ing.name:ing.name;
 const phrase=(ing,p,k,whole)=>{const a=measure(p.qty,p.unit,k,whole);return [a.text,naming(ing,p.unit,a.n)].filter(Boolean).join(' ')};
 const mins=m=>{m=Math.round(m);const d=m>=2880?Math.floor(m/1440):0,h=Math.floor((m-d*1440)/60);
   return [d?`${d}\u00a0days`:'',h?`${h}\u00a0hr`:'',m%60||!m?`${m%60}\u00a0min`:''].filter(Boolean).join(' ')};
-const clock=s=>{s=Math.max(0,Math.ceil(s));const h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=String(s%60).padStart(2,'0');
+const clock=s=>{s=Math.max(0,Math.ceil(s));if(s>=172800)return `${Math.floor(s/86400)} d${s%86400>=3600?` ${Math.floor(s%86400/3600)} h`:''}`;const h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=String(s%60).padStart(2,'0');
   return h?`${h}:${String(m).padStart(2,'0')}:${x}`:`${m}:${x}`};
 const span=s=>[s>=60?mins(Math.floor(s/60)):'',s%60?`${s%60} sec`:''].filter(Boolean).join(' ');
 
@@ -529,14 +529,14 @@ const flip=t=>{if(t.end){t.left=left(t);t.end=0}else t.end=Date.now()+t.left*100
 const begin=b=>{const {timer:key,label,seconds}=b.dataset;if(!timers.some(t=>t.key===key))timers.push({key,label,end:Date.now()+seconds*1000,left:0,rang:0})};
 const press=b=>editTimers(()=>{const t=timers.find(t=>t.key===b.dataset.timer);
   if(!t)begin(b);else if(t.rang)timers=timers.filter(x=>x!==t);else flip(t)});
-let lock=null,asking=false;
-const busy=()=>document.body.classList.contains('cooking')||timers.some(t=>t.rang?Date.now()-t.rang<300000:t.end);
-const awake=async()=>{ /* keep the screen on in the cooking view, while a timer runs, and for 5 minutes after, so that its alarm can sound */
+let lock=null,asking=false,wasBusy=false;
+const busy=()=>document.body.classList.contains('cooking')||timers.some(t=>t.rang?Date.now()-t.rang<300000:t.end&&left(t)<7200);
+const awake=async()=>{ /* keep the screen on in the cooking view, in the last 2 hours of a timer, and for 5 minutes after, so that its alarm can sound */
   if(!busy()){lock?.release().catch(()=>{});lock=null;return}
   if(lock&&!lock.released||asking||document.hidden||!navigator.wakeLock)return;
   asking=true;try{lock=await navigator.wakeLock.request('screen')}catch{}asking=false;if(!busy())awake()};
 const from=t=>{const id=t.key.split('/')[0];return known(id)&&id!==here()?String(known(id).title??id):''};
-const ready=t=>t.end&&left(t)>1800?`Ready at ${new Date(t.end).toLocaleString([],{...(left(t)>86400?{weekday:'short'}:{}),hour:'2-digit',minute:'2-digit'})}`:'';
+const ready=t=>t.end&&left(t)>1800?`Ready at ${new Date(t.end).toLocaleString([],{...(left(t)>86400?{weekday:'short',day:'numeric',month:'short'}:{}),hour:'2-digit',minute:'2-digit'})}`:'';
 const order=()=>[...timers].sort((a,b)=>(b.rang>0)-(a.rang>0)||a.rang-b.rang||left(a)-left(b));
 const dockDraw=()=>{awake();
   const dock=$('dock'),at=dock.contains(document.activeElement)?document.activeElement:null,row=at?.closest('[data-key]'),n=[...dock.children].indexOf(row);
@@ -589,7 +589,7 @@ const beat=()=>{
   if(timers.some(due)){nextBeep=0;if($('plan').open)$('plan').close();if($('timer').open&&!timers.some(t=>due(t)&&t.key===timerKey))$('timer').close(); /* so that Dismiss can be reached */
     editTimers(()=>{for(const t of timers.filter(due)){t.rang=Date.now();$('say').textContent=`Timer done: ${[t.label,from(t)].filter(Boolean).join(', ')}`;try{navigator.vibrate?.([300,150,300])}catch{}}})}
   else paint();
-  if(lock&&!busy())awake();
+  if(wasBusy!==busy()){wasBusy=busy();awake()}
   const ring=Date.now()<testing||timers.some(t=>t.rang&&Date.now()-t.rang<120000);speak(ring);
   if(ring&&Date.now()>=nextBeep){nextBeep=Date.now()+1500;beep()}};
 setInterval(beat,250);document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh();beat()});

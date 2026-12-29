@@ -1,0 +1,246 @@
+{
+  "schema": 1,
+  "title": "Orange and spice rum nastoyka",
+  "summary": "Golden rum infused for two days with orange zest, vanilla, cinnamon and clove, then rounded off with honey.",
+  "source": "The Cookie Rookie, SheKnows and Edible Oklahoma City",
+  "section": "drinks",
+  "tags": {
+    "cuisine": [
+      "Russia"
+    ],
+    "contains": [
+      "alcohol"
+    ],
+    "other": [
+      "Make ahead",
+      "Nastoyka",
+      "Vegetarian"
+    ]
+  },
+  "servings": 14,
+  "makes": {
+    "qty": 700,
+    "name": "ml"
+  },
+  "time": {
+    "active": 20,
+    "total": 7220
+  },
+  "art": {
+    "vessel": "glass",
+    "base": "#b5651d",
+    "bits": [
+      {
+        "shape": "strip",
+        "color": "#f08a24"
+      },
+      {
+        "shape": "strip",
+        "color": "#6b3a1e"
+      },
+      {
+        "shape": "dot",
+        "color": "#3b2314"
+      }
+    ]
+  },
+  "equipment": [
+    "1 litre glass jar with a tight lid",
+    "Vegetable peeler",
+    "Fine sieve",
+    "Muslin or coffee filters",
+    "Funnel",
+    "1 litre bottle with a tight lid"
+  ],
+  "ingredients": [
+    {
+      "id": "orange",
+      "name": "unwaxed orange",
+      "qty": 1,
+      "unit": "",
+      "group": "Fruit and vegetables",
+      "plural": "unwaxed oranges"
+    },
+    {
+      "id": "vanilla",
+      "name": "vanilla pod",
+      "qty": 0.5,
+      "unit": "",
+      "group": "Baking",
+      "plural": "vanilla pods"
+    },
+    {
+      "id": "honey",
+      "name": "runny honey",
+      "qty": 2,
+      "unit": "tbsp",
+      "group": "Baking"
+    },
+    {
+      "id": "cinnamon",
+      "name": "cinnamon",
+      "qty": 1,
+      "unit": "stick",
+      "group": "Spices"
+    },
+    {
+      "id": "cloves",
+      "name": "whole cloves",
+      "qty": 3,
+      "unit": "",
+      "group": "Spices",
+      "plural": "whole cloves"
+    },
+    {
+      "id": "allspice",
+      "name": "allspice berry",
+      "qty": 3,
+      "unit": "",
+      "group": "Spices",
+      "plural": "allspice berries"
+    },
+    {
+      "id": "rum",
+      "name": "golden rum, 40%",
+      "qty": 700,
+      "unit": "ml",
+      "group": "Drinks",
+      "pack": {
+        "qty": 70,
+        "unit": "cl",
+        "name": "bottle"
+      },
+      "note": "Plain aged rum, not one sold as spiced"
+    }
+  ],
+  "stages": [
+    {
+      "id": "infuse",
+      "name": "Infuse",
+      "when": "5 days before serving",
+      "prep": [
+        {
+          "id": "clean-jar",
+          "task": "Wash the jar and its lid in hot soapy water, rinse well and dry completely"
+        },
+        {
+          "id": "orange-zest",
+          "ingredient": "orange",
+          "qty": 1,
+          "unit": "",
+          "form": "zest only, peeled in wide strips with no white pith"
+        },
+        {
+          "id": "vanilla-split",
+          "ingredient": "vanilla",
+          "qty": 0.5,
+          "unit": "",
+          "form": "split lengthways"
+        },
+        {
+          "id": "cinnamon-all",
+          "ingredient": "cinnamon",
+          "qty": 1,
+          "unit": "stick",
+          "form": "whole"
+        },
+        {
+          "id": "cloves-all",
+          "ingredient": "cloves",
+          "qty": 3,
+          "unit": ""
+        },
+        {
+          "id": "allspice-all",
+          "ingredient": "allspice",
+          "qty": 3,
+          "unit": ""
+        },
+        {
+          "id": "rum-all",
+          "ingredient": "rum",
+          "qty": 700,
+          "unit": "ml"
+        }
+      ],
+      "steps": [
+        {
+          "id": "fill-jar",
+          "text": "Put {orange-zest}, {vanilla-split}, {cinnamon-all}, {cloves-all} and {allspice-all} in the jar. Pour in {rum-all}, close the lid and shake for a minute.",
+          "tip": "Scrape any white pith off the zest: it turns the rum bitter."
+        },
+        {
+          "id": "day-one",
+          "text": "Leave in a cool, dark place, then shake and taste.",
+          "timers": [
+            {
+              "label": "Rum nastoyka: first taste",
+              "seconds": 86400
+            }
+          ]
+        },
+        {
+          "id": "day-two",
+          "text": "Leave for a second day and taste again. Strain it as soon as you like it.",
+          "timers": [
+            {
+              "label": "Rum nastoyka: ready to strain",
+              "seconds": 86400
+            }
+          ],
+          "tip": "Clove and cinnamon take over quickly. If it is still too mild, taste it once a day from here."
+        }
+      ]
+    },
+    {
+      "id": "finish",
+      "name": "Strain and sweeten",
+      "when": "3 days before serving",
+      "prep": [
+        {
+          "id": "clean-bottle",
+          "task": "Wash the bottle, funnel, sieve and muslin in hot soapy water, rinse well and dry"
+        },
+        {
+          "id": "honey-first",
+          "ingredient": "honey",
+          "qty": 1,
+          "unit": "tbsp"
+        },
+        {
+          "id": "honey-more",
+          "ingredient": "honey",
+          "qty": 1,
+          "unit": "tbsp",
+          "form": "only if you like it sweeter"
+        }
+      ],
+      "steps": [
+        {
+          "id": "strain",
+          "text": "Strain through the sieve and muslin into a jug. Throw away the zest and spices, but keep the vanilla."
+        },
+        {
+          "id": "sweeten",
+          "text": "Stir in {honey-first} until it dissolves. Taste, and stir in {honey-more}."
+        },
+        {
+          "id": "rest",
+          "text": "Pour into the bottle with the vanilla, close it and leave it in a cool, dark place. Serve over ice or neat.",
+          "timers": [
+            {
+              "label": "Rum nastoyka: rested and ready",
+              "seconds": 259200
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "notes": [
+    "Yield and strength are calculated, not measured. It stays close to the strength of the rum, at roughly 38% alcohol.",
+    "Storage: keep it in a cool, dark place in a closed bottle. Best within 6 months. Take the vanilla out once it is strong enough.",
+    "Dark rum gives a heavier, more treacly drink, and white rum a lighter one.",
+    "The peeled orange keeps in the fridge for a day or two. Eat it, or squeeze it into the drink when serving."
+  ]
+}

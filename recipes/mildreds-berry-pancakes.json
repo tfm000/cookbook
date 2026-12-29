@@ -1,0 +1,523 @@
+{
+  "schema": 1,
+  "title": "Berries and cream pancakes, Mildreds style",
+  "summary": "Thick vegan buttermilk-style pancakes with warm forest berry compote, whipped Chantilly and vanilla maple cream.",
+  "section": "brunches",
+  "tags": {
+    "cuisine": [
+      "Britain"
+    ],
+    "contains": [
+      "gluten",
+      "soya"
+    ],
+    "other": [
+      "Pancakes",
+      "Vegan",
+      "Vegetarian",
+      "Dairy free",
+      "Make ahead"
+    ]
+  },
+  "servings": 2,
+  "makes": {
+    "qty": 6,
+    "name": "pancakes"
+  },
+  "time": {
+    "active": 45,
+    "total": 60
+  },
+  "source": "Home version of a dish served at Mildreds, London",
+  "art": {
+    "vessel": "plate",
+    "base": "#e2ab62",
+    "bits": [
+      {
+        "shape": "drizzle",
+        "color": "#7a1f45"
+      },
+      {
+        "shape": "dot",
+        "color": "#3b3f7d"
+      },
+      {
+        "shape": "dot",
+        "color": "#c22f4e"
+      },
+      {
+        "shape": "chunk",
+        "color": "#fff6e6"
+      }
+    ]
+  },
+  "equipment": [
+    "2 small saucepans",
+    "Large non-stick frying pan",
+    "Baking tray",
+    "Electric or balloon whisk"
+  ],
+  "notes": [
+    "Press listings of Mildreds' menu give the parts of this dish: buttermilk pancakes, forest berry compote, whipped Chantilly and vanilla maple cream. The amounts, the batter and the method are a home reconstruction, not Mildreds' own recipe.",
+    "The compote and maple cream keep for 2 days in the fridge, covered.",
+    "Best eaten straight away. Leftover pancakes keep for 2 days in the fridge, or freeze them. Reheat in a toaster until hot all the way through."
+  ],
+  "ingredients": [
+    {
+      "id": "berries",
+      "name": "frozen forest berries",
+      "qty": 300,
+      "unit": "g",
+      "group": "Frozen",
+      "note": "Such as blackberries, blueberries, raspberries and blackcurrants"
+    },
+    {
+      "id": "fresh-berries",
+      "name": "fresh mixed berries",
+      "qty": 80,
+      "unit": "g",
+      "group": "Fruit and vegetables",
+      "optional": true
+    },
+    {
+      "id": "flour",
+      "name": "plain flour",
+      "qty": 200,
+      "unit": "g",
+      "group": "Baking"
+    },
+    {
+      "id": "baking-powder",
+      "name": "baking powder",
+      "qty": 2,
+      "unit": "tsp",
+      "group": "Baking"
+    },
+    {
+      "id": "bicarb",
+      "name": "bicarbonate of soda",
+      "qty": 0.25,
+      "unit": "tsp",
+      "group": "Baking"
+    },
+    {
+      "id": "caster-sugar",
+      "name": "caster sugar",
+      "qty": 65,
+      "unit": "g",
+      "group": "Baking"
+    },
+    {
+      "id": "icing-sugar",
+      "name": "icing sugar",
+      "qty": 1,
+      "unit": "tbsp",
+      "group": "Baking"
+    },
+    {
+      "id": "cornflour",
+      "name": "cornflour",
+      "qty": 3,
+      "unit": "tsp",
+      "group": "Baking"
+    },
+    {
+      "id": "vanilla",
+      "name": "vanilla extract",
+      "qty": 2,
+      "unit": "tsp",
+      "group": "Baking"
+    },
+    {
+      "id": "salt",
+      "name": "fine salt",
+      "qty": null,
+      "unit": "tsp",
+      "group": "Baking"
+    },
+    {
+      "id": "lemon-juice",
+      "name": "lemon juice",
+      "qty": 5,
+      "unit": "tsp",
+      "group": "Fruit and vegetables",
+      "note": "1 lemon is enough"
+    },
+    {
+      "id": "soya-milk",
+      "name": "unsweetened soya milk",
+      "qty": 390,
+      "unit": "ml",
+      "group": "Plant-based chilled",
+      "note": "Soya thickens best with lemon juice. Other plant milks work but give a thinner batter"
+    },
+    {
+      "id": "vegan-butter",
+      "name": "vegan block butter",
+      "qty": 40,
+      "unit": "g",
+      "group": "Plant-based chilled"
+    },
+    {
+      "id": "cream",
+      "name": "plant-based double cream, for whipping",
+      "qty": 120,
+      "unit": "ml",
+      "group": "Plant-based chilled",
+      "pack": {
+        "qty": 250,
+        "unit": "ml",
+        "name": "carton"
+      },
+      "note": "The label must say it whips. If you avoid nuts, check it is not nut-based. If you have a milk allergy, check for 'may contain milk'"
+    },
+    {
+      "id": "maple",
+      "name": "maple syrup",
+      "qty": 2,
+      "unit": "tbsp",
+      "group": "Tins, jars and syrups"
+    },
+    {
+      "id": "oil",
+      "name": "sunflower oil",
+      "qty": null,
+      "unit": "tbsp",
+      "group": "Tins, jars and syrups"
+    },
+    {
+      "id": "water",
+      "name": "water",
+      "qty": 1,
+      "unit": "tbsp",
+      "group": "Tap",
+      "buy": false
+    }
+  ],
+  "stages": [
+    {
+      "id": "compote",
+      "name": "Forest berry compote",
+      "after": [],
+      "when": "Up to 2 days ahead, if you like",
+      "prep": [
+        {
+          "id": "berries-all",
+          "ingredient": "berries",
+          "qty": 300,
+          "unit": "g",
+          "form": "still frozen"
+        },
+        {
+          "id": "sugar-compote",
+          "ingredient": "caster-sugar",
+          "qty": 40,
+          "unit": "g"
+        },
+        {
+          "id": "lemon-compote",
+          "ingredient": "lemon-juice",
+          "qty": 2,
+          "unit": "tsp"
+        },
+        {
+          "id": "cornflour-compote",
+          "ingredient": "cornflour",
+          "qty": 1,
+          "unit": "tsp"
+        },
+        {
+          "id": "water-compote",
+          "ingredient": "water",
+          "qty": 1,
+          "unit": "tbsp",
+          "form": "cold"
+        }
+      ],
+      "steps": [
+        {
+          "id": "simmer",
+          "text": "Put {berries-all}, {sugar-compote} and {lemon-compote} in a saucepan over a medium heat. Once it bubbles, simmer, stirring gently so some berries stay whole.",
+          "until": "juicy",
+          "timers": [
+            {
+              "label": "Simmer the berries",
+              "seconds": 360
+            }
+          ]
+        },
+        {
+          "id": "thicken-compote",
+          "text": "Mix {cornflour-compote} with {water-compote}, stir it in and simmer, then take off the heat. It sets a little as it cools.",
+          "until": "glossy",
+          "timers": [
+            {
+              "label": "Thicken the compote",
+              "seconds": 60
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maple-cream",
+      "name": "Vanilla maple cream",
+      "after": [],
+      "when": "Up to 2 days ahead, if you like",
+      "prep": [
+        {
+          "id": "milk-sauce",
+          "ingredient": "soya-milk",
+          "qty": 150,
+          "unit": "ml"
+        },
+        {
+          "id": "cornflour-sauce",
+          "ingredient": "cornflour",
+          "qty": 2,
+          "unit": "tsp"
+        },
+        {
+          "id": "maple-sauce",
+          "ingredient": "maple",
+          "qty": 2,
+          "unit": "tbsp"
+        },
+        {
+          "id": "butter-sauce",
+          "ingredient": "vegan-butter",
+          "qty": 10,
+          "unit": "g"
+        },
+        {
+          "id": "vanilla-sauce",
+          "ingredient": "vanilla",
+          "qty": 0.5,
+          "unit": "tsp"
+        },
+        {
+          "id": "salt-sauce",
+          "ingredient": "salt",
+          "qty": null,
+          "unit": "tsp"
+        }
+      ],
+      "steps": [
+        {
+          "id": "slake",
+          "text": "Off the heat, whisk {cornflour-sauce} into {milk-sauce} in a small saucepan until there are no lumps. Whisk in {maple-sauce}."
+        },
+        {
+          "id": "thicken",
+          "text": "Bring to a simmer over a medium heat, whisking all the time, then simmer gently.",
+          "until": "it coats the back of a spoon",
+          "timers": [
+            {
+              "label": "Simmer the maple cream",
+              "seconds": 60
+            }
+          ]
+        },
+        {
+          "id": "finish-sauce",
+          "text": "Off the heat, whisk in {butter-sauce}, {vanilla-sauce} and {salt-sauce}. Press baking paper onto the surface to stop a skin forming.",
+          "tip": "It thickens as it cools. Loosen it with a splash of soya milk if it will not pour."
+        }
+      ]
+    },
+    {
+      "id": "chantilly",
+      "name": "Whipped Chantilly",
+      "after": [],
+      "prep": [
+        {
+          "id": "cream-whip",
+          "ingredient": "cream",
+          "qty": 120,
+          "unit": "ml",
+          "form": "fridge-cold"
+        },
+        {
+          "id": "icing-whip",
+          "ingredient": "icing-sugar",
+          "qty": 1,
+          "unit": "tbsp",
+          "form": "sifted"
+        },
+        {
+          "id": "vanilla-whip",
+          "ingredient": "vanilla",
+          "qty": 0.5,
+          "unit": "tsp"
+        }
+      ],
+      "steps": [
+        {
+          "id": "whip",
+          "text": "Whisk {cream-whip} with {icing-whip} and {vanilla-whip} to soft peaks. Keep it in the fridge until you serve."
+        }
+      ]
+    },
+    {
+      "id": "pancakes",
+      "name": "Pancakes",
+      "after": [],
+      "prep": [
+        {
+          "id": "warm-oven",
+          "task": "Heat the oven to 100 °C, 80 °C fan, gas mark ¼, with a baking tray inside, to keep the pancakes warm"
+        },
+        {
+          "id": "milk-batter",
+          "ingredient": "soya-milk",
+          "qty": 240,
+          "unit": "ml",
+          "form": "at room temperature"
+        },
+        {
+          "id": "lemon-batter",
+          "ingredient": "lemon-juice",
+          "qty": 3,
+          "unit": "tsp"
+        },
+        {
+          "id": "flour-batter",
+          "ingredient": "flour",
+          "qty": 200,
+          "unit": "g"
+        },
+        {
+          "id": "sugar-batter",
+          "ingredient": "caster-sugar",
+          "qty": 25,
+          "unit": "g"
+        },
+        {
+          "id": "powder-batter",
+          "ingredient": "baking-powder",
+          "qty": 2,
+          "unit": "tsp"
+        },
+        {
+          "id": "bicarb-batter",
+          "ingredient": "bicarb",
+          "qty": 0.25,
+          "unit": "tsp"
+        },
+        {
+          "id": "salt-batter",
+          "ingredient": "salt",
+          "qty": null,
+          "unit": "tsp",
+          "form": "a good pinch"
+        },
+        {
+          "id": "butter-batter",
+          "ingredient": "vegan-butter",
+          "qty": 30,
+          "unit": "g",
+          "form": "melted and cooled slightly"
+        },
+        {
+          "id": "vanilla-batter",
+          "ingredient": "vanilla",
+          "qty": 1,
+          "unit": "tsp"
+        },
+        {
+          "id": "oil-fry",
+          "ingredient": "oil",
+          "qty": null,
+          "unit": "tbsp",
+          "form": "for the pan"
+        }
+      ],
+      "steps": [
+        {
+          "id": "curdle",
+          "text": "Stir {lemon-batter} into {milk-batter} and leave to thicken. This stands in for buttermilk.",
+          "timers": [
+            {
+              "label": "Thicken the soya milk",
+              "seconds": 300
+            }
+          ]
+        },
+        {
+          "id": "dry",
+          "text": "In a large bowl, whisk {flour-batter}, {sugar-batter}, {powder-batter}, {bicarb-batter} and {salt-batter}."
+        },
+        {
+          "id": "combine",
+          "text": "Whisk {butter-batter} and {vanilla-batter} into the thickened milk. Pour it into the dry mix and fold until you see no dry flour, then stop. It should be thick, with small lumps.",
+          "tip": "Beating out the lumps makes the pancakes tough."
+        },
+        {
+          "id": "rest",
+          "text": "Leave the batter to rest. Do not stir it again.",
+          "timers": [
+            {
+              "label": "Rest the batter",
+              "seconds": 600
+            }
+          ]
+        },
+        {
+          "id": "first-side",
+          "text": "Set a large non-stick frying pan over a medium-low heat and wipe it with a little of the {oil-fry}. Drop in small ladlefuls of batter, 2 or 3 at a time, and nudge each into a round about 11 cm across. Cook the first side without moving them.",
+          "until": "bubbles burst on top and the edges look set",
+          "timers": [
+            {
+              "label": "Pancakes, first side",
+              "seconds": 150
+            }
+          ]
+        },
+        {
+          "id": "second-side",
+          "text": "Flip and cook the other side.",
+          "until": "golden, risen and springy, with no wet batter in the middle",
+          "timers": [
+            {
+              "label": "Pancakes, second side",
+              "seconds": 120
+            }
+          ]
+        },
+        {
+          "id": "repeat",
+          "text": "Move them to the warm oven in a single layer and cook the rest in the same way, wiping the pan with more oil each time."
+        }
+      ]
+    },
+    {
+      "id": "serve",
+      "name": "Stack and serve",
+      "after": [
+        "compote",
+        "maple-cream",
+        "chantilly",
+        "pancakes"
+      ],
+      "prep": [
+        {
+          "id": "fresh-top",
+          "ingredient": "fresh-berries",
+          "qty": 80,
+          "unit": "g",
+          "form": "rinsed and dried"
+        }
+      ],
+      "steps": [
+        {
+          "id": "warm",
+          "text": "Warm the compote and the maple cream gently, without boiling."
+        },
+        {
+          "id": "stack",
+          "text": "Stack the pancakes on warm plates with compote between the layers and over the top. Add a spoonful of Chantilly and {fresh-top}. Pour the maple cream over, or serve it on the side."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,175 @@
+{
+  "schema": 1,
+  "title": "Rich Cadbury hot chocolate",
+  "summary": "Made on the hob: lump-free and frothy, with half-melted marshmallows.",
+  "section": "drinks",
+  "tags": {
+    "cuisine": [
+      "Britain"
+    ],
+    "contains": [
+      "meat",
+      "milk",
+      "pork"
+    ],
+    "other": [
+      "Chocolate",
+      "Hot drinks",
+      "Quick"
+    ]
+  },
+  "servings": 1,
+  "makes": {
+    "qty": 1,
+    "name": "mug"
+  },
+  "time": {
+    "active": 7,
+    "total": 8
+  },
+  "art": {
+    "vessel": "glass",
+    "base": "#6b3a22",
+    "bits": [
+      {
+        "shape": "chunk",
+        "color": "#fff6ee"
+      },
+      {
+        "shape": "dot",
+        "color": "#f6c9d3"
+      }
+    ]
+  },
+  "equipment": [
+    "Small saucepan",
+    "Whisk or milk frother",
+    "Mug"
+  ],
+  "ingredients": [
+    {
+      "id": "milk",
+      "name": "whole milk",
+      "qty": 250,
+      "unit": "ml",
+      "group": "Dairy"
+    },
+    {
+      "id": "chocolate",
+      "name": "Cadbury Drinking Chocolate",
+      "qty": 24,
+      "unit": "g",
+      "group": "Hot drinks",
+      "not_contains": [
+        "soya"
+      ],
+      "note": "About 4 heaped teaspoons, at roughly 6 g each. The tin says it may contain milk."
+    },
+    {
+      "id": "salt",
+      "name": "fine salt",
+      "qty": 1,
+      "unit": "pinch",
+      "group": "Store cupboard",
+      "note": "A tiny pinch."
+    },
+    {
+      "id": "marshmallows",
+      "name": "mini marshmallow",
+      "plural": "mini marshmallows",
+      "qty": 8,
+      "unit": "",
+      "group": "Baking",
+      "note": "Or 2 to 3 large ones. Most are set with pork gelatine; check the pack, or buy vegetarian ones."
+    }
+  ],
+  "stages": [
+    {
+      "id": "make",
+      "name": "Make the hot chocolate",
+      "prep": [
+        {
+          "id": "chocolate-paste",
+          "ingredient": "chocolate",
+          "qty": 24,
+          "unit": "g"
+        },
+        {
+          "id": "salt-paste",
+          "ingredient": "salt",
+          "qty": 1,
+          "unit": "pinch"
+        },
+        {
+          "id": "milk-paste",
+          "ingredient": "milk",
+          "qty": 2,
+          "unit": "tbsp",
+          "form": "for the paste"
+        },
+        {
+          "id": "milk-rest",
+          "ingredient": "milk",
+          "qty": 220,
+          "unit": "ml",
+          "form": "the rest"
+        }
+      ],
+      "steps": [
+        {
+          "id": "paste",
+          "text": "Put {chocolate-paste} and {salt-paste} in a small saucepan. Add {milk-paste} and stir into a smooth, glossy paste with no dry pockets."
+        },
+        {
+          "id": "heat",
+          "text": "Add {milk-rest}. Heat on medium-low, whisking constantly. Do not let it boil.",
+          "until": "steaming with small bubbles at the edge, about 65 to 70 °C",
+          "timers": [
+            {
+              "label": "Heat the hot chocolate",
+              "seconds": 270
+            }
+          ]
+        },
+        {
+          "id": "froth",
+          "text": "Take it off the heat and whisk hard, or use a milk frother, to get a light foam on top.",
+          "timers": [
+            {
+              "label": "Froth the hot chocolate",
+              "seconds": 30
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "top",
+      "name": "Top and rest",
+      "prep": [
+        {
+          "id": "marshmallows-top",
+          "ingredient": "marshmallows",
+          "qty": 8,
+          "unit": ""
+        }
+      ],
+      "steps": [
+        {
+          "id": "rest",
+          "text": "Pour into a mug, add {marshmallows-top} and wait for them to start melting into the foam before drinking.",
+          "timers": [
+            {
+              "label": "Let the marshmallows melt",
+              "seconds": 60
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "notes": [
+    "For a noticeably richer drink, use 28 to 30 g of drinking chocolate per mug.",
+    "Microwave version: make the paste in the mug and stir in the rest of the milk. Heat for 60 seconds, stir, then heat for another 30 to 45 seconds until steaming."
+  ]
+}

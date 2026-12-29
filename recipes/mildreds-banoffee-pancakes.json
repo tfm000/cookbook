@@ -1,0 +1,639 @@
+{
+  "schema": 1,
+  "title": "Banoffee pancakes, Mildreds style",
+  "summary": "Thick vegan buttermilk-style pancakes with caramelised banana, Biscoff caramel, hazelnut praline, whipped Chantilly and vanilla maple cream.",
+  "section": "brunches",
+  "tags": {
+    "cuisine": [
+      "Britain"
+    ],
+    "contains": [
+      "gluten",
+      "nuts",
+      "soya"
+    ],
+    "other": [
+      "Pancakes",
+      "Vegan",
+      "Vegetarian",
+      "Dairy free",
+      "Make ahead"
+    ]
+  },
+  "servings": 2,
+  "makes": {
+    "qty": 6,
+    "name": "pancakes"
+  },
+  "time": {
+    "active": 60,
+    "total": 75
+  },
+  "source": "Home version of a dish served at Mildreds, London",
+  "art": {
+    "vessel": "plate",
+    "base": "#e2ab62",
+    "bits": [
+      {
+        "shape": "ring",
+        "color": "#f6dc8b"
+      },
+      {
+        "shape": "drizzle",
+        "color": "#a85a1c"
+      },
+      {
+        "shape": "chunk",
+        "color": "#7b4a22"
+      },
+      {
+        "shape": "chunk",
+        "color": "#fff6e6"
+      }
+    ]
+  },
+  "equipment": [
+    "2 small saucepans",
+    "Large non-stick frying pan",
+    "2 baking trays",
+    "Baking paper",
+    "Electric or balloon whisk"
+  ],
+  "notes": [
+    "Press listings of Mildreds' menu give the parts of this dish: buttermilk pancakes, banana, Biscoff caramel, biscuit crumbs, hazelnut praline, whipped Chantilly and vanilla maple cream. The amounts, the batter and the method are a home reconstruction, not Mildreds' own recipe. Mildreds calls it Banana Biscoff. Caramelising the banana is a guess.",
+    "The maple cream keeps for 2 days in the fridge, covered. You may have praline left over: it keeps for 2 days in an airtight jar.",
+    "Best eaten straight away. Leftover pancakes keep for 2 days in the fridge, or freeze them. Reheat in a toaster until hot all the way through."
+  ],
+  "ingredients": [
+    {
+      "id": "bananas",
+      "name": "banana",
+      "qty": 2,
+      "unit": "",
+      "group": "Fruit and vegetables",
+      "plural": "bananas",
+      "note": "Ripe but still firm"
+    },
+    {
+      "id": "flour",
+      "name": "plain flour",
+      "qty": 200,
+      "unit": "g",
+      "group": "Baking"
+    },
+    {
+      "id": "baking-powder",
+      "name": "baking powder",
+      "qty": 2,
+      "unit": "tsp",
+      "group": "Baking"
+    },
+    {
+      "id": "bicarb",
+      "name": "bicarbonate of soda",
+      "qty": 0.25,
+      "unit": "tsp",
+      "group": "Baking"
+    },
+    {
+      "id": "caster-sugar",
+      "name": "caster sugar",
+      "qty": 75,
+      "unit": "g",
+      "group": "Baking"
+    },
+    {
+      "id": "icing-sugar",
+      "name": "icing sugar",
+      "qty": 1,
+      "unit": "tbsp",
+      "group": "Baking"
+    },
+    {
+      "id": "cornflour",
+      "name": "cornflour",
+      "qty": 2,
+      "unit": "tsp",
+      "group": "Baking"
+    },
+    {
+      "id": "vanilla",
+      "name": "vanilla extract",
+      "qty": 2,
+      "unit": "tsp",
+      "group": "Baking"
+    },
+    {
+      "id": "salt",
+      "name": "fine salt",
+      "qty": null,
+      "unit": "tsp",
+      "group": "Baking"
+    },
+    {
+      "id": "lemon-juice",
+      "name": "lemon juice",
+      "qty": 3,
+      "unit": "tsp",
+      "group": "Fruit and vegetables",
+      "note": "1 lemon is enough"
+    },
+    {
+      "id": "soya-milk",
+      "name": "unsweetened soya milk",
+      "qty": 435,
+      "unit": "ml",
+      "group": "Plant-based chilled",
+      "note": "Soya thickens best with lemon juice. Other plant milks work but give a thinner batter"
+    },
+    {
+      "id": "vegan-butter",
+      "name": "vegan block butter",
+      "qty": 55,
+      "unit": "g",
+      "group": "Plant-based chilled"
+    },
+    {
+      "id": "cream",
+      "name": "plant-based double cream, for whipping",
+      "qty": 120,
+      "unit": "ml",
+      "group": "Plant-based chilled",
+      "pack": {
+        "qty": 250,
+        "unit": "ml",
+        "name": "carton"
+      },
+      "note": "The label must say it whips. If you avoid nuts, check it is not nut-based. If you have a milk allergy, check for 'may contain milk'"
+    },
+    {
+      "id": "maple",
+      "name": "maple syrup",
+      "qty": 2,
+      "unit": "tbsp",
+      "group": "Tins, jars and syrups"
+    },
+    {
+      "id": "oil",
+      "name": "sunflower oil",
+      "qty": null,
+      "unit": "tbsp",
+      "group": "Tins, jars and syrups"
+    },
+    {
+      "id": "brown-sugar",
+      "name": "light brown soft sugar",
+      "qty": 25,
+      "unit": "g",
+      "group": "Baking"
+    },
+    {
+      "id": "hazelnuts",
+      "name": "blanched hazelnuts",
+      "qty": 50,
+      "unit": "g",
+      "group": "Baking"
+    },
+    {
+      "id": "biscoff-spread",
+      "name": "smooth Biscoff spread",
+      "qty": 80,
+      "unit": "g",
+      "group": "Tins, jars and syrups",
+      "note": "Contains wheat and soya"
+    },
+    {
+      "id": "golden-syrup",
+      "name": "golden syrup",
+      "qty": 2,
+      "unit": "tbsp",
+      "group": "Tins, jars and syrups"
+    },
+    {
+      "id": "biscoff-biscuits",
+      "name": "Biscoff biscuit",
+      "qty": 4,
+      "unit": "",
+      "group": "Biscuits",
+      "plural": "Biscoff biscuits",
+      "note": "Contains wheat and soya"
+    }
+  ],
+  "stages": [
+    {
+      "id": "praline",
+      "name": "Hazelnut praline",
+      "after": [],
+      "when": "Up to 2 days ahead, if you like",
+      "prep": [
+        {
+          "id": "line-tray",
+          "task": "Line a baking tray with baking paper"
+        },
+        {
+          "id": "nuts-all",
+          "ingredient": "hazelnuts",
+          "qty": 50,
+          "unit": "g"
+        },
+        {
+          "id": "sugar-praline",
+          "ingredient": "caster-sugar",
+          "qty": 50,
+          "unit": "g"
+        },
+        {
+          "id": "salt-praline",
+          "ingredient": "salt",
+          "qty": null,
+          "unit": "tsp",
+          "form": "a pinch"
+        }
+      ],
+      "steps": [
+        {
+          "id": "toast",
+          "text": "Toast {nuts-all} in a dry, small, heavy saucepan over a medium heat, shaking often, then tip them out.",
+          "until": "golden",
+          "timers": [
+            {
+              "label": "Toast the hazelnuts",
+              "seconds": 300
+            }
+          ]
+        },
+        {
+          "id": "caramel",
+          "text": "Sprinkle {sugar-praline} over the base of the pan in an even layer. Leave it over a medium heat until the edges melt, then swirl the pan until all of it is a clear amber caramel. Do not walk away.",
+          "tip": "Caramel burns skin badly. Do not touch or taste it, and keep children away."
+        },
+        {
+          "id": "set",
+          "text": "Take off the heat, stir in the nuts and {salt-praline}, and scrape onto the lined tray at once. Leave until cold and hard, then chop roughly.",
+          "timers": [
+            {
+              "label": "Cool the praline",
+              "seconds": 1200
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maple-cream",
+      "name": "Vanilla maple cream",
+      "after": [],
+      "when": "Up to 2 days ahead, if you like",
+      "prep": [
+        {
+          "id": "milk-sauce",
+          "ingredient": "soya-milk",
+          "qty": 150,
+          "unit": "ml"
+        },
+        {
+          "id": "cornflour-sauce",
+          "ingredient": "cornflour",
+          "qty": 2,
+          "unit": "tsp"
+        },
+        {
+          "id": "maple-sauce",
+          "ingredient": "maple",
+          "qty": 2,
+          "unit": "tbsp"
+        },
+        {
+          "id": "butter-sauce",
+          "ingredient": "vegan-butter",
+          "qty": 10,
+          "unit": "g"
+        },
+        {
+          "id": "vanilla-sauce",
+          "ingredient": "vanilla",
+          "qty": 0.5,
+          "unit": "tsp"
+        },
+        {
+          "id": "salt-sauce",
+          "ingredient": "salt",
+          "qty": null,
+          "unit": "tsp"
+        }
+      ],
+      "steps": [
+        {
+          "id": "slake",
+          "text": "Off the heat, whisk {cornflour-sauce} into {milk-sauce} in a small saucepan until there are no lumps. Whisk in {maple-sauce}."
+        },
+        {
+          "id": "thicken",
+          "text": "Bring to a simmer over a medium heat, whisking all the time, then simmer gently.",
+          "until": "it coats the back of a spoon",
+          "timers": [
+            {
+              "label": "Simmer the maple cream",
+              "seconds": 60
+            }
+          ]
+        },
+        {
+          "id": "finish-sauce",
+          "text": "Off the heat, whisk in {butter-sauce}, {vanilla-sauce} and {salt-sauce}. Press baking paper onto the surface to stop a skin forming.",
+          "tip": "It thickens as it cools. Loosen it with a splash of soya milk if it will not pour."
+        }
+      ]
+    },
+    {
+      "id": "biscoff-caramel",
+      "name": "Biscoff caramel",
+      "after": [],
+      "prep": [
+        {
+          "id": "spread-sauce",
+          "ingredient": "biscoff-spread",
+          "qty": 80,
+          "unit": "g"
+        },
+        {
+          "id": "syrup-sauce",
+          "ingredient": "golden-syrup",
+          "qty": 2,
+          "unit": "tbsp"
+        },
+        {
+          "id": "milk-biscoff",
+          "ingredient": "soya-milk",
+          "qty": 45,
+          "unit": "ml"
+        },
+        {
+          "id": "salt-biscoff",
+          "ingredient": "salt",
+          "qty": null,
+          "unit": "tsp",
+          "form": "a pinch"
+        }
+      ],
+      "steps": [
+        {
+          "id": "melt",
+          "text": "Warm {spread-sauce}, {syrup-sauce}, {milk-biscoff} and {salt-biscoff} in a small saucepan over a low heat, whisking until smooth and pourable. Do not let it boil.",
+          "tip": "If it looks split, whisk in another splash of soya milk."
+        }
+      ]
+    },
+    {
+      "id": "chantilly",
+      "name": "Whipped Chantilly",
+      "after": [],
+      "prep": [
+        {
+          "id": "cream-whip",
+          "ingredient": "cream",
+          "qty": 120,
+          "unit": "ml",
+          "form": "fridge-cold"
+        },
+        {
+          "id": "icing-whip",
+          "ingredient": "icing-sugar",
+          "qty": 1,
+          "unit": "tbsp",
+          "form": "sifted"
+        },
+        {
+          "id": "vanilla-whip",
+          "ingredient": "vanilla",
+          "qty": 0.5,
+          "unit": "tsp"
+        }
+      ],
+      "steps": [
+        {
+          "id": "whip",
+          "text": "Whisk {cream-whip} with {icing-whip} and {vanilla-whip} to soft peaks. Keep it in the fridge until you serve."
+        }
+      ]
+    },
+    {
+      "id": "pancakes",
+      "name": "Pancakes",
+      "after": [],
+      "prep": [
+        {
+          "id": "warm-oven",
+          "task": "Heat the oven to 100 °C, 80 °C fan, gas mark ¼, with a baking tray inside, to keep the pancakes warm"
+        },
+        {
+          "id": "milk-batter",
+          "ingredient": "soya-milk",
+          "qty": 240,
+          "unit": "ml",
+          "form": "at room temperature"
+        },
+        {
+          "id": "lemon-batter",
+          "ingredient": "lemon-juice",
+          "qty": 3,
+          "unit": "tsp"
+        },
+        {
+          "id": "flour-batter",
+          "ingredient": "flour",
+          "qty": 200,
+          "unit": "g"
+        },
+        {
+          "id": "sugar-batter",
+          "ingredient": "caster-sugar",
+          "qty": 25,
+          "unit": "g"
+        },
+        {
+          "id": "powder-batter",
+          "ingredient": "baking-powder",
+          "qty": 2,
+          "unit": "tsp"
+        },
+        {
+          "id": "bicarb-batter",
+          "ingredient": "bicarb",
+          "qty": 0.25,
+          "unit": "tsp"
+        },
+        {
+          "id": "salt-batter",
+          "ingredient": "salt",
+          "qty": null,
+          "unit": "tsp",
+          "form": "a good pinch"
+        },
+        {
+          "id": "butter-batter",
+          "ingredient": "vegan-butter",
+          "qty": 30,
+          "unit": "g",
+          "form": "melted and cooled slightly"
+        },
+        {
+          "id": "vanilla-batter",
+          "ingredient": "vanilla",
+          "qty": 1,
+          "unit": "tsp"
+        },
+        {
+          "id": "oil-fry",
+          "ingredient": "oil",
+          "qty": null,
+          "unit": "tbsp",
+          "form": "for the pan"
+        }
+      ],
+      "steps": [
+        {
+          "id": "curdle",
+          "text": "Stir {lemon-batter} into {milk-batter} and leave to thicken. This stands in for buttermilk.",
+          "timers": [
+            {
+              "label": "Thicken the soya milk",
+              "seconds": 300
+            }
+          ]
+        },
+        {
+          "id": "dry",
+          "text": "In a large bowl, whisk {flour-batter}, {sugar-batter}, {powder-batter}, {bicarb-batter} and {salt-batter}."
+        },
+        {
+          "id": "combine",
+          "text": "Whisk {butter-batter} and {vanilla-batter} into the thickened milk. Pour it into the dry mix and fold until you see no dry flour, then stop. It should be thick, with small lumps.",
+          "tip": "Beating out the lumps makes the pancakes tough."
+        },
+        {
+          "id": "rest",
+          "text": "Leave the batter to rest. Do not stir it again.",
+          "timers": [
+            {
+              "label": "Rest the batter",
+              "seconds": 600
+            }
+          ]
+        },
+        {
+          "id": "first-side",
+          "text": "Set a large non-stick frying pan over a medium-low heat and wipe it with a little of the {oil-fry}. Drop in small ladlefuls of batter, 2 or 3 at a time, and nudge each into a round about 11 cm across. Cook the first side without moving them.",
+          "until": "bubbles burst on top and the edges look set",
+          "timers": [
+            {
+              "label": "Pancakes, first side",
+              "seconds": 150
+            }
+          ]
+        },
+        {
+          "id": "second-side",
+          "text": "Flip and cook the other side.",
+          "until": "golden, risen and springy, with no wet batter in the middle",
+          "timers": [
+            {
+              "label": "Pancakes, second side",
+              "seconds": 120
+            }
+          ]
+        },
+        {
+          "id": "repeat",
+          "text": "Move them to the warm oven in a single layer and cook the rest in the same way, wiping the pan with more oil each time."
+        }
+      ]
+    },
+    {
+      "id": "banana",
+      "name": "Caramelised banana",
+      "after": [
+        "pancakes"
+      ],
+      "prep": [
+        {
+          "id": "banana-slices",
+          "ingredient": "bananas",
+          "qty": 2,
+          "unit": "",
+          "form": "peeled and cut on a slant into 1.5 cm slices"
+        },
+        {
+          "id": "butter-banana",
+          "ingredient": "vegan-butter",
+          "qty": 15,
+          "unit": "g"
+        },
+        {
+          "id": "sugar-banana",
+          "ingredient": "brown-sugar",
+          "qty": 25,
+          "unit": "g"
+        }
+      ],
+      "steps": [
+        {
+          "id": "bubble",
+          "text": "Wipe out the frying pan. Melt {butter-banana} with {sugar-banana} over a medium heat until it bubbles."
+        },
+        {
+          "id": "fry-banana",
+          "text": "Lay in {banana-slices} and cook without moving them.",
+          "until": "golden underneath",
+          "timers": [
+            {
+              "label": "Banana, first side",
+              "seconds": 90
+            }
+          ]
+        },
+        {
+          "id": "turn-banana",
+          "text": "Turn gently and cook the other side, then take off the heat.",
+          "timers": [
+            {
+              "label": "Banana, second side",
+              "seconds": 60
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "serve",
+      "name": "Stack and serve",
+      "after": [
+        "praline",
+        "maple-cream",
+        "biscoff-caramel",
+        "chantilly",
+        "pancakes",
+        "banana"
+      ],
+      "prep": [
+        {
+          "id": "biscuit-crumbs",
+          "ingredient": "biscoff-biscuits",
+          "qty": 4,
+          "unit": "",
+          "form": "roughly crushed"
+        }
+      ],
+      "steps": [
+        {
+          "id": "warm",
+          "text": "Warm the Biscoff caramel and the maple cream gently, without boiling."
+        },
+        {
+          "id": "stack",
+          "text": "Stack the pancakes on warm plates with banana and Biscoff caramel between the layers and over the top. Add a spoonful of Chantilly, then scatter over {biscuit-crumbs} and some of the chopped praline. Pour the maple cream around the stack."
+        }
+      ]
+    }
+  ]
+}

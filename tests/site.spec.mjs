@@ -353,3 +353,22 @@ for (const colorScheme of ['light', 'dark']) {
     await scan('timer');
   });
 }
+
+test('a timer of a week shows days, and does not keep the screen on all week', async ({page}) => {
+  await page.addInitScript(() => {
+    window.locks = 0;
+    const request = async () => { window.locks++; return {released: false, async release() { this.released = true; window.locks--; }}; };
+    Object.defineProperty(navigator, 'wakeLock', {value: {request}});
+  });
+  await page.clock.install();
+  const week = copy({});
+  week.stages[0].steps[1].timers[0].seconds = 604800;
+  await open(page, 'week', {week});
+  const locks = () => page.evaluate(() => window.locks);
+  await start(page, 'Marinate the chicken');
+  await page.clock.fastForward('02:00:00');
+  await expect(dock(page)).toContainText('6 d 22 h');
+  expect(await locks()).toBe(0);
+  await page.clock.fastForward(165 * 3600 * 1000);
+  await expect.poll(locks).toBe(1);
+});
