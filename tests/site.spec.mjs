@@ -160,6 +160,23 @@ test('several timers run at once, pause, extend, outlive a reload and ring', asy
   await expect(dock(page)).toBeHidden();
 });
 
+test('recipes that arrive late leave an open timer alone', async ({page}) => {
+  await open(page, 'curry');
+  await start(page, 'Soften the onions');
+  let arrive;
+  const late = new Promise(resolve => { arrive = resolve; });
+  await page.unroute('**/recipes.json');
+  await page.route('**/recipes.json', async route => { await late; await route.fulfill({json: book}); });
+  await page.reload();
+  await chip(page, 'Soften the onions').click();
+  arrive();
+  await expect(page.getByRole('heading', {name: curry.title, includeHidden: true})).toHaveCount(1);
+  await expect(sheet(page)).toBeVisible();
+  await sheet(page).getByRole('button', {name: 'Cancel'}).click();
+  await expect(sheet(page)).toBeHidden();
+  await expect(dock(page)).toBeHidden();
+});
+
 test('timers never cover the last step', async ({page}) => {
   await open(page, 'curry');
   await start(page, 'Toast the spices');

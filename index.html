@@ -478,7 +478,7 @@ const draw=()=>{
   const {id,cook}=route(),r=known(id),open=!!id,to=location.hash,moved=shown!==null&&shown!==to||document.activeElement?.tagName==='H1',from=shown;
   const plain=(title,text)=>{document.title=`${title}, Cook book`;document.body.classList.remove('cooking');$('kitchen').hidden=$('start').hidden=$('moves').hidden=true;$('recipe').hidden=false;$('recipe').style.cssText='';
     $('recipe').innerHTML=`<div class="in"><a class="back" href="#">All recipes</a><h1 tabindex="-1">${esc(title)}</h1><p>${esc(text)}</p></div>`};
-  for(const d of [$('plan'),$('timer')])if(d.open)d.close();
+  if(from!==null&&from!==to)for(const d of [$('plan'),$('timer')])if(d.open)d.close(); /* not when the recipes only arrive late */
   const busy=!!(open&&r&&cook);document.body.classList.toggle('cooking',busy);
   $('library').hidden=open;$('recipe').hidden=!open||busy;$('kitchen').hidden=$('moves').hidden=!busy;$('start').hidden=!open||!r||busy;
   if(!busy)$('kitchen').innerHTML='';if(!open||busy)$('recipe').innerHTML='';
