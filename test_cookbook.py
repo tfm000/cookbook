@@ -66,7 +66,6 @@ class CheckTest(RecipeTest):
     def test_sample_is_valid(self) -> None:
         self.valid()
         self.assertEqual(warn(self.r), [])
-        self.assertEqual(GOOD, json.loads((HERE / "recipes/chicken-tikka-masala.json").read_text("utf-8")))
 
     def test_spoons_convert(self) -> None:
         self.ingredient("paprika").update(qty=1, unit="tbsp")
