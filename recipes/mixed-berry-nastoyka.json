@@ -1,0 +1,227 @@
+{
+  "schema": 1,
+  "title": "Mixed berry nastoyka",
+  "summary": "A deep red vodka infusion of mixed berries, such as raspberries, blackberries, currants and blueberries.",
+  "source": "RBC Wine, Afisha Daily and Peter's Food Adventures",
+  "section": "drinks",
+  "tags": {
+    "cuisine": [
+      "Russia"
+    ],
+    "contains": [
+      "alcohol"
+    ],
+    "other": [
+      "Make ahead",
+      "Nastoyka",
+      "Vegetarian"
+    ]
+  },
+  "servings": 18,
+  "makes": {
+    "qty": 900,
+    "name": "ml"
+  },
+  "time": {
+    "active": 40,
+    "total": 24600
+  },
+  "art": {
+    "vessel": "glass",
+    "base": "#8e1538",
+    "bits": [
+      {
+        "shape": "dot",
+        "color": "#3a1a4a"
+      },
+      {
+        "shape": "dot",
+        "color": "#c81e4a"
+      },
+      {
+        "shape": "dot",
+        "color": "#2f3f7a"
+      },
+      {
+        "shape": "leaf",
+        "color": "#3f8f3a"
+      }
+    ]
+  },
+  "equipment": [
+    "Medium stainless steel saucepan",
+    "2 litre glass jar with a tight lid",
+    "Fine sieve",
+    "Muslin or coffee filters",
+    "Funnel",
+    "1 litre bottle with a tight lid"
+  ],
+  "ingredients": [
+    {
+      "id": "berries",
+      "name": "frozen mixed berries",
+      "qty": 500,
+      "unit": "g",
+      "group": "Frozen",
+      "note": "A mix with blackcurrants or redcurrants has the best bite. Fresh berries work too"
+    },
+    {
+      "id": "sugar",
+      "name": "caster sugar",
+      "qty": 100,
+      "unit": "g",
+      "group": "Baking"
+    },
+    {
+      "id": "vodka",
+      "name": "plain vodka, 40%",
+      "qty": 700,
+      "unit": "ml",
+      "group": "Drinks",
+      "pack": {
+        "qty": 70,
+        "unit": "cl",
+        "name": "bottle"
+      }
+    },
+    {
+      "id": "water",
+      "name": "water",
+      "qty": 100,
+      "unit": "ml",
+      "group": "Tap",
+      "buy": false
+    }
+  ],
+  "stages": [
+    {
+      "id": "berries-stage",
+      "name": "Cook the berries",
+      "when": "17 days before serving",
+      "prep": [
+        {
+          "id": "clean-jar",
+          "task": "Wash the jar and its lid in hot soapy water, rinse well and dry completely"
+        },
+        {
+          "id": "sugar-all",
+          "ingredient": "sugar",
+          "qty": 100,
+          "unit": "g"
+        },
+        {
+          "id": "water-all",
+          "ingredient": "water",
+          "qty": 100,
+          "unit": "ml"
+        },
+        {
+          "id": "berries-all",
+          "ingredient": "berries",
+          "qty": 500,
+          "unit": "g",
+          "form": "still frozen"
+        }
+      ],
+      "steps": [
+        {
+          "id": "syrup",
+          "text": "Put {sugar-all} and {water-all} in the saucepan over a medium heat and stir until the sugar dissolves."
+        },
+        {
+          "id": "boil",
+          "text": "Add {berries-all} and bring to a full boil, stirring gently. Once the whole pan is bubbling hard, keep it boiling for the full time.",
+          "timers": [
+            {
+              "label": "Boil the berries",
+              "seconds": 180
+            }
+          ],
+          "tip": "Do not skip this. Frozen berries can carry norovirus and hepatitis A. Freezing does not kill them, and vodka should not be relied on to."
+        },
+        {
+          "id": "mash",
+          "text": "Take off the heat, crush the berries lightly with a spoon and leave to cool to room temperature.",
+          "timers": [
+            {
+              "label": "Cool the berries",
+              "seconds": 3600
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "infuse",
+      "name": "Infuse",
+      "prep": [
+        {
+          "id": "vodka-all",
+          "ingredient": "vodka",
+          "qty": 700,
+          "unit": "ml"
+        }
+      ],
+      "steps": [
+        {
+          "id": "fill-jar",
+          "text": "With the hob off, tip the cold berries and all their syrup into the jar. Pour in {vodka-all}, close the lid and shake.",
+          "tip": "Never add vodka to a hot pan: the vapour can catch fire."
+        },
+        {
+          "id": "week-one",
+          "text": "Leave in a cool, dark place and shake gently every day or two.",
+          "timers": [
+            {
+              "label": "Berry nastoyka: first taste",
+              "seconds": 604800
+            }
+          ]
+        },
+        {
+          "id": "week-two",
+          "text": "Taste it. Close the jar and leave it for a second week for a deeper flavour, or go on to the next stage if you like it now.",
+          "timers": [
+            {
+              "label": "Berry nastoyka: ready to strain",
+              "seconds": 604800
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "finish",
+      "name": "Strain and rest",
+      "when": "3 days before serving",
+      "prep": [
+        {
+          "id": "clean-bottle",
+          "task": "Wash the bottle, funnel, sieve and muslin in hot soapy water, rinse well and dry"
+        }
+      ],
+      "steps": [
+        {
+          "id": "strain",
+          "text": "Strain through the sieve into a jug, pressing the berries lightly. Strain again through the muslin or a coffee filter, which takes a while."
+        },
+        {
+          "id": "rest",
+          "text": "Pour into the bottle, close it and rest it in the fridge. Pour it off any sediment and serve ice cold.",
+          "timers": [
+            {
+              "label": "Berry nastoyka: rested and ready",
+              "seconds": 259200
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "notes": [
+    "Yield and strength are calculated, not measured. It ends up at roughly 20 to 25% alcohol, because berry juice and syrup dilute the vodka.",
+    "Storage: keep it in the fridge in a closed bottle. Best within 3 months. If you see mould or fizzing, or it smells wrong, throw it away.",
+    "This is medium sweet. For a sharper drink use half the sugar, then sweeten to taste after straining.",
+    "The strained berries are alcoholic. Keep them in the fridge, eat within 2 days, and keep them away from children."
+  ]
+}

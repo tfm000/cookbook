@@ -1,0 +1,121 @@
+{
+  "schema": 1,
+  "title": "Rum babas",
+  "summary": "Feather-light yeast cakes soaked in citrus and vanilla syrup, split, doused with aged rum and served with soft vanilla cream. Based on Alain Ducasse's version.",
+  "source": "https://www.levardesgastronomes.com/recette-le-baba-au-rhum-d-alain-ducasse/",
+  "section": "desserts",
+  "tags": {"cuisine": ["France"], "contains": ["alcohol", "eggs", "gluten", "milk", "sulphites"], "other": ["Baking", "Make ahead", "Vegetarian"]},
+  "servings": 10,
+  "makes": {"qty": 10, "name": "small babas"},
+  "time": {"active": 60, "total": 330},
+  "art": {"vessel": "plate", "base": "#c9782b", "bits": [{"shape": "ring", "color": "#e8a94a"}, {"shape": "chunk", "color": "#fff4dc"}, {"shape": "drizzle", "color": "#7a3b12"}]},
+  "equipment": [
+    "Stand mixer with a dough hook (the dough is too wet to knead easily by hand)",
+    "10 baba or dariole moulds of about 80 ml, or a 12-hole muffin tin",
+    "Digital scales and a kitchen thermometer",
+    "Wide saucepan, wire rack and tray",
+    "Piping bag (optional)"
+  ],
+  "ingredients": [
+    {"id": "flour", "name": "strong white bread flour", "qty": 130, "unit": "g", "group": "Baking"},
+    {"id": "yeast", "name": "instant dried yeast", "qty": 3, "unit": "g", "group": "Baking", "note": "Just under half a 7 g sachet. Or use 6 to 9 g fresh yeast."},
+    {"id": "salt", "name": "fine salt", "qty": 2, "unit": "g", "group": "Store cupboard"},
+    {"id": "honey", "name": "runny honey", "qty": 6, "unit": "g", "group": "Store cupboard", "note": "About 1 teaspoon. Lavender honey is the classic choice."},
+    {"id": "butter", "name": "unsalted butter", "qty": 45, "unit": "g", "group": "Dairy", "note": "Plus a little for the moulds."},
+    {"id": "eggs", "name": "large egg", "plural": "large eggs", "qty": 3, "unit": "", "group": "Dairy", "note": "UK large. You want about 180 g without the shells."},
+    {"id": "water", "name": "water", "qty": 1, "unit": "l", "buy": false},
+    {"id": "sugar", "name": "caster sugar", "qty": 475, "unit": "g", "group": "Baking"},
+    {"id": "orange", "name": "unwaxed orange", "plural": "unwaxed oranges", "qty": 1, "unit": "", "group": "Fruit and veg"},
+    {"id": "lemon", "name": "unwaxed lemon", "plural": "unwaxed lemons", "qty": 1, "unit": "", "group": "Fruit and veg"},
+    {"id": "vanilla", "name": "vanilla pod", "plural": "vanilla pods", "qty": 1, "unit": "", "group": "Baking"},
+    {"id": "jam", "name": "apricot jam", "qty": 75, "unit": "g", "group": "Store cupboard", "note": "Some brands contain sulphites, so check the label."},
+    {"id": "cream", "name": "whipping cream", "qty": 250, "unit": "ml", "group": "Dairy"},
+    {"id": "rum", "name": "aged rum", "qty": 150, "unit": "ml", "group": "Drinks", "note": "Use one you would happily sip, as it is not cooked. Allows 15 ml for each baba."}
+  ],
+  "stages": [
+    {
+      "id": "dough", "name": "Make the dough", "after": [],
+      "prep": [
+        {"id": "flour-dough", "ingredient": "flour", "qty": 130, "unit": "g"},
+        {"id": "yeast-dough", "ingredient": "yeast", "qty": 3, "unit": "g"},
+        {"id": "salt-dough", "ingredient": "salt", "qty": 2, "unit": "g"},
+        {"id": "honey-dough", "ingredient": "honey", "qty": 6, "unit": "g"},
+        {"id": "butter-dough", "ingredient": "butter", "qty": 45, "unit": "g", "form": "cool, in small cubes"},
+        {"id": "egg-first", "ingredient": "eggs", "qty": 1, "unit": ""},
+        {"id": "eggs-rest", "ingredient": "eggs", "qty": 2, "unit": "", "form": "beaten"}
+      ],
+      "steps": [
+        {"id": "mix", "text": "Stir {flour-dough} and {yeast-dough} together in the mixer bowl. Add {salt-dough}, {honey-dough}, {butter-dough} and {egg-first}. Knead with the dough hook on medium speed.", "timers": [{"label": "Knead the stiff baba dough", "seconds": 300}], "until": "smooth and elastic, with no lumps of butter"},
+        {"id": "add-eggs", "text": "Keep the mixer running and add {eggs-rest} a spoonful at a time, letting each one disappear first. Knead on, scraping down the bowl now and then.", "timers": [{"label": "Knead the wet baba dough", "seconds": 600}], "until": "glossy, very stretchy and pulling away from the sides of the bowl", "tip": "It looks like thick batter at first. Do not add flour: the wet dough is what makes the open, sponge-like crumb that drinks the syrup."},
+        {"id": "rest-dough", "text": "Cover the bowl and rest the dough at room temperature.", "timers": [{"label": "Rest the baba dough", "seconds": 1200}]}
+      ]
+    },
+    {
+      "id": "bake", "name": "Prove and bake", "after": ["dough"],
+      "prep": [
+        {"id": "butter-moulds", "ingredient": "butter", "qty": null, "unit": "g", "form": "soft, for greasing"}
+      ],
+      "steps": [
+        {"id": "fill", "text": "Grease the moulds well with {butter-moulds}. Pipe or spoon in the dough, sharing it evenly, so that they are no more than half full. Snip the dough with wet scissors, then tap the moulds on the worktop to knock out air bubbles."},
+        {"id": "prove", "text": "Cover loosely with oiled cling film and leave somewhere warm, ideally 25 to 30 °C. This takes 1 to 1½ hours.", "timers": [{"label": "Check whether the babas have risen", "seconds": 3600}], "until": "the dough almost reaches the rims"},
+        {"id": "skin", "text": "Heat the oven to 180 °C, 160 °C fan, gas mark 4. Uncover the babas while it heats, so that a thin skin forms.", "timers": [{"label": "Let a skin form on the babas", "seconds": 600}]},
+        {"id": "bake-babas", "text": "Bake for 15 to 25 minutes, turning the tray halfway. Go by colour rather than the clock.", "timers": [{"label": "Start checking the babas in the oven", "seconds": 900}], "until": "deep golden brown all over, and a skewer comes out clean", "tip": "Pale babas fall apart in the syrup. If in doubt, give them a few more minutes."},
+        {"id": "cool", "text": "Turn out straight away and cool completely on a wire rack.", "timers": [{"label": "Cool the babas", "seconds": 3600}], "until": "cold and dry to the touch"}
+      ]
+    },
+    {
+      "id": "syrup", "name": "Make the syrup", "after": [], "when": "While the dough rises",
+      "prep": [
+        {"id": "water-syrup", "ingredient": "water", "qty": 1, "unit": "l"},
+        {"id": "sugar-syrup", "ingredient": "sugar", "qty": 450, "unit": "g"},
+        {"id": "orange-zest", "ingredient": "orange", "qty": 1, "unit": "", "form": "zest only, pared in wide strips"},
+        {"id": "lemon-zest", "ingredient": "lemon", "qty": 1, "unit": "", "form": "zest only, pared in wide strips"},
+        {"id": "vanilla-pod", "ingredient": "vanilla", "qty": 1, "unit": "", "form": "split, seeds scraped out and saved for the cream"}
+      ],
+      "steps": [
+        {"id": "boil-syrup", "text": "Put {water-syrup}, {sugar-syrup}, {orange-zest}, {lemon-zest} and {vanilla-pod} in a wide saucepan. Bring to the boil, stirring.", "until": "the sugar has dissolved"},
+        {"id": "infuse", "text": "Take off the heat, cover and leave to infuse. Lift out the zest and the pod.", "timers": [{"label": "Infuse the syrup", "seconds": 600}]}
+      ]
+    },
+    {
+      "id": "soak", "name": "Soak and glaze", "after": ["bake", "syrup"],
+      "prep": [
+        {"id": "jam-glaze", "ingredient": "jam", "qty": 75, "unit": "g"}
+      ],
+      "steps": [
+        {"id": "warm-syrup", "text": "Warm or cool the syrup to 50 °C, then take it off the heat.", "tip": "Boiling syrup makes the babas collapse, and cold syrup does not reach the middle."},
+        {"id": "soak-babas", "text": "Lower in the cold babas, top down, in batches if they are crowded. Turn them over halfway and spoon syrup over any part that floats.", "timers": [{"label": "Turn the babas in the syrup", "seconds": 900}, {"label": "Lift the babas out of the syrup", "seconds": 1800}], "until": "swollen, heavy and soft like a wet sponge, with no firm core", "tip": "Check early. Take them out as soon as they are soft right through, or they may break."},
+        {"id": "drain", "text": "Lift out with a slotted spoon and drain on a rack over a tray. Keep the leftover syrup.", "timers": [{"label": "Drain the babas", "seconds": 1200}]},
+        {"id": "glaze", "text": "Warm {jam-glaze} with a spoonful of the syrup, sieve it, and brush it thinly over the babas. Leave to set.", "timers": [{"label": "Let the apricot glaze set", "seconds": 900}]}
+      ]
+    },
+    {
+      "id": "whip-cream", "name": "Whip the cream", "after": ["syrup"], "when": "Just before serving",
+      "prep": [
+        {"id": "cream-whip", "ingredient": "cream", "qty": 250, "unit": "ml", "form": "fridge cold"},
+        {"id": "sugar-cream", "ingredient": "sugar", "qty": 25, "unit": "g"},
+        {"id": "vanilla-seeds", "ingredient": "vanilla", "qty": 1, "unit": "", "form": "the saved seeds", "shared": true}
+      ],
+      "steps": [
+        {"id": "whip", "text": "Whisk {cream-whip} with {sugar-cream} and {vanilla-seeds}.", "until": "thick but still loose, just before soft peaks", "tip": "Stop early. It should slump over the baba like a sauce, not stand up."}
+      ]
+    },
+    {
+      "id": "serve", "name": "Serve", "after": ["soak", "whip-cream"],
+      "prep": [
+        {"id": "rum-serve", "ingredient": "rum", "qty": 150, "unit": "ml"}
+      ],
+      "steps": [
+        {"id": "plate", "text": "Split each baba lengthways in a shallow bowl. Share {rum-serve} over the cut sides, letting people pour their own if they like. Spoon the cream on top or alongside and serve at once."}
+      ]
+    }
+  ],
+  "notes": [
+    "Make ahead: once baked and cold, keep the unsoaked babas in an airtight tin for up to 2 days, or freeze them for up to 1 month. Slightly stale babas soak better.",
+    "The syrup keeps for 3 days in the fridge. Warm it to 50 °C again before soaking.",
+    "Leftovers: keep soaked babas and cream covered in the fridge, separately, and eat within 2 days. Serve cold or at room temperature.",
+    "Each small mould takes about 35 g of dough. For larger babas, divide the dough between 5 moulds of about 120 ml and bake for about 25 minutes.",
+    "The rum is not cooked, so all of its alcohol stays. For anyone avoiding alcohol, serve the babas with extra warm syrup instead.",
+    "Changed from the original: dried yeast for baker's yeast, 2 g salt instead of 1 g, apricot jam for a pectin glaze, a measured amount of rum, and a shorter bake for small moulds."
+  ]
+}

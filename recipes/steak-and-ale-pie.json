@@ -1,0 +1,147 @@
+{
+  "schema": 1,
+  "title": "Pub steak and ale pie",
+  "summary": "Slow-braised beef in a dark ale gravy, fully encased in crisp beef dripping and butter shortcrust, with extra gravy for the jug.",
+  "source": "a comparison of British steak and ale pies, including those by Tom Kerridge, Sainsbury's Magazine and Rachel Phipps",
+  "section": "dinners",
+  "tags": {
+    "cuisine": ["Britain"],
+    "contains": ["alcohol", "beef", "celery", "eggs", "fish", "gluten", "meat", "milk", "mustard", "sulphites"],
+    "other": ["Baking", "Beef", "Make ahead", "Pie"]
+  },
+  "servings": 6,
+  "makes": {"qty": 1, "name": "deep 23 cm pie"},
+  "time": {"active": 95, "total": 510},
+  "art": {"vessel": "tray", "base": "#8a4b20", "bits": [
+    {"shape": "chunk", "color": "#5a2c17"},
+    {"shape": "strip", "color": "#e0a552"},
+    {"shape": "ring", "color": "#f0d3a0"},
+    {"shape": "leaf", "color": "#4f7a3a"}
+  ]},
+  "equipment": [
+    "Heavy lidded casserole, about 4 litres, safe on the hob and in the oven",
+    "Metal pie tin, 23 cm across the top and about 5 cm deep",
+    "Large frying pan",
+    "Colander and a large bowl",
+    "Wide, shallow dish for cooling the filling",
+    "Rolling pin",
+    "Baking tray",
+    "Food thermometer"
+  ],
+  "ingredients": [
+    {"id": "beef", "name": "beef chuck", "qty": 1, "unit": "kg", "group": "Meat", "note": "Also sold as braising steak. Shin is just as good but needs 30 to 60 minutes longer in the oven."},
+    {"id": "onion", "name": "large onion", "plural": "large onions", "qty": 2, "unit": "", "group": "Fruit and vegetables"},
+    {"id": "carrot", "name": "carrot", "plural": "carrots", "qty": 2, "unit": "", "group": "Fruit and vegetables"},
+    {"id": "mushrooms", "name": "chestnut mushrooms", "qty": 250, "unit": "g", "group": "Fruit and vegetables"},
+    {"id": "garlic", "name": "garlic", "qty": 3, "unit": "clove", "group": "Fruit and vegetables"},
+    {"id": "thyme", "name": "fresh thyme", "qty": 4, "unit": "sprig", "group": "Fruit and vegetables"},
+    {"id": "dripping", "name": "beef dripping", "qty": 155, "unit": "g", "group": "Meat", "note": "Keep it in the fridge. Lard works too, but adds pork."},
+    {"id": "butter", "name": "unsalted butter", "qty": 150, "unit": "g", "group": "Dairy"},
+    {"id": "egg", "name": "egg", "plural": "eggs", "qty": 1, "unit": "", "group": "Dairy"},
+    {"id": "flour", "name": "plain flour", "qty": 550, "unit": "g", "group": "Baking"},
+    {"id": "sugar", "name": "dark muscovado sugar", "qty": 2, "unit": "tsp", "group": "Baking", "note": "Rounds off the bitterness of the ale."},
+    {"id": "ale", "name": "malty brown ale", "qty": 500, "unit": "ml", "group": "Drinks", "pack": {"qty": 500, "unit": "ml", "name": "bottle"}, "note": "A dark ale or porter also works. Avoid hoppy pale ales and IPAs: they turn bitter as they cook down. Some ales contain sulphites or fish finings, so check the label."},
+    {"id": "stock", "name": "beef stock", "qty": 400, "unit": "ml", "group": "Tins and dry goods", "note": "Low in salt if you can. Many cubes and pots contain celery or gluten, so check the label."},
+    {"id": "puree", "name": "tomato purée", "qty": 2, "unit": "tbsp", "group": "Tins and dry goods"},
+    {"id": "worcestershire", "name": "Worcestershire sauce", "qty": 1, "unit": "tbsp", "group": "Tins and dry goods", "note": "Contains fish, and often gluten."},
+    {"id": "mustard", "name": "English mustard", "qty": 2, "unit": "tsp", "group": "Tins and dry goods"},
+    {"id": "bay", "name": "bay leaf", "plural": "bay leaves", "qty": 2, "unit": "", "group": "Spices"},
+    {"id": "salt", "name": "fine salt", "qty": 2, "unit": "tsp", "group": "Spices"},
+    {"id": "pepper", "name": "ground black pepper", "qty": 1, "unit": "tsp", "group": "Spices"},
+    {"id": "water", "name": "ice-cold water", "qty": 120, "unit": "ml", "group": "Tap", "buy": false}
+  ],
+  "stages": [
+    {
+      "id": "braise", "name": "Brown and braise the beef", "when": "The day before, or at least 9 hours before eating", "after": [],
+      "prep": [
+        {"id": "heat-oven-braise", "task": "Heat the oven to 160 °C, 140 °C fan, gas mark 3"},
+        {"id": "beef-chunks", "ingredient": "beef", "qty": 1, "unit": "kg", "form": "cut into 4 cm chunks and patted dry"},
+        {"id": "onion-sliced", "ingredient": "onion", "qty": 2, "unit": "", "form": "sliced"},
+        {"id": "carrot-chunks", "ingredient": "carrot", "qty": 2, "unit": "", "form": "peeled and cut into 2 cm chunks"},
+        {"id": "garlic-crushed", "ingredient": "garlic", "qty": 3, "unit": "clove", "form": "crushed"},
+        {"id": "dripping-frying", "ingredient": "dripping", "qty": 30, "unit": "g", "form": "for frying"},
+        {"id": "salt-beef", "ingredient": "salt", "qty": 1, "unit": "tsp"},
+        {"id": "pepper-all", "ingredient": "pepper", "qty": 1, "unit": "tsp"},
+        {"id": "flour-gravy", "ingredient": "flour", "qty": 50, "unit": "g", "form": "for the gravy"},
+        {"id": "puree-all", "ingredient": "puree", "qty": 2, "unit": "tbsp"},
+        {"id": "ale-all", "ingredient": "ale", "qty": 500, "unit": "ml"},
+        {"id": "stock-hot", "ingredient": "stock", "qty": 400, "unit": "ml", "form": "hot"},
+        {"id": "worcestershire-all", "ingredient": "worcestershire", "qty": 1, "unit": "tbsp"},
+        {"id": "mustard-all", "ingredient": "mustard", "qty": 2, "unit": "tsp"},
+        {"id": "sugar-all", "ingredient": "sugar", "qty": 2, "unit": "tsp"},
+        {"id": "thyme-all", "ingredient": "thyme", "qty": 4, "unit": "sprig"},
+        {"id": "bay-all", "ingredient": "bay", "qty": 2, "unit": ""}
+      ],
+      "steps": [
+        {"id": "brown-beef", "text": "Season {beef-chunks} with {salt-beef} and {pepper-all}. Melt a third of {dripping-frying} in the casserole over a medium-high heat. Brown the beef in three batches, turning now and then, and add more dripping for each batch. Lift each batch onto a plate.", "until": "deep brown on at least two sides", "timers": [{"label": "Brown one batch of beef", "seconds": 360}], "tip": "Crowded beef steams instead of browning. If the bottom of the pot starts to blacken, turn the heat down."},
+        {"id": "soften-vegetables", "text": "Turn the heat down to medium. Add {onion-sliced} and {carrot-chunks} and cook, stirring and scraping up the brown bits.", "until": "the onions are soft and golden", "timers": [{"label": "Soften the onions and carrots", "seconds": 720}]},
+        {"id": "cook-flour", "text": "Stir in {garlic-crushed}, {puree-all} and {flour-gravy}. Keep stirring.", "until": "the paste turns brick red and no dry flour shows", "timers": [{"label": "Cook the flour and tomato purée", "seconds": 120}]},
+        {"id": "add-ale", "text": "Pour in {ale-all} a little at a time, stirring until smooth and scraping the bottom of the pot. Let it bubble to cook off the harsh edge.", "timers": [{"label": "Bubble the ale", "seconds": 300}]},
+        {"id": "braise-beef", "text": "Stir in {stock-hot}, {worcestershire-all}, {mustard-all} and {sugar-all}. Add {thyme-all}, {bay-all}, the beef and its juices. Bring to a gentle simmer, cover and braise in the oven.", "until": "the beef gives way to a fork but still holds its shape", "timers": [{"label": "Check the beef", "seconds": 9000}, {"label": "Beef should be tender", "seconds": 10800}], "tip": "Make the pastry while this cooks."}
+      ]
+    },
+    {
+      "id": "pastry", "name": "Make the pastry", "when": "While the beef braises", "after": [],
+      "prep": [
+        {"id": "flour-pastry", "ingredient": "flour", "qty": 500, "unit": "g", "form": "for the pastry"},
+        {"id": "salt-pastry", "ingredient": "salt", "qty": 1, "unit": "tsp"},
+        {"id": "butter-pastry", "ingredient": "butter", "qty": 125, "unit": "g", "form": "fridge cold, cut into 1 cm cubes"},
+        {"id": "dripping-pastry", "ingredient": "dripping", "qty": 125, "unit": "g", "form": "fridge cold, cut into 1 cm cubes"},
+        {"id": "water-pastry", "ingredient": "water", "qty": 120, "unit": "ml"}
+      ],
+      "steps": [
+        {"id": "rub-in", "text": "Mix {flour-pastry} and {salt-pastry} in a large bowl. Rub in {butter-pastry} and {dripping-pastry} with your fingertips, or pulse in a food processor.", "until": "it looks like rough breadcrumbs"},
+        {"id": "bring-together", "text": "Measure out {water-pastry}. Stir in about three quarters of it with a knife, then add the rest a splash at a time, stopping as soon as the dough holds together. You may not need it all.", "tip": "Handle the dough as little as possible. Overworked pastry shrinks and turns tough."},
+        {"id": "chill-pastry", "text": "Split the dough into two pieces, one third and two thirds. Flatten each into a disc, wrap and chill for at least 1 hour, or up to 2 days.", "timers": [{"label": "Chill the pastry", "seconds": 3600}]}
+      ]
+    },
+    {
+      "id": "filling", "name": "Finish and cool the filling", "after": ["braise"],
+      "prep": [
+        {"id": "mushrooms-quartered", "ingredient": "mushrooms", "qty": 250, "unit": "g", "form": "quartered"},
+        {"id": "butter-mushrooms", "ingredient": "butter", "qty": 25, "unit": "g", "form": "for the mushrooms"},
+        {"id": "salt-taste", "ingredient": "salt", "qty": null, "unit": "tsp", "form": "to taste"}
+      ],
+      "steps": [
+        {"id": "fry-mushrooms", "text": "Melt {butter-mushrooms} in a large frying pan over a high heat. Add {mushrooms-quartered} and fry, stirring only now and then.", "until": "browned and dry", "timers": [{"label": "Fry the mushrooms", "seconds": 480}]},
+        {"id": "strain", "text": "Set a colander over a large bowl and gently tip in the braise. Pick out the thyme stalks and bay leaves. Pour the gravy back into the casserole and boil it, stirring often.", "until": "it thickly coats the back of a spoon", "timers": [{"label": "Reduce the gravy", "seconds": 480}]},
+        {"id": "combine", "text": "Taste the gravy and add {salt-taste} if it needs it. Fold the beef, carrots, onions and mushrooms with about half of the gravy, so that everything is thickly coated but not swimming. Keep the rest of the gravy for serving.", "tip": "A loose filling is the usual cause of a soggy base."},
+        {"id": "cool-filling", "text": "Spread the filling in a wide, shallow dish and put the spare gravy in a bowl. Leave them to stop steaming, for 1 hour at most.", "timers": [{"label": "Put the filling and gravy in the fridge", "seconds": 3600}]},
+        {"id": "chill-filling", "text": "Cover both and chill for at least 2 hours, or overnight.", "until": "the filling is completely cold", "timers": [{"label": "Chill the filling", "seconds": 7200}]}
+      ]
+    },
+    {
+      "id": "build", "name": "Build the pie", "after": ["pastry", "filling"],
+      "prep": [
+        {"id": "pastry-out", "task": "Take the pastry out of the fridge 15 minutes before rolling"},
+        {"id": "butter-tin", "ingredient": "butter", "qty": null, "unit": "g", "form": "for greasing the tin"},
+        {"id": "flour-rolling", "ingredient": "flour", "qty": null, "unit": "g", "form": "for rolling"},
+        {"id": "egg-beaten", "ingredient": "egg", "qty": 1, "unit": "", "form": "beaten"}
+      ],
+      "steps": [
+        {"id": "line-tin", "text": "Grease the pie tin with {butter-tin}. Dust the worktop with {flour-rolling} and roll the larger piece of pastry into a circle about 36 cm across and 4 mm thick. Ease it into the tin without stretching it, and leave the edges hanging over."},
+        {"id": "fill", "text": "Spoon in the cold filling and level it, slightly higher in the middle. Brush the pastry rim with some of {egg-beaten}."},
+        {"id": "lid", "text": "Roll the smaller piece into a circle about 26 cm across and lay it on top. Press the edges together, trim off the extra and crimp with a fork or your fingers. Cut a 1 cm hole in the middle to let the steam out."},
+        {"id": "chill-pie", "text": "Brush the top with beaten egg, saving a little. Chill the pie while the oven heats.", "timers": [{"label": "Chill the pie", "seconds": 1200}]}
+      ]
+    },
+    {
+      "id": "bake", "name": "Bake and serve", "after": ["build"],
+      "prep": [
+        {"id": "heat-oven-bake", "task": "While the pie chills, heat the oven to 200 °C, 180 °C fan, gas mark 6, with a baking tray inside"}
+      ],
+      "steps": [
+        {"id": "bake-pie", "text": "Brush the pie with the last of the egg and set it on the hot tray. Bake, and lay foil loosely over the top if it browns too soon.", "until": "deep golden, and 75 °C in the middle when you push a thermometer through the steam hole", "timers": [{"label": "Check the colour of the pie", "seconds": 2100}, {"label": "Check the middle of the pie", "seconds": 3300}], "tip": "The hot tray starts crisping the base straight away."},
+        {"id": "rest-pie", "text": "Rest the pie in its tin so that the filling settles.", "timers": [{"label": "Rest the pie", "seconds": 600}]},
+        {"id": "serve", "text": "Meanwhile, bring the spare gravy to the boil in a small pan, with a splash of water if it is too thick. Cut the pie into wedges and serve with the gravy in a jug."}
+      ]
+    }
+  ],
+  "notes": [
+    "Serve with mash or chips, and peas or buttered cabbage.",
+    "Short of time: skip the pastry stage and use 850 g of ready-made shortcrust.",
+    "Make ahead: the filling and pastry can be made the day before. Or freeze the whole pie before baking, without the egg on top, for up to 3 months. Thaw it fully in the fridge, about 24 hours, then glaze and bake.",
+    "Leftovers: put them in the fridge within 1 to 2 hours and eat within 2 days. Reheat once only, in the oven so that the pastry crisps, until steaming hot all the way through.",
+    "The alcohol does not all cook off, so the pie is not alcohol free."
+  ]
+}

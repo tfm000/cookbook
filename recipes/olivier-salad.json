@@ -1,0 +1,94 @@
+{
+  "schema": 1,
+  "title": "Olivier salad",
+  "summary": "The Russian New Year potato salad: small, even dice, sharp pickles, dill and just enough mayonnaise to coat.",
+  "section": "lunches",
+  "tags": {
+    "cuisine": ["Russia"],
+    "contains": ["beef", "celery", "eggs", "gluten", "meat", "milk", "mustard", "pork", "poultry", "soya", "sulphites"],
+    "other": ["Make ahead", "New Year", "Potatoes", "Salads"]
+  },
+  "servings": 6,
+  "time": {"active": 40, "total": 165},
+  "art": {
+    "vessel": "bowl", "base": "#ead9a0",
+    "bits": [
+      {"shape": "dot", "color": "#6f9a3c"},
+      {"shape": "chunk", "color": "#e58a3a"},
+      {"shape": "chunk", "color": "#e9a79a"},
+      {"shape": "leaf", "color": "#3f7034"}
+    ]
+  },
+  "equipment": ["Large saucepan", "Medium saucepan", "Tray", "Large mixing bowl"],
+  "ingredients": [
+    {"id": "potatoes", "name": "waxy potatoes", "qty": 500, "unit": "g", "group": "Fruit and vegetables", "note": "Such as Charlotte, all about the same size"},
+    {"id": "carrots", "name": "carrots", "qty": 200, "unit": "g", "group": "Fruit and vegetables", "note": "2 medium"},
+    {"id": "spring-onions", "name": "spring onion", "plural": "spring onions", "qty": 3, "unit": "", "group": "Fruit and vegetables"},
+    {"id": "dill", "name": "fresh dill", "qty": 10, "unit": "g", "group": "Fruit and vegetables"},
+    {"id": "eggs", "name": "large egg", "plural": "large eggs", "qty": 4, "unit": "", "group": "Dairy"},
+    {"id": "sausage", "name": "doktorskaya sausage", "qty": 250, "unit": "g", "group": "Meat", "note": "A mild boiled sausage from Russian and eastern European shops; pick one that is mostly pork. Mortadella without pistachios or thick-cut ham also works. Brands differ: some contain beef, chicken, wheat, soya, milk, egg, celery or mustard, so all are tagged. Check the label"},
+    {"id": "pickles", "name": "pickled cucumbers in brine", "qty": 200, "unit": "g", "group": "Tins and dry goods", "note": "Drained weight. Choose sour, salty Polish or Russian style ones, not sweet gherkins"},
+    {"id": "brine", "name": "brine from the cucumber jar", "qty": 1, "unit": "tbsp", "group": "Tins and dry goods", "buy": false},
+    {"id": "peas", "name": "tinned petits pois", "qty": 200, "unit": "g", "group": "Tins and dry goods", "note": "Drained weight, so check the tin. Avoid peas with added mint. Cooked, cooled frozen petits pois also work"},
+    {"id": "mayonnaise", "name": "full-fat mayonnaise", "qty": 180, "unit": "g", "group": "Tins and dry goods"},
+    {"id": "mustard", "name": "Dijon mustard", "qty": 2, "unit": "tsp", "group": "Tins and dry goods"},
+    {"id": "salt", "name": "fine salt", "qty": null, "unit": "tsp", "group": "Spices"},
+    {"id": "pepper", "name": "black pepper", "qty": null, "unit": "tsp", "group": "Spices"}
+  ],
+  "stages": [
+    {
+      "id": "boil", "name": "Boil the vegetables and eggs", "when": "Up to 1 day ahead, if you like",
+      "prep": [
+        {"id": "potatoes-whole", "ingredient": "potatoes", "qty": 500, "unit": "g", "form": "scrubbed, whole and unpeeled"},
+        {"id": "carrots-whole", "ingredient": "carrots", "qty": 200, "unit": "g", "form": "scrubbed, whole and unpeeled"},
+        {"id": "salt-water", "ingredient": "salt", "qty": null, "unit": "tsp", "form": "for the water"},
+        {"id": "eggs-whole", "ingredient": "eggs", "qty": 4, "unit": "", "form": "in their shells"}
+      ],
+      "steps": [
+        {"id": "boil-veg", "text": "Put {potatoes-whole} and {carrots-whole} in a large pan. Cover with cold water, add {salt-water} and bring to the boil. Turn down and simmer gently, starting the timer now.", "timers": [{"label": "Check the potatoes and carrots", "seconds": 1200}], "until": "a knife slides into the middle easily but the potatoes still hold their shape", "tip": "Skins on and whole keeps them from going watery. Lift out each piece as it is ready: thick ones can take 10 minutes longer."},
+        {"id": "boil-eggs", "text": "Meanwhile, lower {eggs-whole} into a pan of boiling water and simmer.", "timers": [{"label": "Hard-boil the eggs", "seconds": 600}], "until": "the yolks are fully set"},
+        {"id": "cool-eggs", "text": "Move the eggs to a bowl of very cold water.", "timers": [{"label": "Cool the eggs", "seconds": 600}]},
+        {"id": "cool-veg", "text": "Drain the potatoes and carrots and spread them on a tray to cool.", "timers": [{"label": "Cool the potatoes and carrots", "seconds": 2700}], "until": "completely cold to the touch", "tip": "Warm potatoes break up and make the mayonnaise oily."}
+      ]
+    },
+    {
+      "id": "dice", "name": "Dice everything small",
+      "prep": [
+        {"id": "sausage-dice", "ingredient": "sausage", "qty": 250, "unit": "g", "form": "skinned, in 7 mm dice"},
+        {"id": "pickles-dice", "ingredient": "pickles", "qty": 200, "unit": "g", "form": "in 7 mm dice, patted dry"},
+        {"id": "peas-drained", "ingredient": "peas", "qty": 200, "unit": "g", "form": "well drained"},
+        {"id": "onions-sliced", "ingredient": "spring-onions", "qty": 3, "unit": "", "form": "finely sliced"},
+        {"id": "dill-mix", "ingredient": "dill", "qty": 8, "unit": "g", "form": "finely chopped"}
+      ],
+      "steps": [
+        {"id": "dice-veg", "text": "Peel the cold potatoes, carrots and eggs. Cut them all into 7 mm dice, about the size of a pea.", "tip": "Even dice matter most here: every forkful should have a bit of everything. Wipe the knife between potatoes."},
+        {"id": "combine", "text": "Put the potatoes and carrots in a large bowl with {sausage-dice}, {pickles-dice}, {peas-drained}, {onions-sliced} and {dill-mix}. Turn over gently with a large spoon, then add the eggs last so that the yolks stay whole."}
+      ]
+    },
+    {
+      "id": "dress", "name": "Dress and chill",
+      "prep": [
+        {"id": "mayo-most", "ingredient": "mayonnaise", "qty": 150, "unit": "g"},
+        {"id": "mustard-all", "ingredient": "mustard", "qty": 2, "unit": "tsp"},
+        {"id": "brine-all", "ingredient": "brine", "qty": 1, "unit": "tbsp"},
+        {"id": "pepper-dress", "ingredient": "pepper", "qty": null, "unit": "tsp", "form": "freshly ground"},
+        {"id": "mayo-rest", "ingredient": "mayonnaise", "qty": 30, "unit": "g", "form": "held back"},
+        {"id": "salt-season", "ingredient": "salt", "qty": null, "unit": "tsp", "form": "only if needed"},
+        {"id": "dill-top", "ingredient": "dill", "qty": 2, "unit": "g", "form": "small sprigs"}
+      ],
+      "steps": [
+        {"id": "dressing", "text": "Stir {mayo-most}, {mustard-all}, {brine-all} and {pepper-dress} together in a small bowl."},
+        {"id": "fold", "text": "Fold the dressing gently through the salad.", "until": "every piece is lightly coated, not swimming"},
+        {"id": "chill", "text": "Cover and chill so that the flavours come together.", "timers": [{"label": "Chill the Olivier salad", "seconds": 3600}]},
+        {"id": "finish", "text": "Stir and taste. Loosen with {mayo-rest} if it looks dry, and add {salt-season}. Spoon into a serving bowl and top with {dill-top}.", "tip": "Season at the end: the pickles, sausage and mayonnaise are already salty."}
+      ]
+    }
+  ],
+  "notes": [
+    "Serves 6 as a light lunch with rye bread, or 8 to 10 as part of a spread.",
+    "This is the Soviet-era home version with boiled sausage. Lucien Olivier's 1860s Moscow original used game. The amounts are a balance of several Russian and American recipes; the Dijon and the spoonful of brine are modern touches.",
+    "For the older Stolichny style, swap the sausage for the same weight of cooked, cooled chicken breast.",
+    "To make ahead, keep the diced salad undressed in the fridge for up to 1 day, then dress it 1 hour before serving.",
+    "Keep it in the fridge until you serve it, and put leftovers back within 1 to 2 hours. Eat within 2 days of making. Do not freeze: the mayonnaise splits."
+  ]
+}

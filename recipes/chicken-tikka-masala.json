@@ -295,6 +295,9 @@
     {
       "id": "sauce",
       "name": "Masala sauce",
+      "after": [
+        "marinade"
+      ],
       "prep": [
         {
           "id": "onion-diced",
@@ -375,7 +378,8 @@
       "steps": [
         {
           "id": "soften-onions",
-          "text": "Melt {butter-all} with {oil-sauce} in a large frying pan over a medium heat. Add {onion-diced} and {salt-sauce} and cook until soft and golden, stirring often.",
+          "text": "Melt {butter-all} with {oil-sauce} in a large frying pan over a medium heat. Add {onion-diced} and {salt-sauce} and cook, stirring often.",
+          "until": "soft and golden",
           "timers": [
             {
               "label": "Soften the onions",
@@ -385,7 +389,8 @@
         },
         {
           "id": "fry-aromatics",
-          "text": "Add {garlic-sliced} and {ginger-sticks} and stir until fragrant.",
+          "text": "Add {garlic-sliced} and {ginger-sticks} and keep stirring.",
+          "until": "fragrant",
           "timers": [
             {
               "label": "Garlic and ginger",
@@ -405,7 +410,8 @@
         },
         {
           "id": "simmer-sauce",
-          "text": "Pour in {tomatoes-all} and {water-sauce}. Bring to a simmer, half cover and cook until thick.",
+          "text": "Pour in {tomatoes-all} and {water-sauce}. Bring to a simmer and half cover.",
+          "until": "thick",
           "timers": [
             {
               "label": "Simmer the sauce",
@@ -418,6 +424,9 @@
     {
       "id": "rice-stage",
       "name": "Rice",
+      "after": [
+        "marinade"
+      ],
       "prep": [
         {
           "id": "rice-rinsed",
@@ -459,6 +468,9 @@
     {
       "id": "grill",
       "name": "Grilled chicken",
+      "after": [
+        "marinade"
+      ],
       "prep": [
         {
           "id": "heat-grill",
@@ -474,7 +486,8 @@
       "steps": [
         {
           "id": "grill-chicken",
-          "text": "Brush the foil with {oil-tray} and spread out the marinated chicken in one layer. Grill until charred at the edges and cooked through, turning the pieces halfway.",
+          "text": "Brush the foil with {oil-tray} and spread out the marinated chicken in one layer. Grill, turning the pieces halfway.",
+          "until": "charred at the edges and 75 °C in the middle",
           "timers": [
             {
               "label": "Turn the chicken",
@@ -485,13 +498,18 @@
               "seconds": 720
             }
           ],
-          "tip": "The thickest piece should reach 75 °C in the middle."
+          "tip": "Use a clean plate and tongs for the cooked chicken."
         }
       ]
     },
     {
       "id": "finish",
       "name": "Finish and serve",
+      "after": [
+        "sauce",
+        "rice-stage",
+        "grill"
+      ],
       "prep": [
         {
           "id": "onion-rings",

@@ -57,10 +57,10 @@ ART: Spec = ({"vessel", "base", "bits"}, set())
 INGREDIENT: Spec = ({"id", "name", "qty", "unit"},
                     {"plural", "group", "note", "pack", "buy", "optional", "not_contains"})
 PACK: Spec = ({"qty", "unit", "name"}, {"plural"})
-STAGE: Spec = ({"id", "name", "prep", "steps"}, {"when"})
+STAGE: Spec = ({"id", "name", "prep", "steps"}, {"when", "after"})
 PORTION: Spec = ({"id", "ingredient", "qty", "unit"}, {"form", "shared"})
 TASK: Spec = ({"id", "task"}, {"timers"})
-STEP: Spec = ({"id", "text"}, {"timers", "tip"})
+STEP: Spec = ({"id", "text"}, {"timers", "tip", "until"})
 TIMER: Spec = ({"label", "seconds"}, set())
 
 # What ingredients usually contain, as "tags: words". The longest match wins, so a phrase such as "peanut butter"
@@ -439,11 +439,16 @@ def check(recipe: Any, recipe_id: str) -> list[str]:
     broken: set[str] = set()                   # ingredients with a portion that cannot be added up
     used: defaultdict[str, list[dict[str, Any]]] = defaultdict(list)
     tokens: list[tuple[str, int, str]] = []
+    earlier: list[str] = []                    # ids of the stages so far
     for number, (at, stage) in enumerate(items(recipe, "stages", "")):
         fields(stage, STAGE, at)
         if not isinstance(stage, dict):
             continue
         texts(stage, "name when", at)
+        if "after" in stage and not (_different(stage["after"]) and set(stage["after"]) <= set(earlier)):
+            out.append(f"{at}: 'after' must be a list of different ids of earlier stages ({', '.join(earlier) or 'none yet'})")
+        if isinstance(stage.get("id"), str):
+            earlier.append(stage["id"])
         for where, p in items(stage, "prep", f"{at}: ", empty=True):
             if isinstance(p, dict) and "task" in p:
                 fields(p, TASK, where)
@@ -470,10 +475,9 @@ def check(recipe: Any, recipe_id: str) -> list[str]:
             fields(step, STEP, where)
             if not isinstance(step, dict):
                 continue
-            texts(step, "text tip", where)
+            texts(step, "text tip until", where)
             timers(step, where)
-            if "{" in str(step.get("tip", "")):
-                out.append(f"{where}: portions go in 'text', not 'tip'")
+            out.extend(f"{where}: portions go in 'text', not '{k}'" for k in ("tip", "until") if "{" in str(step.get(k, "")))
             text = step["text"] if isinstance(step.get("text"), str) else ""
             if re.search(r"[{}]", TOKEN.sub("", text)):
                 out.append(f"{where}: unmatched brace")
@@ -546,7 +550,7 @@ PLAIN_QTY = re.compile(rf"(?<![\w.,/–-])(?:{_COUNT}\s*{_MEASURE}\b{_SIZE}|(?<!
 
 def warn(recipe: dict[str, Any]) -> list[str]:
     """Things in a valid recipe that are probably mistakes: amounts in plain text, which never scale."""
-    texts = [(f"step {s['id']}", f"{s['text']} | {s.get('tip', '')}") for stage in recipe["stages"] for s in stage["steps"]]
+    texts = [(f"step {s['id']}", f"{s['text']} | {s.get('tip', '')} | {s.get('until', '')}") for stage in recipe["stages"] for s in stage["steps"]]
     texts += [(f"prep {p['id']}", p["task"]) for stage in recipe["stages"] for p in stage["prep"] if "task" in p]
     return [f"{where}: '{found[0]}' is plain text, so it will not change with the servings; make it a portion"
             for where, text in texts for found in PLAIN_QTY.finditer(text)]

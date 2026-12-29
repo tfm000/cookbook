@@ -1,0 +1,202 @@
+{
+  "schema": 1,
+  "title": "Vodka and pear nastoyka",
+  "summary": "Ripe pears and vanilla steeped in vodka for two weeks, then softened with honey. Serve ice cold in small glasses.",
+  "source": "Abel & Cole, Peter's Food Adventures and Lifehacker.ru",
+  "section": "drinks",
+  "tags": {
+    "cuisine": [
+      "Russia"
+    ],
+    "contains": [
+      "alcohol"
+    ],
+    "other": [
+      "Make ahead",
+      "Nastoyka",
+      "Vegetarian"
+    ]
+  },
+  "servings": 15,
+  "makes": {
+    "qty": 750,
+    "name": "ml"
+  },
+  "time": {
+    "active": 30,
+    "total": 24510
+  },
+  "art": {
+    "vessel": "glass",
+    "base": "#e8d27a",
+    "bits": [
+      {
+        "shape": "chunk",
+        "color": "#f4ecc2"
+      },
+      {
+        "shape": "strip",
+        "color": "#5a3a22"
+      },
+      {
+        "shape": "drizzle",
+        "color": "#d99a2b"
+      }
+    ]
+  },
+  "equipment": [
+    "2 litre glass jar with a tight lid",
+    "Fine sieve",
+    "Muslin or coffee filters",
+    "Funnel",
+    "1 litre bottle with a tight lid"
+  ],
+  "ingredients": [
+    {
+      "id": "pears",
+      "name": "ripe, fragrant pears",
+      "qty": 700,
+      "unit": "g",
+      "group": "Fruit and vegetables",
+      "note": "About 4 medium. Conference or Williams both work"
+    },
+    {
+      "id": "vanilla",
+      "name": "vanilla pod",
+      "qty": 0.5,
+      "unit": "",
+      "group": "Baking",
+      "plural": "vanilla pods"
+    },
+    {
+      "id": "honey",
+      "name": "runny honey",
+      "qty": 2,
+      "unit": "tbsp",
+      "group": "Baking"
+    },
+    {
+      "id": "vodka",
+      "name": "plain vodka, 40%",
+      "qty": 700,
+      "unit": "ml",
+      "group": "Drinks",
+      "pack": {
+        "qty": 70,
+        "unit": "cl",
+        "name": "bottle"
+      }
+    }
+  ],
+  "stages": [
+    {
+      "id": "infuse",
+      "name": "Infuse",
+      "when": "17 days before serving",
+      "prep": [
+        {
+          "id": "clean-jar",
+          "task": "Wash the jar and its lid in hot soapy water, rinse well and dry completely"
+        },
+        {
+          "id": "pears-sliced",
+          "ingredient": "pears",
+          "qty": 700,
+          "unit": "g",
+          "form": "washed, cored and cut into 1 cm slices, skin on"
+        },
+        {
+          "id": "vanilla-split",
+          "ingredient": "vanilla",
+          "qty": 0.5,
+          "unit": "",
+          "form": "split lengthways"
+        },
+        {
+          "id": "vodka-all",
+          "ingredient": "vodka",
+          "qty": 700,
+          "unit": "ml"
+        }
+      ],
+      "steps": [
+        {
+          "id": "fill-jar",
+          "text": "Put {pears-sliced} and {vanilla-split} in the jar. Pour in {vodka-all}, press the fruit down so that it is fully covered, and close the lid.",
+          "tip": "Fruit that sticks out of the vodka browns and can go mouldy."
+        },
+        {
+          "id": "week-one",
+          "text": "Leave in a cool, dark place. Shake gently every day or two, and check that the fruit is still covered.",
+          "timers": [
+            {
+              "label": "Pear nastoyka: first taste",
+              "seconds": 604800
+            }
+          ]
+        },
+        {
+          "id": "week-two",
+          "text": "Taste it. For a fuller pear flavour, close the jar and leave it for a second week. If you already like it, go on to the next stage.",
+          "timers": [
+            {
+              "label": "Pear nastoyka: ready to strain",
+              "seconds": 604800
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "finish",
+      "name": "Strain and sweeten",
+      "when": "3 days before serving",
+      "prep": [
+        {
+          "id": "clean-bottle",
+          "task": "Wash the bottle, funnel, sieve and muslin in hot soapy water, rinse well and dry"
+        },
+        {
+          "id": "honey-first",
+          "ingredient": "honey",
+          "qty": 1,
+          "unit": "tbsp"
+        },
+        {
+          "id": "honey-more",
+          "ingredient": "honey",
+          "qty": 1,
+          "unit": "tbsp",
+          "form": "only if you like it sweeter"
+        }
+      ],
+      "steps": [
+        {
+          "id": "strain",
+          "text": "Strain through the sieve into a jug, pressing the pears lightly. Strain again through the muslin or a coffee filter.",
+          "tip": "Pressing hard gives you more, but makes it cloudy."
+        },
+        {
+          "id": "sweeten",
+          "text": "Stir in {honey-first} until it dissolves. Taste, and stir in {honey-more}."
+        },
+        {
+          "id": "rest",
+          "text": "Pour into the bottle, close it and rest it in the fridge. Pour it off any sediment and serve ice cold.",
+          "timers": [
+            {
+              "label": "Pear nastoyka: rested and ready",
+              "seconds": 259200
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "notes": [
+    "Yield and strength are calculated, not measured. It ends up at roughly 20 to 25% alcohol, because juice from the pears dilutes the vodka.",
+    "Storage: keep it in the fridge in a closed bottle. Best within 1 month. If you see mould or fizzing, or it smells wrong, throw it away.",
+    "Pear is a delicate flavour, so use the ripest, most fragrant pears you can find. For the spiced version common in Russian recipes, add a cinnamon stick for the last 2 or 3 days.",
+    "The strained pears are alcoholic. Keep them in the fridge, eat within 2 days over ice cream or in a cake, and keep them away from children."
+  ]
+}

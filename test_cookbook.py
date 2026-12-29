@@ -121,6 +121,7 @@ class CheckTest(RecipeTest):
 
     def test_duplicate_id(self) -> None:
         self.r["stages"][1]["id"] = "marinade"
+        del self.r["stages"][4]["after"]
         self.only("ids must be unique")
 
     def test_mixed_units(self) -> None:
@@ -163,6 +164,18 @@ class FormatTest(RecipeTest):
         for bad in ({"qty": 0, "name": "cookies"}, {"qty": 24}, {"qty": 24, "name": ""}, 24):
             self.r["makes"] = bad
             self.problem("makes")
+
+    def test_after(self) -> None:
+        for after, good in (([], True), (["marinade"], True), (["marinade", "marinade"], False), (["grill"], False),
+                            (["sauce"], False), (["nope"], False), ("marinade", False), ([1], False), (None, False)):
+            self.r["stages"][1]["after"] = after
+            self.assertEqual(not check(self.r, "curry"), good, after)
+
+    def test_until(self) -> None:
+        step = self.r["stages"][1]["steps"][0]
+        for until, good in (("golden", True), ("", False), (3, False), ("{butter-all} melts", False)):
+            step["until"] = until
+            self.assertEqual(not check(self.r, "curry"), good, until)
 
     def test_units_vessel_and_long_timer(self) -> None:
         self.r["art"]["vessel"] = "glass"
