@@ -51,9 +51,9 @@ Required unless marked optional. Unknown or repeated fields are errors. Text is 
 - `section`: breakfasts, brunches, lunches, snacks, dinners, desserts or drinks.
 - `tags.cuisine`: countries or regions, `[]` if none. `tags.contains`: see Allergens. `tags.other` (optional): free tags. Reuse existing spellings; different capitals or outer spaces are errors.
 - `ingredients`: the shopping list. `id`, `name`, `qty` (total for all stages; `null` = to taste), `unit`. Optional: `plural` ("onions"; required when `unit` is `""` and there is a qty), `group` (shop aisle), `note`, `pack` (`qty`, `unit`, `name`, optional `plural`: a 400 g tin), `buy: false` (tap water), `optional: true`, `not_contains`.
-- `stages`: in cooking order. `id`, `name`, `prep` (may be `[]`), `steps`; optional `when` ("The night before").
+- `stages`: in cooking order. `id`, `name`, `prep` (may be `[]`), `steps`; optional `when` ("The night before") and `after`: ids of the earlier stages that must be finished first, so that the page can show which stages overlap. Without it a stage waits for the one before; `[]` = it can start at any time.
 - `prep` holds portions (`id`, `ingredient`, `qty`, `unit`; optional `form`, `shared`) and jobs (`id`, `task`; optional `timers`).
-- `steps`: `id`, `text`; optional `timers`, `tip`.
+- `steps`: `id`, `text`; optional `timers`, `tip`, and `until`: what done looks like, read after the word "Until" ("soft and golden").
 - `timers`: `label` that makes sense by itself, and `seconds`, whole, up to 604800 (7 days). No timer? Leave `timers` out, never `[]`.
 - Optional: `summary`; `source` (a valid https address, or text such as a book name); `equipment` and `notes` (lists of text); `makes` (`qty`, `name`: the yield); `sample` (`true` on demonstrations only); `art`.
 - `art` needs all of `vessel` (pan, bowl, tray, plate, glass), `base` (colour like `#d9531e`) and `bits`, a list of `shape` (chunk, leaf, ring, dot, drizzle, strip) with `color`.
@@ -64,7 +64,7 @@ Units: g, kg; ml, cl, l, tsp (5 ml), tbsp (15 ml); `""` for whole items, clove, 
 
 - Ids are lower-case words joined by hyphens, unique in the whole recipe.
 - Every ingredient has at least one portion, and its portions add up to its `qty`.
-- Every portion is written exactly once as `{portion-id}` in a step's `text`, in its own stage or a later one. Never use the ingredient's id, and never a portion in a `tip`. Used twice? Make two portions.
+- Every portion is written exactly once as `{portion-id}` in a step's `text`, in its own stage or a later one. Never use the ingredient's id, and never a portion in a `tip` or `until`. Used twice? Make two portions.
 - The page fills in the amount, name and form. An amount typed as plain text does not scale, so "add 200 ml more water" gives a warning: make it a portion. Sizes (4 cm) and temperatures are fine.
 - To taste: `qty: null` for the ingredient and all its portions. Extra for dusting or greasing: a `null` portion beside the measured ones.
 - Split items: 3 eggs, separated, are one portion of 3 with form "yolks" and a later one of 3 with form "whites" and `shared: true`. The same goes for a lemon's zest and juice. Shared portions are not added up, follow one that is not shared, and never exceed the total.
@@ -87,3 +87,5 @@ Units: g, kg; ml, cl, l, tsp (5 ml), tbsp (15 ml); `""` for whole items, clove, 
 ## Change the page or the format
 
 `index.html` is the whole page, without build tools; `cookbook.py build _site` puts it beside a `recipes.json` made from all recipes, with `fonts/`. Change a format in the page, checker, recipes and this guide together, then run `python3 -m unittest`. After changing the page, run `npx playwright test` (setup in `README.md`), and add a test for new behaviour. Food words are in `FOOD_WORDS` in `cookbook.py`.
+
+The look, all set in `:root`: each dish tints its own page (`--tint`, from `art.base`). Bottle green acts, yolk is only for timers, tomato only for finished ones. One typeface, Mona Sans, wide and heavy in titles. Text has 4.5:1 contrast in light and dark. Buttons are 44 px or taller, 64 px in the cooking view (`#recipe-id/cook`).

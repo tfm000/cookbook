@@ -2,6 +2,11 @@
   "name": "cookbook-tests",
   "private": true,
   "description": "Browser tests only. The site itself needs no packages.",
-  "scripts": { "test": "playwright test" },
-  "devDependencies": { "@playwright/test": "1.63.0" }
+  "scripts": {
+    "test": "playwright test"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@playwright/test": "1.63.0"
+  }
 }
