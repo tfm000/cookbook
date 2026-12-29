@@ -1,0 +1,467 @@
+{
+  "schema": 1,
+  "title": "Côte de boeuf with peppercorn sauce",
+  "summary": "One thick rib-eye on the bone, salted overnight, cooked slowly in a low oven, then seared hard and basted in garlic and thyme butter. Pink from edge to edge, with a dark crust.",
+  "section": "dinners",
+  "tags": {
+    "cuisine": [
+      "France"
+    ],
+    "contains": [
+      "alcohol",
+      "beef",
+      "celery",
+      "gluten",
+      "meat",
+      "milk"
+    ],
+    "other": [
+      "Steak",
+      "Date night"
+    ]
+  },
+  "servings": 2,
+  "time": {
+    "active": 40,
+    "total": 815
+  },
+  "source": "recipes by Alton Brown, Sip and Feast, Arla, RecipeTin Eats and Delicious magazine, compared and combined",
+  "art": {
+    "vessel": "plate",
+    "base": "#8c3b2a",
+    "bits": [
+      {
+        "shape": "strip",
+        "color": "#c4574a"
+      },
+      {
+        "shape": "drizzle",
+        "color": "#d9b98c"
+      },
+      {
+        "shape": "dot",
+        "color": "#6f7d3c"
+      },
+      {
+        "shape": "leaf",
+        "color": "#4f7a3a"
+      }
+    ]
+  },
+  "equipment": [
+    "Instant-read meat thermometer",
+    "Wire rack that fits over a baking tray",
+    "Heavy cast iron or stainless steel frying pan",
+    "Small saucepan",
+    "Pestle and mortar"
+  ],
+  "notes": [
+    "Other levels of doneness: for medium, take the steak out of the oven at 52 °C and expect about 60 °C at the end. For medium-well, take it out at 57 °C and expect about 66 °C.",
+    "Pink beef is safe only when it is a whole cut and every outside surface has been seared. Do not use a rolled, stuffed or mechanically tenderised joint. As a precaution for anyone very young, older, pregnant or with a weak immune system, cook the middle to 70 °C for 2 minutes.",
+    "The oven time depends on thickness and on how cold the steak is, so trust the thermometer and not the clock.",
+    "To feed 4, cook two steaks of this size and sear them one at a time. One larger steak would need a different oven time.",
+    "Good with chips and a sharp green salad or watercress.",
+    "Leftovers: put in the fridge within 1 to 2 hours and eat within 2 days. The steak is best cold in a sandwich or salad. Reheat the sauce once, gently, until steaming hot."
+  ],
+  "ingredients": [
+    {
+      "id": "steak",
+      "name": "côte de boeuf (rib-eye on the bone)",
+      "qty": 900,
+      "unit": "g",
+      "note": "One steak, about 5 cm thick. Ask a butcher for a well marbled, dry-aged one",
+      "group": "Meat"
+    },
+    {
+      "id": "butter",
+      "name": "unsalted butter",
+      "qty": 65,
+      "unit": "g",
+      "group": "Dairy"
+    },
+    {
+      "id": "cream",
+      "name": "double cream",
+      "qty": 100,
+      "unit": "ml",
+      "group": "Dairy"
+    },
+    {
+      "id": "shallot",
+      "name": "shallot",
+      "qty": 1,
+      "unit": "",
+      "plural": "shallots",
+      "group": "Fruit and vegetables"
+    },
+    {
+      "id": "garlic",
+      "name": "garlic",
+      "qty": 4,
+      "unit": "clove",
+      "group": "Fruit and vegetables"
+    },
+    {
+      "id": "thyme",
+      "name": "fresh thyme",
+      "qty": 5,
+      "unit": "sprig",
+      "group": "Fruit and vegetables"
+    },
+    {
+      "id": "stock",
+      "name": "low-salt beef stock",
+      "qty": 200,
+      "unit": "ml",
+      "note": "Many brands contain celery and some contain gluten. Check the label if that matters to you",
+      "group": "Tins and dry goods"
+    },
+    {
+      "id": "green-pepper",
+      "name": "green peppercorns in brine",
+      "qty": 1,
+      "unit": "tbsp",
+      "group": "Tins and dry goods"
+    },
+    {
+      "id": "oil",
+      "name": "rapeseed oil",
+      "qty": 1,
+      "unit": "tbsp",
+      "note": "Or another oil that takes high heat. Not extra virgin olive oil",
+      "group": "Tins and dry goods"
+    },
+    {
+      "id": "salt",
+      "name": "fine sea salt",
+      "qty": 9,
+      "unit": "g",
+      "note": "1% of the weight of the steak, about 1½ level teaspoons",
+      "group": "Spices"
+    },
+    {
+      "id": "black-pepper",
+      "name": "black peppercorns",
+      "qty": 2,
+      "unit": "tsp",
+      "group": "Spices"
+    },
+    {
+      "id": "flaky-salt",
+      "name": "flaky sea salt",
+      "qty": null,
+      "unit": "tsp",
+      "group": "Spices"
+    },
+    {
+      "id": "brandy",
+      "name": "brandy or cognac",
+      "qty": 60,
+      "unit": "ml",
+      "group": "Drinks"
+    }
+  ],
+  "stages": [
+    {
+      "id": "salting",
+      "name": "Salt the steak",
+      "when": "The night before, 12 to 24 hours ahead",
+      "after": [],
+      "prep": [
+        {
+          "id": "steak-all",
+          "ingredient": "steak",
+          "qty": 900,
+          "unit": "g",
+          "form": "patted dry"
+        },
+        {
+          "id": "salt-steak",
+          "ingredient": "salt",
+          "qty": 9,
+          "unit": "g"
+        }
+      ],
+      "steps": [
+        {
+          "id": "salt-all-over",
+          "text": "Rub {salt-steak} all over {steak-all}, including the edges. Set it on a rack over a tray and leave it uncovered in the fridge overnight, below and away from food that is ready to eat.",
+          "tip": "The salt seasons the middle and the cold air dries the surface, which gives a better crust."
+        }
+      ]
+    },
+    {
+      "id": "slow-oven",
+      "name": "Cook slowly in the oven",
+      "after": [
+        "salting"
+      ],
+      "prep": [
+        {
+          "id": "heat-oven",
+          "task": "Heat the oven to 120 °C, 100 °C fan, gas mark ½"
+        }
+      ],
+      "steps": [
+        {
+          "id": "roast",
+          "text": "Put the steak, still on its rack and tray, in the middle of the oven straight from the fridge. Start checking when the timer ends, with the thermometer in the thickest part and away from the bone. Then check every 5 minutes. Expect 45 to 70 minutes in all.",
+          "until": "the middle reads 46 °C, for medium-rare",
+          "timers": [
+            {
+              "label": "First temperature check on the steak",
+              "seconds": 2400
+            }
+          ]
+        },
+        {
+          "id": "rest-first",
+          "text": "Rest the steak on its rack while you heat the frying pan.",
+          "timers": [
+            {
+              "label": "Rest the steak before searing",
+              "seconds": 600
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sauce",
+      "name": "Peppercorn sauce",
+      "when": "While the steak is in the oven",
+      "after": [],
+      "prep": [
+        {
+          "id": "shallot-all",
+          "ingredient": "shallot",
+          "qty": 1,
+          "unit": "",
+          "form": "finely chopped"
+        },
+        {
+          "id": "butter-sauce",
+          "ingredient": "butter",
+          "qty": 15,
+          "unit": "g"
+        },
+        {
+          "id": "pepper-sauce",
+          "ingredient": "black-pepper",
+          "qty": 1,
+          "unit": "tsp",
+          "form": "coarsely crushed"
+        },
+        {
+          "id": "brandy-all",
+          "ingredient": "brandy",
+          "qty": 60,
+          "unit": "ml"
+        },
+        {
+          "id": "stock-all",
+          "ingredient": "stock",
+          "qty": 200,
+          "unit": "ml"
+        },
+        {
+          "id": "cream-all",
+          "ingredient": "cream",
+          "qty": 100,
+          "unit": "ml"
+        },
+        {
+          "id": "green-all",
+          "ingredient": "green-pepper",
+          "qty": 1,
+          "unit": "tbsp",
+          "form": "drained and rinsed"
+        }
+      ],
+      "steps": [
+        {
+          "id": "soften",
+          "text": "Melt {butter-sauce} in a small saucepan over a medium-low heat. Cook {shallot-all} and {pepper-sauce} gently.",
+          "until": "the shallot is soft but not brown",
+          "timers": [
+            {
+              "label": "Soften the shallot",
+              "seconds": 240
+            }
+          ]
+        },
+        {
+          "id": "reduce-brandy",
+          "text": "Take the pan off the heat and pour in {brandy-all}. Return it to a medium heat and let it bubble.",
+          "until": "it is syrupy and no longer smells sharp",
+          "timers": [
+            {
+              "label": "Reduce the brandy",
+              "seconds": 120
+            }
+          ],
+          "tip": "Brandy can catch fire. Pour it from a cup, not the bottle, and turn the extractor off for this step."
+        },
+        {
+          "id": "reduce-stock",
+          "text": "Add {stock-all} and boil.",
+          "until": "reduced by about two thirds",
+          "timers": [
+            {
+              "label": "Reduce the stock",
+              "seconds": 420
+            }
+          ]
+        },
+        {
+          "id": "add-cream",
+          "text": "Stir in {cream-all} and {green-all} and simmer gently. Take off the heat and cover.",
+          "until": "it coats the back of a spoon",
+          "timers": [
+            {
+              "label": "Simmer the sauce",
+              "seconds": 240
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sear",
+      "name": "Sear and baste",
+      "after": [
+        "slow-oven"
+      ],
+      "prep": [
+        {
+          "id": "oil-pan",
+          "ingredient": "oil",
+          "qty": 1,
+          "unit": "tbsp"
+        },
+        {
+          "id": "butter-baste",
+          "ingredient": "butter",
+          "qty": 50,
+          "unit": "g",
+          "form": "cubed"
+        },
+        {
+          "id": "garlic-all",
+          "ingredient": "garlic",
+          "qty": 4,
+          "unit": "clove",
+          "form": "skin on, lightly crushed"
+        },
+        {
+          "id": "thyme-all",
+          "ingredient": "thyme",
+          "qty": 5,
+          "unit": "sprig"
+        }
+      ],
+      "steps": [
+        {
+          "id": "heat-pan",
+          "text": "Turn the extractor on. Heat a dry heavy frying pan over a high heat while the steak rests. Pat the steak dry again.",
+          "until": "a drop of water vanishes almost at once",
+          "timers": [
+            {
+              "label": "Heat the frying pan",
+              "seconds": 300
+            }
+          ]
+        },
+        {
+          "id": "edges",
+          "text": "Add {oil-pan}. Hold the steak on its edges with tongs, fat side first, and sear all the way round, including the ends and beside the bone.",
+          "until": "the fat is golden and no raw edge is left",
+          "timers": [
+            {
+              "label": "Sear the edges",
+              "seconds": 90
+            }
+          ]
+        },
+        {
+          "id": "first-side",
+          "text": "Lay the steak flat and press it down lightly.",
+          "until": "it has a deep brown crust",
+          "timers": [
+            {
+              "label": "Sear the first side",
+              "seconds": 60
+            }
+          ]
+        },
+        {
+          "id": "second-side",
+          "text": "Turn it over and sear the other side.",
+          "until": "it has a deep brown crust",
+          "timers": [
+            {
+              "label": "Sear the second side",
+              "seconds": 60
+            }
+          ]
+        },
+        {
+          "id": "baste",
+          "text": "Lower the heat to medium. Add {butter-baste}, {garlic-all} and {thyme-all}. Tilt the pan and spoon the foaming butter over the steak, turning it once.",
+          "until": "the butter smells nutty and the middle reads 50 to 52 °C",
+          "timers": [
+            {
+              "label": "Baste the steak",
+              "seconds": 60
+            }
+          ],
+          "tip": "If the butter starts to turn black, take the pan off the heat."
+        },
+        {
+          "id": "rest-last",
+          "text": "Move the steak to a warm board and rest it. The middle climbs a few degrees more.",
+          "until": "the middle reads about 54 °C",
+          "timers": [
+            {
+              "label": "Rest the steak before carving",
+              "seconds": 300
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "serve",
+      "name": "Carve and serve",
+      "after": [
+        "sear",
+        "sauce"
+      ],
+      "prep": [
+        {
+          "id": "pepper-finish",
+          "ingredient": "black-pepper",
+          "qty": 1,
+          "unit": "tsp",
+          "form": "coarsely crushed"
+        },
+        {
+          "id": "flaky-finish",
+          "ingredient": "flaky-salt",
+          "qty": null,
+          "unit": "tsp"
+        }
+      ],
+      "steps": [
+        {
+          "id": "warm-sauce",
+          "text": "Warm the sauce gently. Stir in the juices from the board, then taste it. It may need no salt."
+        },
+        {
+          "id": "carve",
+          "text": "Cut along the bone to free the meat, then slice it across the grain, about 1.5 cm thick. Scatter with {pepper-finish} and {flaky-finish}, and serve with the sauce."
+        }
+      ]
+    }
+  ]
+}
