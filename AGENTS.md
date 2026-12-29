@@ -72,10 +72,9 @@ Units: g, kg; ml, cl, l, tsp (5 ml), tbsp (15 ml); `""` for whole items, clove, 
 
 ## Images
 
-Every recipe has one AI-generated image, and all share one style.
-
-- `art.image` describes the finished dish as this recipe serves it: the vessel, what can be seen, the colours, the garnish. Name nothing that is not in the recipe. Leave out light, background and camera: `IMAGE_STYLE` in `cookbook.py` adds them to every image.
-- `python3 cookbook.py images` lists the images still to be made, with the prompt and file name of each (WebP, 768 x 768, in `images/`). A new description or style gives a new file name, so the old image counts as out of date.
+- Every recipe has one AI-generated image, all in one style. `art.image` describes the dish as served: vessel, colours, garnish, nothing that is not in the recipe. `IMAGE_STYLE` in `cookbook.py` adds light, background and camera.
+- `python3 cookbook.py images` lists the images still to be made, with prompt and file name. A new description or style gives a new name, so the old image is out of date: delete it once replaced.
+- No image generator at hand? Give the owner the prompt for ChatGPT, asking for a square image with an existing one attached as the style to match. Then save theirs: `convert in.png -resize 768x768 -strip -quality 82 images/<file>`.
 - Look at each new image next to its recipe. If something is wrong or missing, reword `art.image` and make it again.
 
 ## Allergens
@@ -95,6 +94,6 @@ Every recipe has one AI-generated image, and all share one style.
 
 ## Change the page or the format
 
-`index.html` is the whole page, without build tools; `cookbook.py build _site` puts it beside a `recipes.json` made from all recipes, with `fonts/`. Change a format in the page, checker, recipes and this guide together, then run `python3 -m unittest`. After changing the page, run `npx playwright test` (setup in `README.md`), and add a test for new behaviour. Food words are in `FOOD_WORDS` in `cookbook.py`.
+`index.html` is the whole page, without build tools; `cookbook.py build _site` puts it beside a `recipes.json` made from all recipes, with `fonts/` and `icons/` (draw in `icon.svg`, then export the two PNG sizes; `icon-180.png` has square corners because phones round them). Change a format in the page, checker, recipes and this guide together, then run `python3 -m unittest`. After changing the page, run `npx playwright test` (setup in `README.md`), and add a test for new behaviour. Food words are in `FOOD_WORDS` in `cookbook.py`.
 
 The look, all set in `:root`: each dish tints its own page (`--tint`, from `art.base`). Bottle green acts, yolk is only for timers, tomato only for finished ones. One typeface, Mona Sans, wide and heavy in titles. Text has 4.5:1 contrast in light and dark. Buttons are 44 px or taller, 64 px in the cooking view (`#recipe-id/cook`).

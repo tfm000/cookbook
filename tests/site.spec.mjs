@@ -65,6 +65,21 @@ test('every published recipe opens, fits the screen and loads nothing from elsew
   expect(outside).toEqual([]);
 });
 
+test('the page has an icon for tabs and for the home screen', async ({page}) => {
+  await open(page);
+  const icons = await page.evaluate(() => Promise.all(
+    [...document.querySelectorAll('link[rel=icon],link[rel=apple-touch-icon]')].map(async link => {
+      const image = new Image();
+      image.src = link.href;
+      await image.decode();
+      return [link.rel, link.type, image.naturalWidth];
+    })));
+  expect(icons.map(([rel]) => rel)).toEqual(['icon', 'icon', 'apple-touch-icon']);
+  expect(icons[0][2]).toBe(48);
+  expect(icons[1][1]).toBe('image/svg+xml');
+  expect(icons[2][2]).toBe(180);
+});
+
 test('sections are in order and recipes are A to Z', async ({page}) => {
   await open(page);
   expect(await page.locator('#shelf h2').allInnerTexts()).toEqual(['Lunches', 'Dinners', 'Desserts', 'Drinks']);
@@ -140,6 +155,23 @@ test('several timers run at once, pause, extend, outlive a reload and ring', asy
   await expect(sheet(page).locator('time')).toHaveText(paused);
   await sheet(page).getByRole('button', {name: '+1 min'}).click();
   expect(+(await sheet(page).locator('time').innerText()).split(':')[0]).toBe(+paused.split(':')[0] + 1);
+  await sheet(page).getByRole('button', {name: 'Cancel'}).click();
+  await expect(sheet(page)).toBeHidden();
+  await expect(dock(page)).toBeHidden();
+});
+
+test('recipes that arrive late leave an open timer alone', async ({page}) => {
+  await open(page, 'curry');
+  await start(page, 'Soften the onions');
+  let arrive;
+  const late = new Promise(resolve => { arrive = resolve; });
+  await page.unroute('**/recipes.json');
+  await page.route('**/recipes.json', async route => { await late; await route.fulfill({json: book}); });
+  await page.reload();
+  await chip(page, 'Soften the onions').click();
+  arrive();
+  await expect(page.getByRole('heading', {name: curry.title, includeHidden: true})).toHaveCount(1);
+  await expect(sheet(page)).toBeVisible();
   await sheet(page).getByRole('button', {name: 'Cancel'}).click();
   await expect(sheet(page)).toBeHidden();
   await expect(dock(page)).toBeHidden();

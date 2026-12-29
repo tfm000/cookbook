@@ -23,8 +23,9 @@ from typing import Any, Iterator, TextIO
 from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parent
-SOURCES = {"recipes", "images", "fonts", "testdata", ".git", ".github"}  # folders never to build into
-OUTPUT = {"index.html", "recipes.json", "fonts", "images"}
+ASSETS = ("fonts", "icons")  # folders copied to the site as they are
+SOURCES = {"recipes", "images", *ASSETS, "testdata", ".git", ".github"}  # folders never to build into
+OUTPUT = {"index.html", "recipes.json", "images", *ASSETS}
 SCHEMA = 1
 KEBAB = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
 HEX = re.compile(r"#[0-9a-fA-F]{6}")
@@ -628,8 +629,9 @@ def build(recipes: dict[str, Any], out: Path) -> None:
         raise ValueError(f"{out} holds other files; use a new folder such as _site")
     out.mkdir(parents=True, exist_ok=True)
     shutil.copyfile(ROOT / "index.html", out / "index.html")
-    if (ROOT / "fonts").is_dir():
-        shutil.copytree(ROOT / "fonts", out / "fonts", dirs_exist_ok=True)
+    for name in ASSETS:
+        if (ROOT / name).is_dir():
+            shutil.copytree(ROOT / name, out / name, dirs_exist_ok=True)
     shutil.rmtree(out / "images", ignore_errors=True)
     shown, _ = find_images(recipes, ROOT / "images")
     if shown:
