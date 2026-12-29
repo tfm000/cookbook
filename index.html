@@ -43,7 +43,8 @@ label small{display:block;color:var(--soft);font-size:15px}
 
 /* library */
 .top{display:grid;gap:18px;padding-block:clamp(22px,3vw,40px) clamp(10px,1.4vw,18px)}
-.top h1{font-size:clamp(46px,7vw,88px);font-weight:850;font-stretch:125%;letter-spacing:-.035em;line-height:.9;margin-left:-.05em}
+.top h1{white-space:nowrap;font-size:clamp(30px,13vw,46px);font-weight:850;font-stretch:125%;letter-spacing:-.035em;line-height:.9;margin-left:-.05em}
+@media(min-width:660px){.top h1{font-size:clamp(46px,7vw,88px)}}
 .find{display:flex;gap:10px}.find svg{flex:none}
 .seek{flex:1;max-width:460px;position:relative;display:grid;align-items:center}.seek svg{position:absolute;left:18px;pointer-events:none}
 #search{width:100%;min-height:52px;border:2px solid var(--ink);border-radius:99px;background:var(--bg);padding:8px 16px 8px 48px}#search::placeholder{color:var(--soft);opacity:1}
@@ -166,7 +167,7 @@ dialog header{display:flex;justify-content:space-between;align-items:center;gap:
   .head :is(img,svg){position:absolute;right:0;top:0;height:100%;width:auto;margin:0}
   /* short sections share a row and fill it, three or four cards across */
   #shelf{display:flex;flex-wrap:wrap}#shelf section{--w:min(var(--n),4);flex:var(--w) 0 calc((100% + 24px)/4*var(--w) - 24.1px);max-width:calc(454px*var(--w) - 24px)}.shelf{grid-template-columns:repeat(min(var(--n),4),minmax(0,1fr))}
-  #where .in{padding-block:8px}#where button{flex:none;flex-direction:row;gap:8px;padding:9px 16px;border-radius:0}#where [data-to=shop]{display:none}#where .button{display:inline-flex;margin-left:auto}.top{grid-template-columns:minmax(0,1fr) 440px;align-items:center}#tags{grid-column:1/-1}h2{font-size:28px}#where button:nth-of-type(2){margin-left:calc(340px + clamp(32px,4vw,64px) - 16px)}
+  #where .in{padding-block:8px}#where button{flex:none;flex-direction:row;gap:8px;padding:9px 16px;border-radius:0}#where [data-to=shop]{display:none}#where .button{display:inline-flex;margin-left:auto}.top{grid-template-columns:minmax(max-content,1fr) minmax(0,440px);align-items:center}#tags{grid-column:1/-1}h2{font-size:28px}#where button:nth-of-type(2){margin-left:calc(340px + clamp(32px,4vw,64px) - 16px)}
   #start{display:none!important}
   .page{display:grid;grid-template-columns:340px minmax(0,1fr);column-gap:clamp(32px,4vw,64px);align-items:start}
   #shop{position:sticky;top:62px;max-height:calc(100dvh - 62px - var(--foot,0px));overflow-y:auto;padding-right:10px;margin-right:-10px;scrollbar-width:thin}
