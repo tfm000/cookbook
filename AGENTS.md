@@ -86,4 +86,4 @@ Units: g, kg; ml, cl, l, tsp (5 ml), tbsp (15 ml); `""` for whole items, clove, 
 
 ## Change the page or the format
 
-`index.html` is the whole page, without build tools; `cookbook.py build _site` puts it beside a `recipes.json` made from all recipes, with `fonts/`. Change a format in the page, checker, recipes and this guide together, then run `python3 -m unittest`. Food words are in `FOOD_WORDS` in `cookbook.py`.
+`index.html` is the whole page, without build tools; `cookbook.py build _site` puts it beside a `recipes.json` made from all recipes, with `fonts/`. Change a format in the page, checker, recipes and this guide together, then run `python3 -m unittest`. After changing the page, run `npx playwright test` (setup in `README.md`), and add a test for new behaviour. Food words are in `FOOD_WORDS` in `cookbook.py`.

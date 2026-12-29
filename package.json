@@ -1,0 +1,7 @@
+{
+  "name": "cookbook-tests",
+  "private": true,
+  "description": "Browser tests only. The site itself needs no packages.",
+  "scripts": { "test": "playwright test" },
+  "devDependencies": { "@playwright/test": "1.63.0" }
+}
