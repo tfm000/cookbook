@@ -176,8 +176,7 @@ class FormatTest(RecipeTest):
             step["until"] = until
             self.assertEqual(not check(self.r, "curry"), good, until)
 
-    def test_units_vessel_and_long_timer(self) -> None:
-        self.r["art"]["vessel"] = "glass"
+    def test_units_and_long_timer(self) -> None:
         self.step("marinate")["timers"][0]["seconds"] = 604_800
         self.ingredient("cream").update(qty=10, unit="cl")
         self.add("hot sauce", unit="dash", portions=[{"unit": "dash"}])
@@ -384,11 +383,10 @@ class CrashTest(RecipeTest):
 
     def test_known_crashes(self) -> None:
         self.ingredient("chicken")["qty"] = 10**400
-        self.r["art"]["vessel"] = ["pan"]
-        self.r["art"]["bits"][0]["shape"] = {}
+        self.r["art"].update(base=["#d9531e"], image={})
         self.problem("qty must be a number")
-        self.problem("vessel must be one of")
-        self.problem("each bit is a shape")
+        self.problem("base must be a colour")
+        self.problem("image")
 
 
 class SiteTest(unittest.TestCase):
@@ -471,6 +469,42 @@ class SiteTest(unittest.TestCase):
             for name in assets:
                 self.assertEqual((out / name).exists(), present, name)
 
+    def test_images(self) -> None:
+        """A recipe shows its own image, keeps an old one until the new one is made, and never another recipe's."""
+        self.write("curry.json")
+        self.write("curry-2.json")
+        images, out = self.root / "images", self.root / "_site"
+        images.mkdir()
+
+        def listed() -> list[dict[str, str]]:
+            return json.loads(self.run_main("images")[1])
+
+        def shown(recipe_id: str) -> str | None:
+            self.assertEqual(self.run_main("build", str(out))[0], 0)
+            file = json.loads((out / "recipes.json").read_text("utf-8"))[recipe_id]["art"].get("file")
+            self.assertTrue(file is None or (out / file).is_file())
+            return file
+
+        first = {x["id"]: x for x in listed()}
+        self.assertEqual(set(first), {"curry", "curry-2"})
+        self.assertIn(GOOD["art"]["image"], first["curry"]["prompt"])
+        self.assertIn(cookbook.IMAGE_STYLE, first["curry"]["prompt"])
+        (images / first["curry-2"]["file"]).write_text("picture", "utf-8")
+        self.assertIsNone(shown("curry"))
+        self.assertIn("no image for this description yet", self.run_main("check")[1])
+        (images / first["curry"]["file"]).write_text("picture", "utf-8")
+        self.assertEqual(listed(), [])
+        self.assertEqual(self.run_main("check")[1], "2 valid, 0 invalid\n")
+        r = copy.deepcopy(GOOD)
+        r["art"]["image"] = "A green curry."
+        self.write("curry.json", r)
+        self.assertEqual(shown("curry"), f"images/{first['curry']['file']}")
+        self.assertNotEqual(listed()[0]["file"], first["curry"]["file"])
+        (images / listed()[0]["file"]).write_text("picture", "utf-8")
+        (images / first["curry"]["file"]).unlink()
+        self.assertNotEqual(shown("curry"), f"images/{first['curry']['file']}")
+        self.assertEqual(len(list((out / "images").iterdir())), 2)
+
     def test_build_refuses_folders_it_did_not_make(self) -> None:
         self.write("curry.json")
         for name in ("fonts", "docs"):
@@ -501,7 +535,7 @@ class GuideTest(unittest.TestCase):
 
     def test_guide_is_short_and_names_everything(self) -> None:
         self.assertLess(len(self.guide.encode()), 9000)
-        names = {*cookbook.CONTAINS, *cookbook.SECTIONS, *cookbook.VESSELS, *cookbook.SHAPES, *cookbook.UNITS, *cookbook.COUNT_UNITS}
+        names = {*cookbook.CONTAINS, *cookbook.SECTIONS, *cookbook.UNITS, *cookbook.COUNT_UNITS}
         for need, may in (cookbook.RECIPE, cookbook.INGREDIENT, cookbook.PACK, cookbook.STAGE, cookbook.PORTION, cookbook.TASK,
                           cookbook.STEP, cookbook.TIMER, cookbook.ART, cookbook.TIME, cookbook.TAGS, cookbook.MAKES):
             names |= need | may

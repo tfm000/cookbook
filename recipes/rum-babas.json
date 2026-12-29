@@ -8,7 +8,7 @@
   "servings": 10,
   "makes": {"qty": 10, "name": "small babas"},
   "time": {"active": 60, "total": 330},
-  "art": {"vessel": "plate", "base": "#c9782b", "bits": [{"shape": "ring", "color": "#e8a94a"}, {"shape": "chunk", "color": "#fff4dc"}, {"shape": "drizzle", "color": "#7a3b12"}]},
+  "art": {"base": "#c9782b", "image": "Two small, golden brown rum babas on a plate, glossy with syrup, one split lengthways and topped with softly whipped vanilla cream, in a shallow pool of clear amber rum syrup."},
   "equipment": [
     "Stand mixer with a dough hook (the dough is too wet to knead easily by hand)",
     "10 baba or dariole moulds of about 80 ml, or a 12-hole muffin tin",

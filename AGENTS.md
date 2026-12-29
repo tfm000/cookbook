@@ -1,6 +1,6 @@
 # Cook book: guide for agents
 
-Each recipe is one file, `recipes/<recipe-id>.json`. The file name is its address on the site: lower-case words joined by hyphens, never renamed. Nothing else belongs in `recipes/`.
+Each recipe is one file, `recipes/<recipe-id>.json`. The file name is its address on the site: lower-case words joined by hyphens, never renamed. Nothing else belongs in `recipes/`. Its image is in `images/`.
 
 ## Add or change a recipe
 
@@ -18,6 +18,7 @@ If the source leaves out something that matters (an amount, a time), ask, or say
 {
   "schema": 1, "title": "Shortbread", "section": "snacks",
   "tags": {"cuisine": ["Britain"], "contains": ["gluten", "milk"], "other": ["Baking"]},
+  "art": {"base": "#e3b873", "image": "A small stack of pale golden shortbread fingers on a plate, dusted with caster sugar."},
   "servings": 8, "makes": {"qty": 16, "name": "fingers"}, "time": {"active": 15, "total": 60},
   "ingredients": [
     {"id": "butter", "name": "soft butter", "qty": 200, "unit": "g", "group": "Dairy"},
@@ -55,8 +56,8 @@ Required unless marked optional. Unknown or repeated fields are errors. Text is 
 - `prep` holds portions (`id`, `ingredient`, `qty`, `unit`; optional `form`, `shared`) and jobs (`id`, `task`; optional `timers`).
 - `steps`: `id`, `text`; optional `timers`, `tip`, and `until`: what done looks like, read after the word "Until" ("soft and golden").
 - `timers`: `label` that makes sense by itself, and `seconds`, whole, up to 604800 (7 days). No timer? Leave `timers` out, never `[]`.
-- Optional: `summary`; `source` (a valid https address, or text such as a book name); `equipment` and `notes` (lists of text); `makes` (`qty`, `name`: the yield); `sample` (`true` on demonstrations only); `art`.
-- `art` needs all of `vessel` (pan, bowl, tray, plate, glass), `base` (colour like `#d9531e`) and `bits`, a list of `shape` (chunk, leaf, ring, dot, drizzle, strip) with `color`.
+- Optional: `summary`; `source` (a valid https address, or text such as a book name); `equipment` and `notes` (lists of text); `makes` (`qty`, `name`: the yield); `sample` (`true` on demonstrations only).
+- `art`: `base`, the main colour of the dish (like `#d9531e`), and `image`: see Images.
 
 Units: g, kg; ml, cl, l, tsp (5 ml), tbsp (15 ml); `""` for whole items, clove, slice, sprig, stick, bunch, pinch, dash, handful, sheet, leaf. Use one kind per ingredient: all weight, all volume, or the same count unit.
 
@@ -68,6 +69,13 @@ Units: g, kg; ml, cl, l, tsp (5 ml), tbsp (15 ml); `""` for whole items, clove, 
 - The page fills in the amount, name and form. An amount typed as plain text does not scale, so "add 200 ml more water" gives a warning: make it a portion. Sizes (4 cm) and temperatures are fine.
 - To taste: `qty: null` for the ingredient and all its portions. Extra for dusting or greasing: a `null` portion beside the measured ones.
 - Split items: 3 eggs, separated, are one portion of 3 with form "yolks" and a later one of 3 with form "whites" and `shared: true`. The same goes for a lemon's zest and juice. Shared portions are not added up, follow one that is not shared, and never exceed the total.
+
+## Images
+
+- Every recipe has one AI-generated image, all in one style. `art.image` describes the dish as served: vessel, colours, garnish, nothing that is not in the recipe. `IMAGE_STYLE` in `cookbook.py` adds light, background and camera.
+- `python3 cookbook.py images` lists the images still to be made, with prompt and file name. A new description or style gives a new name, so the old image is out of date: delete it once replaced.
+- No image generator at hand? Give the owner the prompt for ChatGPT, for a square image with an existing one attached as the style. Then save it: `convert in.png -resize 768x768 -strip -quality 82 images/<file>`.
+- Compare each image with its recipe. If it is wrong, make it again.
 
 ## Allergens
 
