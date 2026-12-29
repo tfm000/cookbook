@@ -14,16 +14,16 @@
 <style>
 @font-face{font-family:Mona;font-weight:200 900;font-stretch:75% 125%;font-display:swap;src:url(fonts/mona-sans-latin-ext.woff2) format("woff2");unicode-range:U+0100-0130,U+0132-0137,U+0139-0148,U+014A-014D,U+0150-0151,U+0154-017E,U+0192,U+0218-021B,U+0237,U+02C7,U+02DD,U+1E80-1E85,U+1E9E,U+20BA,U+20BF,U+2113}
 @font-face{font-family:Mona;font-weight:200 900;font-stretch:75% 125%;font-display:swap;src:url(fonts/mona-sans-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02C6,U+02DA,U+02DC,U+0300-0304,U+0308-0309,U+0323,U+1EA0-1EA1,U+1EA4-1EAD,U+1EB8-1EB9,U+1EBE-1EC7,U+1ECC-1ECD,U+1ED0-1ED9,U+2013-2014,U+2018-201A,U+201C-201E,U+2022,U+2026,U+2039-203A,U+2044,U+20AC,U+2122,U+2191,U+2193,U+2212}
-/* Bottle green acts, yolk is only ever a timer, tomato is only ever a finished timer. --tint comes from the dish: --h and --c are the hue and strength of its colour. */
-:root{color-scheme:light dark;--bg:#fff;--ink:#14231f;--soft:#4c5f58;--line:#d8e1dd;--wash:#f0f4f2;--go:#0f4a3c;--ongo:#fff;--timer:#ffc72e;--ontimer:#14231f;--ring:#c2301b;--onring:#fff;--tint:oklch(.92 calc(.085*var(--c,1)) var(--h,85));--side:max(20px,4vw,env(safe-area-inset-left),env(safe-area-inset-right))}
-@media screen and (prefers-color-scheme:dark){:root{--bg:#0e1816;--ink:#e9f1ee;--soft:#a6b8b1;--line:#2c3d38;--wash:#17241f;--go:#9fe0c8;--ongo:#0b2a22;--ring:#ff8468;--onring:#14231f;--tint:oklch(.33 calc(.06*var(--c,1)) var(--h,85))}}
-.dish,#recipe,#kitchen,#plan{--tint:oklch(.92 calc(.085*var(--c,1)) var(--h,85))}
-@media screen and (prefers-color-scheme:dark){.dish,#recipe,#kitchen,#plan{--tint:oklch(.33 calc(.06*var(--c,1)) var(--h,85))}}
-*{box-sizing:border-box;min-width:0}
+/* Bottle green acts, yolk is only ever a timer, tomato is only ever a finished timer. --table is the backdrop of the photographs, so that they run into the page. --tint, for the step being cooked, comes from the dish: --h and --c are the hue and strength of its colour. */
+:root{color-scheme:light dark;--bg:#fff;--ink:#14231f;--soft:#4c5f58;--line:#d8e1dd;--wash:#f0f4f2;--go:#0f4a3c;--ongo:#fff;--timer:#ffc72e;--ontimer:#14231f;--ring:#c2301b;--onring:#fff;--table:#f4e7dc;--tint:oklch(.94 calc(.055*var(--c,1)) var(--h,85));--side:max(20px,4vw,env(safe-area-inset-left),env(safe-area-inset-right))}
+@media screen and (prefers-color-scheme:dark){:root{--bg:#0e1816;--ink:#e9f1ee;--soft:#a6b8b1;--line:#2c3d38;--wash:#17241f;--go:#9fe0c8;--ongo:#0b2a22;--ring:#ff8468;--onring:#14231f;--table:#1b2623;--tint:oklch(.33 calc(.06*var(--c,1)) var(--h,85))}}
+#kitchen,#plan{--tint:oklch(.94 calc(.055*var(--c,1)) var(--h,85))}
+@media screen and (prefers-color-scheme:dark){#kitchen,#plan{--tint:oklch(.33 calc(.06*var(--c,1)) var(--h,85))}}
+*{box-sizing:border-box;min-width:0}::selection{background:var(--go);color:var(--ongo)}
 html{scroll-padding:80px 0 calc(var(--foot,0px) + 16px)}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Mona,system-ui,sans-serif;overflow-wrap:break-word;padding-bottom:var(--foot,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Mona,system-ui,sans-serif;caret-color:var(--go);scrollbar-color:var(--soft) transparent;overflow-wrap:break-word;padding-bottom:var(--foot,0px)}
 h1,h2,h3{line-height:1.12;margin:0;font-weight:750;text-wrap:balance}h1:focus,h2:focus,li:focus{outline:none}
-h1{font-size:clamp(32px,5.4vw,68px);font-stretch:118%;letter-spacing:-.025em;line-height:1.02}h2{font-size:clamp(25px,3vw,34px);font-stretch:112%;letter-spacing:-.015em}h3{font-size:20px;font-stretch:106%}
+h1{font-size:clamp(30px,4.6vw,64px);font-stretch:118%;letter-spacing:-.025em;line-height:1.02}h2{font-size:clamp(25px,3vw,34px);font-stretch:112%;letter-spacing:-.015em}h3{font-size:20px;font-stretch:106%}
 p{margin:0;text-wrap:pretty}button,input{font:inherit;color:inherit}
 button,.button{display:inline-flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;min-height:44px;border:0;border-radius:99px;padding:8px 18px;background:var(--wash);color:var(--ink);font-weight:650;text-decoration:none}
 @media(hover:hover){button:enabled:hover,.button:hover{box-shadow:inset 0 0 0 2px currentColor}}
@@ -33,7 +33,7 @@ a{color:inherit;text-underline-offset:3px}:focus-visible{outline:3px solid var(-
 .in{max-width:1320px;margin:auto;padding-inline:var(--side)}
 .soft{color:var(--soft)}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}[hidden]{display:none!important}
 .badge{display:inline-block;background:var(--ink);color:var(--bg);border-radius:6px;padding:0 8px;font-size:14px;font-weight:650}
-time{white-space:nowrap}
+time{white-space:nowrap;font-variant-numeric:tabular-nums}
 label{display:grid;grid-template-columns:26px minmax(0,1fr);gap:14px;padding:10px 0;border-bottom:1px solid var(--line);cursor:pointer;min-height:44px}
 label input{appearance:none;width:26px;height:26px;margin:0;border:2px solid var(--soft);border-radius:50%;display:grid;place-items:center;background:var(--bg)}
 label input:checked{background:var(--go);border-color:var(--go)}
@@ -42,10 +42,11 @@ label:has(input:checked)>span,label:has(input:checked)>span *{color:var(--soft);
 label small{display:block;color:var(--soft);font-size:15px}
 
 /* library */
-.top{display:grid;gap:22px;padding-block:clamp(28px,4vw,56px) clamp(18px,2vw,28px)}
-.top h1{font-size:clamp(50px,13vw,132px);font-weight:850;font-stretch:125%;letter-spacing:-.035em;line-height:.9;margin-left:-.05em}
-.find{display:flex;gap:10px}
-#search{flex:1;max-width:460px;min-height:52px;border:2px solid var(--ink);border-radius:99px;background:var(--bg);padding:8px 22px}
+.top{display:grid;gap:18px;padding-block:clamp(22px,3vw,40px) clamp(10px,1.4vw,18px)}
+.top h1{font-size:clamp(46px,7vw,88px);font-weight:850;font-stretch:125%;letter-spacing:-.035em;line-height:.9;margin-left:-.05em}
+.find{display:flex;gap:10px}.find svg{flex:none}
+.seek{flex:1;max-width:460px;position:relative;display:grid;align-items:center}.seek svg{position:absolute;left:18px;pointer-events:none}
+#search{width:100%;min-height:52px;border:2px solid var(--ink);border-radius:99px;background:var(--bg);padding:8px 16px 8px 48px}#search::placeholder{color:var(--soft);opacity:1}
 .find button{min-height:52px}
 #tags{display:grid;gap:14px;background:var(--wash);border-radius:24px;padding:20px}
 #tags div{display:flex;flex-wrap:wrap;gap:8px;align-items:center}#tags span{flex:0 0 100%;font-weight:650}
@@ -55,20 +56,26 @@ nav{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid
 #jump{display:flex;gap:4px;overflow-x:auto;padding-block:8px;scrollbar-width:none}nav:has(#jump:empty){display:none}
 #jump button{flex:none;background:none;padding-inline:14px}#jump button:first-child{margin-left:-14px}#jump button:disabled{color:var(--soft);cursor:default;font-weight:450}
 #jump small{font-size:15px;font-weight:450;color:var(--soft)}
-#shelf{display:grid;gap:56px 24px;padding-block:36px 64px}#shelf h2{margin-bottom:18px}
+#shelf{display:grid;gap:52px 24px;padding-block:30px 64px}#shelf h2{margin-bottom:16px}#shelf:empty{display:none}
+.none{display:grid;justify-items:start;gap:14px;padding-block:44px 80px}
 .shelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:32px 24px}
-.card{display:block;text-decoration:none}.card h3{font-size:22px;margin:14px 0 2px}
-.card .dish{background:var(--tint);border-radius:28px;overflow:hidden;aspect-ratio:1;display:grid;place-items:center}
+.card{display:block;text-decoration:none}.card h3{font-size:22px;margin:14px 0 4px}.card p{line-height:1.4}.card b{display:block;font-weight:650}
+.card .dish{background:var(--table);border-radius:28px;overflow:hidden;aspect-ratio:1;display:grid;place-items:center}
 .card svg{width:92%}.card img{width:100%;height:100%;object-fit:cover;transition:scale .5s cubic-bezier(.2,.8,.2,1)}
 @media(hover:hover){.card:hover img{scale:1.05}.card:hover h3{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}}
 .blank{display:grid;justify-items:center;text-align:center;gap:14px;padding:50px 0}.blank svg{width:min(260px,70%)}
 
 /* recipe page */
-.head{background:var(--tint);overflow:clip}
-.head .in{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:20px;align-items:center;padding-block:4px 18px}
-.head :is(img,svg){width:clamp(104px,29vw,430px);height:auto;view-transition-name:dish}.head img{border-radius:24px}
-.back::before{content:"‹" / "";margin-right:8px;font-size:22px;line-height:1;translate:0 -1px}.back{display:inline-flex;align-items:center;min-height:44px;font-weight:650;text-decoration:none;grid-column:1/-1}
-.head p{margin-top:8px;max-width:60ch}.head .long{display:none}
+.head{background:var(--table);position:relative;overflow:clip}
+.head .in{display:grid;grid-template:auto 1fr auto/minmax(0,1fr) 38vw;grid-template-areas:"back dish" "name dish" "facts facts";column-gap:14px;padding-bottom:16px}
+.head h1{grid-area:name;align-self:center;padding-block:4px 10px}.head .facts{grid-area:facts}
+.head :is(img,svg){grid-area:dish;width:calc(100% + var(--side));height:auto;aspect-ratio:1;margin-right:calc(-1*var(--side));view-transition-name:dish}
+/* the photograph's own backdrop meets the page here */
+@media screen and (prefers-color-scheme:light){.head img{mask-image:linear-gradient(90deg,#0000,#000 7%),linear-gradient(0deg,#0000,#000 7%);mask-composite:intersect}}
+@media screen and (prefers-color-scheme:dark){.head img{border-bottom-left-radius:28px}}
+.back::before{content:"‹" / "";margin-right:8px;font-size:22px;line-height:1;translate:0 -1px}.back{display:inline-flex;align-items:center;min-height:44px;font-weight:650;text-decoration:none;grid-area:back}
+.head p{max-width:56ch}.head .long{display:none}.facts{display:grid;gap:12px}
+dl{display:flex;flex-wrap:wrap;gap:6px 32px;margin:0}dl div{display:flex;flex-direction:column-reverse}dt{font-size:15px;line-height:1.3}dd{margin:0;font-size:20px;font-weight:700;line-height:1.3}
 #where .in{display:flex;align-items:center;gap:4px}
 #where button{flex:1;flex-direction:column;gap:0;line-height:1.25;background:none;border-radius:0;padding:9px 4px;border-block:3px solid transparent}
 #where small{font-size:14px;font-weight:450;color:var(--soft)}#where [aria-current=true]{border-bottom-color:var(--go)}#where .button{display:none}
@@ -85,11 +92,14 @@ nav{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid
 .cook{padding-top:26px}.cook h3{font-size:24px}
 ol{list-style:none;margin:0;padding:0}
 .cook li{padding:14px 0 16px;border-bottom:1px solid var(--line);max-width:72ch}.cook li label{border:0;padding:0;font-size:19px}
-.say i{font-style:normal}.under{margin:10px 0 0 40px}
+/* the circle to tick carries the number of the step */
+.cook ol{counter-reset:step}.cook li{counter-increment:step}.cook li label{grid-template-columns:32px minmax(0,1fr)}.cook li input{width:32px;height:32px;margin-top:-1px}
+.cook li input:not(:checked)::after{content:counter(step);font-size:15px;font-weight:650;line-height:1}
+.say i{font-style:normal}.under{margin:10px 0 0 40px}.cook .under{margin-left:46px}
 .amounts{display:grid;margin-top:8px}.amounts>span{display:grid;grid-template-columns:6.2em minmax(0,1fr);gap:0 12px;padding:5px 0;border-top:1px solid var(--line)}
 .go-row{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
-.go-row button{background:var(--timer);color:var(--ontimer);text-align:left}.go-row button>span{font-weight:450}
-.about{max-width:76ch;display:grid;gap:14px}.about ul{margin:0;padding-left:1.1em;display:grid;gap:8px}
+.go-row button{background:var(--timer);color:var(--ontimer);text-align:left}.go-row button>span{font-weight:450}.go-row [data-timer]>b{flex:none}
+.about{max-width:60ch;display:grid;gap:14px}.about ul{margin:0;padding-left:1.1em;display:grid;gap:8px}
 .paper{display:none}
 
 /* what stays at the bottom: timers, then the buttons */
@@ -127,10 +137,10 @@ kbd{display:none;font:600 14px/1 Mona,sans-serif;border:1.5px solid;border-radiu
 .now .amounts{font-size:calc(var(--say) - 5px);letter-spacing:0;font-weight:450;margin-top:12px;line-height:1.3}.now .amounts>span{border-color:color-mix(in oklab,var(--ink) 22%,transparent);grid-template-columns:5.4em minmax(0,1fr)}
 .now .under{margin:14px 0 0}.now .go-row button{min-height:64px;flex:1 1 200px;font-size:20px;border-radius:18px;line-height:1.2}.now .go-row button>span{font-size:16px}
 .go-row [data-all]{flex-direction:column;align-items:start;gap:2px;border-radius:18px;padding-block:12px}.now .until,.tip{font-size:17px}.until{font-weight:650}.now .go-row .until{flex:1 1 100%;font-size:19px}
-.plan{display:grid;gap:4px}.plan .pair{border-left:4px solid var(--timer);padding-left:10px;display:grid;gap:4px;margin-block:4px}.pair>p{font-size:15px;color:var(--soft);padding-left:12px}
+.plan{display:grid;gap:4px;margin-top:8px}.plan .pair{border:1.5px solid var(--soft);border-radius:20px;padding:8px 4px 4px;display:grid;gap:4px;margin-block:6px}.pair>p{font-size:15px;color:var(--soft);padding-left:10px}
 .plan button{flex-direction:column;align-items:start;gap:0;border-radius:16px;background:none;padding:10px 14px;text-align:left;line-height:1.35;min-height:64px}.plan small{font-size:15px;font-weight:450;color:var(--soft)}
 .plan [aria-current=true]{background:var(--tint)}.plan [aria-current=true] small{color:inherit}
-.need{list-style:none;margin:8px 0 0;padding:0;font-size:16px}.need li{padding:8px 0;border-bottom:1px solid var(--line)}.need .used,.need .used *{color:var(--soft);text-decoration:line-through}
+.need{list-style:none;margin:8px 0 0;padding:0;font-size:16px}.need li{padding:8px 0;border-bottom:1px solid var(--line)}.need li{position:relative}.need .using{font-weight:650}.need .using::before{content:"";position:absolute;left:-14px;top:17px;width:7px;height:7px;border-radius:50%;background:var(--go)}.need .used,.need .used *{color:var(--soft);text-decoration:line-through}
 .aside h2{font-size:17px;font-stretch:104%;letter-spacing:0;margin-top:22px}.aside h2:first-child{margin-top:0}
 aside{display:none}
 .end{text-align:center;display:grid;gap:18px;justify-items:center;padding-top:5vh}.end :is(img,svg){width:min(270px,60vw);height:auto}.end img{border-radius:28px}
@@ -144,14 +154,19 @@ dialog header{display:flex;justify-content:space-between;align-items:center;gap:
 @media(min-width:640px){dialog{margin:auto;border-radius:28px;padding:26px}}
 
 @media(max-width:699px){h1,h2,h3{-webkit-hyphens:auto;hyphens:auto;hyphenate-limit-chars:12 4 4}
-  .shelf{grid-template-columns:1fr;gap:16px}.card{display:grid;grid-template-columns:118px minmax(0,1fr);gap:0 18px;align-items:center}.card .dish{border-radius:24px;grid-row:1/3}.card h3{margin:0;align-self:end}.card p{align-self:start}}
+  .head h1{font-size:clamp(25px,7.2vw,42px)}.head .in{padding-bottom:12px}.facts{gap:6px}dl{gap:2px 18px}dl div{flex-direction:row-reverse;gap:5px;align-items:baseline}dd{font-size:17px}
+  #shelf{gap:36px}.shelf{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 14px}.card h3{font-size:18px;line-height:1.18;margin-top:10px}.card p{font-size:15px}.card .more{display:none}.card .dish{border-radius:20px}
+  /* a recipe left over at the end of a section fills its row */
+  .card:last-child:nth-child(odd){grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:14px;align-items:center}}
 @media(min-width:700px){.stages{display:block;columns:2 330px;column-gap:18px}.stage{margin-bottom:18px}.head .long{display:block}.about .long{display:none}
-  .head .in{padding-block:14px 26px}.mid{padding-inline:28px;--say:28px}.now{padding:22px 28px 26px}.track{padding-inline:28px}}
-@media(min-width:1000px){.head{overflow:visible}.head :is(img,svg){margin-block:-34px 0;width:clamp(260px,27vw,400px)}.head img{border-radius:32px}.head h1{max-width:14ch}
-  /* short sections share a row, four cards across */
-  #shelf{display:flex;flex-wrap:wrap}#shelf section{width:min(100%,(100% + 24px)/4*var(--n) - 24px)}.shelf{grid-template-columns:repeat(min(var(--n),4),minmax(0,1fr))}
-  .back{margin-bottom:-10px}
-  #where .in{padding-block:8px}#where button{flex:none;flex-direction:row;gap:8px;padding:9px 16px;border-radius:0}#where [data-to=shop]{display:none}#where .button{display:inline-flex;margin-left:auto}.top{grid-template-columns:minmax(0,1fr) 420px;align-items:end}#tags{grid-column:1/-1}h2{font-size:28px}#where button:nth-of-type(2){margin-left:calc(340px + clamp(32px,4vw,64px) - 16px)}
+  .head .in{grid-template-columns:minmax(0,1fr) clamp(280px,38vw,480px);grid-template-areas:"back dish" "name dish" "facts dish";column-gap:32px;padding-bottom:28px}.head h1{align-self:end;padding-block:10px 14px}.head :is(img,svg){margin-bottom:-28px}.facts{gap:16px}
+  .mid{padding-inline:28px;--say:28px}.now{padding:22px 28px 26px}.track{padding-inline:28px}}
+@media(min-width:1000px){.head .in{min-height:min(480px,58vh)}.head h1{max-width:15ch}
+  /* on a wide screen the photograph still reaches the edge */
+  .head :is(img,svg){position:absolute;right:0;top:0;height:100%;width:auto;margin:0}
+  /* short sections share a row and fill it, three or four cards across */
+  #shelf{display:flex;flex-wrap:wrap}#shelf section{--w:min(var(--n),4);flex:var(--w) 0 calc((100% + 24px)/4*var(--w) - 24.1px);max-width:calc(454px*var(--w) - 24px)}.shelf{grid-template-columns:repeat(min(var(--n),4),minmax(0,1fr))}
+  #where .in{padding-block:8px}#where button{flex:none;flex-direction:row;gap:8px;padding:9px 16px;border-radius:0}#where [data-to=shop]{display:none}#where .button{display:inline-flex;margin-left:auto}.top{grid-template-columns:minmax(0,1fr) 440px;align-items:center}#tags{grid-column:1/-1}h2{font-size:28px}#where button:nth-of-type(2){margin-left:calc(340px + clamp(32px,4vw,64px) - 16px)}
   #start{display:none!important}
   .page{display:grid;grid-template-columns:340px minmax(0,1fr);column-gap:clamp(32px,4vw,64px);align-items:start}
   #shop{position:sticky;top:62px;max-height:calc(100dvh - 62px - var(--foot,0px));overflow-y:auto;padding-right:10px;margin-right:-10px;scrollbar-width:thin}
@@ -160,6 +175,7 @@ dialog header{display:flex;justify-content:space-between;align-items:center;gap:
   #kitchen{padding:0;grid-template:auto minmax(0,1fr)/300px minmax(0,1fr) 350px;grid-template-areas:"plan head side" "plan mid side"}
   #kitchen header{grid-area:head;background:none;padding:26px 28px 6px;display:block}#kitchen header button,.track{display:none}#kitchen header h1{font-size:34px;letter-spacing:-.02em}
   #kitchen header .close{display:none}
+  .now .go-row button{flex:0 1 auto;padding-inline:24px}.now .amounts{--say:25px}.now .amounts>span{grid-template-columns:4.4em minmax(0,1fr)}
   .mid{grid-area:mid;padding-bottom:calc(var(--foot,0px) + 20px)}.mid>*{margin-inline:0;max-width:860px}
   aside{display:block;overflow-y:auto;background:var(--wash);padding:20px}aside.l{grid-area:plan}aside.r{grid-area:side;padding-top:calc(var(--dock,0px) + 22px)}
   aside .close{justify-content:start;margin-bottom:18px}aside .close span{display:inline}
@@ -167,11 +183,12 @@ dialog header{display:flex;justify-content:space-between;align-items:center;gap:
   .cooking #dock{position:fixed;z-index:3;top:0;right:0;width:350px;max-height:60dvh;flex-direction:column;overflow:hidden auto;padding:16px 20px 8px;background:var(--wash)}
   .cooking .chip{flex:none;min-height:64px;max-width:none}.cooking .chip time{font-size:30px}.cooking .chip.ring{flex-wrap:wrap;padding:12px}.cooking .chip.ring>span{flex-basis:100%}.cooking .chip.ring button{flex:1}
   .cooking #moves{position:fixed;z-index:3;inset:auto 350px 0 300px;padding:12px 28px 20px;background:var(--bg)}.cooking #next{flex:0 1 560px}.cooking #back{flex:0 1 200px}}
+@media(min-width:1400px){.now .amounts:has(>:nth-child(4)){grid-template-columns:1fr 1fr;column-gap:32px}}
 @media(min-width:1100px) and (hover:hover){kbd{display:inline-block}}
 @media(max-height:560px) and (max-width:1099px){#kitchen header{padding-block:0}#moves button{min-height:52px}.track{padding-bottom:6px}}
 ::view-transition-group(dish){animation-duration:.38s;animation-timing-function:cubic-bezier(.2,.8,.2,1)}::view-transition-old(root),::view-transition-new(root){animation-duration:.2s}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
-@media print{:root{color-scheme:light}nav,#foot,button,.back,.top,.step,.head svg{display:none!important}.head{background:none!important}
+@media print{:root{color-scheme:light}nav,#foot,button,.back,.top,.step,.head svg{display:none!important}.head{background:none!important}.head .in{min-height:0}.head img{display:none}
   body{font-size:11pt;padding:0}.in{padding:0}.head .in,.page,.stage{display:block;padding:0;background:none}#shop,#right>*{padding-block:8px}#shop{position:static;max-height:none;overflow:visible}h1{font-size:26pt}h2{font-size:18pt}h3,.cook h3{font-size:13pt}
   h2,h3{break-after:avoid}label,li,.card{break-inside:avoid}label{min-height:0;padding:4px 0}.cook li label{font-size:12pt}.cook li{padding:6px 0}.groups{columns:3 170px}.group{break-inside:avoid;margin-top:6px}
   .paper{display:block}label input:checked::after{border-color:#000}}
@@ -180,7 +197,8 @@ dialog header{display:flex;justify-content:space-between;align-items:center;gap:
 <body>
 <div id="library">
   <header class="in top"><h1 tabindex="-1">Cook book</h1>
-    <div class="find"><input id="search" type="search" placeholder="Search recipes" aria-label="Search recipes or ingredients"><button id="filter" aria-expanded="false" aria-controls="tags">Filter</button></div>
+    <div class="find"><div class="seek"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M13.200 13.200L18 18M15 8.500a6.500 6.500 0 1 1-13 0a6.500 6.500 0 0 1 13 0z" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round"/></svg><input id="search" type="search" placeholder="Search recipes" aria-label="Search recipes or ingredients"></div>
+      <button id="filter" aria-expanded="false" aria-controls="tags"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 5h16M5 10h10M8 15h4" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round"/></svg><span>Filter</span></button></div>
     <div id="tags" hidden></div></header>
   <nav aria-label="Sections"><div id="jump" class="in"></div></nav>
   <main class="in"><div id="shelf"></div><div id="note"></div></main>
@@ -295,7 +313,7 @@ const drawLibrary=()=>{
     for(const t of picks[key])if(!names.has(t))picks[key].delete(t);
     return tags.length?`<div role="group" aria-label="${name}"><span>${name}</span>${tags.map(([t,label])=>`<button data-key="${key}" data-tag="${esc(t)}" aria-pressed="${picks[key].has(t)}">${esc(label)}</button>`).join('')}</div>`:''}).join('');
   const picked=Object.values(picks).reduce((n,p)=>n+p.size,0);
-  $('filter').hidden=!$('tags').innerHTML;$('filter').textContent=picked?`Filter (${picked})`:'Filter';
+  $('filter').hidden=!$('tags').innerHTML;$('filter').lastElementChild.textContent=picked?`Filter (${picked})`:'Filter';
   if(picked)$('tags').insertAdjacentHTML('beforeend','<div><button data-none>Clear filters</button></div>');
   const hits=all.filter(([,r])=>{
     const text=fold([r.title,r.summary,r.section,...list(r.tags?.cuisine),...list(r.tags?.other),...(Array.isArray(r.ingredients)?r.ingredients:[]).map(i=>[i?.name,i?.plural].join(' '))].join(' '));
@@ -304,9 +322,9 @@ const drawLibrary=()=>{
       &&(!picks.contains.size||Array.isArray(r.tags?.contains)&&!keys(r.tags.contains).some(t=>picks.contains.has(t)))});
   const of=s=>hits.filter(([,r])=>s==='other'?!SECTIONS.includes(r.section):r.section===s);
   const show=[...SECTIONS,'other'].filter(s=>of(s).length);
-  $('jump').innerHTML=all.length?[...SECTIONS,...show.filter(s=>s==='other')].map(s=>`<button data-go="${s}" ${of(s).length?'':'disabled'}>${cap(s)}${of(s).length?` <small>${of(s).length}</small>`:''}</button>`).join(''):'';
-  $('shelf').innerHTML=show.map(s=>`<section id="sec-${s}" style="--n:${of(s).length}"><h2>${cap(s)}</h2><div class="shelf">${of(s).map(([id,r])=>`<a class="card" href="#${esc(encodeURIComponent(id))}"><div class="dish" style="${hue(r.art)}">${dish(r.art)}</div><h3>${esc(r.title||id)}</h3><p class="soft">${r.sample===true?'<span class="badge">Sample</span> ':''}${[mins(+r.time?.total||0),'serves '+esc(r.servings),...list(r.tags?.cuisine).map(esc)].join(', ')}</p></a>`).join('')}</div></section>`).join('');
-  $('note').innerHTML=hits.length?'':recipes&&all.length?'<p>No recipe matches. Try fewer words or filters.</p>'
+  $('jump').innerHTML=all.length?[...SECTIONS,'other'].filter(s=>all.some(([,r])=>s==='other'?!SECTIONS.includes(r.section):r.section===s)).map(s=>`<button data-go="${s}" ${of(s).length?'':'disabled'}>${cap(s)}${of(s).length?` <small>${of(s).length}</small>`:''}</button>`).join(''):'';
+  $('shelf').innerHTML=show.map(s=>`<section id="sec-${s}" style="--n:${of(s).length}"><h2>${cap(s)}</h2><div class="shelf">${of(s).map(([id,r])=>`<a class="card" href="#${esc(encodeURIComponent(id))}"><div class="dish">${dish(r.art)}</div><div><h3>${esc(r.title||id)}</h3><p class="soft">${r.sample===true?'<span class="badge">Sample</span> ':''}<b>${mins(+r.time?.active||0)} hands-on</b> ${mins(+r.time?.total||0)} in total<span class="more">, ${['serves\u00a0'+esc(r.servings),...list(r.tags?.cuisine).map(esc)].join(', ')}</span></p></div></a>`).join('')}</div></section>`).join('');
+  $('note').innerHTML=hits.length?'':recipes&&all.length?'<div class="none"><h2>No recipe matches</h2><p>Try fewer words, or start again with the whole book.</p><button data-all-recipes>Show all recipes</button></div>'
     :`<div class="blank">${dish()}<h2>${trouble?'Recipes can’t be shown':recipes?'No recipes yet':'Opening the cook book'}</h2><p>${esc(trouble||(recipes?'Recipes will appear here once they are added.':'One moment.'))}</p></div>`};
 
 /* ---------- one recipe: what the recipe page and the cooking view share ---------- */
@@ -358,10 +376,9 @@ const drawRecipe=id=>{
   const summary=r.summary?`<p class="long">${esc(r.summary)}</p>`:'';
   const share=navigator.share&&matchMedia('(pointer:coarse)').matches,begun=steps.some(x=>m.done[x.t.id])&&!steps.every(x=>m.done[x.t.id]);
   const cook=`<a class="button go" href="#${esc(encodeURIComponent(id))}/cook">${begun?'Continue cooking':'Start cooking'}</a>`;
-  $('recipe').style.cssText=hue(r.art);
-  $('recipe').innerHTML=`<header class="head"><div class="in"><a class="back" href="#">All recipes</a><div>
-    <h1 tabindex="-1">${esc(r.title)}</h1>${summary}
-    <p>${r.sample===true?'<span class="badge">Sample</span> ':''}<b>${mins(r.time.active)} hands-on, ${mins(r.time.total)} in total</b></p>
+    $('recipe').innerHTML=`<header class="head"><div class="in"><a class="back" href="#">All recipes</a>
+    <h1 tabindex="-1">${esc(r.title)}</h1><div class="facts">${summary}${r.sample===true?'<p><span class="badge">Sample</span></p>':''}
+    <dl><div><dt>hands-on</dt><dd>${mins(r.time.active)}</dd></div><div><dt>in total</dt><dd>${mins(r.time.total)}</dd></div></dl>
     <p><b>Contains</b> ${!Array.isArray(r.tags?.contains)?'not checked':esc(list(r.tags.contains).join(', '))||'none of the listed allergens'}. Check labels.</p></div>${dish(r.art,'fetchpriority="high"')}</div></header>
   <nav id="where" aria-label="Recipe sections"><div class="in">${[['shop','Shopping'],['prep','Prep'],['method','Method']].map(([x,n])=>`<button data-to="${x}">${n} <small data-count="${x}"></small></button>`).join('')}${cook}</div></nav>
   <div class="in page"><section id="shop" aria-labelledby="shop-title"><div class="bar"><h2 id="shop-title">Shopping list</h2><button id="copy">${share?'Share':'Copy list'}</button></div>
@@ -392,8 +409,11 @@ const counts=()=>{for(const [s,unit] of[['shop','item'],['prep','job'],['method'
   $('clear').textContent=cleared?.id===here()?'Undo clearing ticks':'Clear all ticks'};
 /* mark the part of the page that is on screen in the bar at the top */
 let watcher=null;
-const spy=()=>{watcher?.disconnect();watcher=new IntersectionObserver(all=>{for(const e of all)if(e.isIntersecting)for(const b of $('where').querySelectorAll('[data-to]'))b.setAttribute('aria-current',b.dataset.to===e.target.id)},{rootMargin:'-35% 0px -64% 0px'});
-  for(const s of matchMedia('(min-width:1000px)').matches?['prep','method']:['shop','prep','method'])watcher.observe($(s))};
+const spy=()=>{watcher?.disconnect();const parts=(matchMedia('(min-width:1000px)').matches?['prep','method']:['shop','prep','method']).map($);
+  /* the last part that has reached the line a third of the way down; above them all, the first */
+  watcher=new IntersectionObserver(()=>{if(!$('where'))return;const now=parts.findLast(p=>p.getBoundingClientRect().top<=innerHeight*.36)||parts[0];
+    for(const b of $('where').querySelectorAll('[data-to]'))b.setAttribute('aria-current',b.dataset.to===now.id)},{rootMargin:'-35% 0px -64% 0px'});
+  for(const p of [...$('recipe').querySelectorAll('.head,.about'),...parts])watcher.observe(p)};
 
 /* ---------- the cooking view ---------- */
 /* where the cook is: the step they chose, or the first one not done; null when everything is done */
@@ -408,8 +428,8 @@ const planHtml=(c,now,title='<h2>Stages</h2>')=>{const {r,m}=c,runs=overlaps(r.s
   if(r.stages.length>1)html=`${title}<div class="plan">${runs.map(run=>run.length>1?`<div class="pair" role="group" aria-label="These can overlap"><p>These can overlap</p>${run.map(button).join('')}</div>`:button(run[0])).join('')}</div>`;
   return html};
 const needHtml=(c,now)=>{if(!now)return '';
-  const all=now.stage.steps.flatMap(t=>c.tokens(t).map(p=>[p,c.m.done[t.id]]));
-  return all.length?`<h2>Ingredients for this stage</h2><ul class="need">${all.map(([p,used])=>`<li class="${used?'used':''}">${used?'<span class="sr">Used: </span>':''}<b>${c.amount(p)}</b> ${esc(c.name(p))}${c.form(p)?`, ${c.form(p)}`:''}</li>`).join('')}</ul>`:''};
+  const all=now.stage.steps.flatMap(t=>c.tokens(t).map(p=>[p,c.m.done[t.id],t===now.t]));
+  return all.length?`<h2>Ingredients for this stage</h2><ul class="need">${all.map(([p,used,using])=>`<li class="${used?'used':using?'using':''}">${used?'<span class="sr">Used: </span>':using?'<span class="sr">For this step: </span>':''}<b>${c.amount(p)}</b> ${esc(c.name(p))}${c.form(p)?`, ${c.form(p)}`:''}</li>`).join('')}</ul>`:''};
 const drawCook=(id,focus)=>{
   const c=cookbook(id),{r,m}=c,now=place(c),next=now&&follow(c,now),many=r.stages.length>1,home='#'+esc(encodeURIComponent(id));
   const jobs=now?now.stage.prep.filter(p=>p.task&&!m.done[p.id]):[];
@@ -457,7 +477,7 @@ let shown=null,lastY=0;const spots=new Map(); /* how far down each view was, to 
 addEventListener('scroll',()=>{lastY=scrollY},{passive:true});
 const draw=()=>{
   const {id,cook}=route(),r=known(id),open=!!id,to=location.hash,moved=shown!==null&&shown!==to||document.activeElement?.tagName==='H1',from=shown;
-  const plain=(title,text)=>{document.title=`${title}, Cook book`;document.body.classList.remove('cooking');$('kitchen').hidden=$('start').hidden=$('moves').hidden=true;$('recipe').hidden=false;$('recipe').style.cssText='';
+  const plain=(title,text)=>{document.title=`${title}, Cook book`;document.body.classList.remove('cooking');$('kitchen').hidden=$('start').hidden=$('moves').hidden=true;$('recipe').hidden=false;
     $('recipe').innerHTML=`<div class="in"><a class="back" href="#">All recipes</a><h1 tabindex="-1">${esc(title)}</h1><p>${esc(text)}</p></div>`};
   if(from!==null&&from!==to)for(const d of [$('plan'),$('timer')])if(d.open)d.close(); /* not when the recipes only arrive late */
   const busy=!!(open&&r&&cook);document.body.classList.toggle('cooking',busy);
@@ -489,6 +509,7 @@ $('filter').onclick=()=>{$('filter').setAttribute('aria-expanded',!($('tags').hi
 $('tags').onclick=e=>{if(e.target.closest('[data-none]')){for(const p of Object.values(picks))p.clear();drawLibrary();$('filter').focus();return}
   const b=e.target.closest('[data-tag]');if(!b)return;const {key,tag}=b.dataset,p=picks[key];p.has(tag)?p.delete(tag):p.add(tag);
   drawLibrary();[...$('tags').querySelectorAll('button')].find(x=>x.dataset.key===key&&x.dataset.tag===tag)?.focus()};
+$('note').onclick=e=>{if(!e.target.closest('[data-all-recipes]'))return;for(const p of Object.values(picks))p.clear();$('search').value='';drawLibrary();$('search').focus()};
 $('jump').onclick=e=>{const b=e.target.closest('[data-go]');if(b)$('sec-'+b.dataset.go).scrollIntoView(glide())};
 for(const view of [$('recipe'),$('kitchen')]){
   view.addEventListener('change',e=>{const i=e.target.dataset.id,{id,cook}=route();if(!i)return;cleared=null;
