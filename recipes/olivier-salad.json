@@ -10,15 +10,7 @@
   },
   "servings": 6,
   "time": {"active": 40, "total": 165},
-  "art": {
-    "vessel": "bowl", "base": "#ead9a0",
-    "bits": [
-      {"shape": "dot", "color": "#6f9a3c"},
-      {"shape": "chunk", "color": "#e58a3a"},
-      {"shape": "chunk", "color": "#e9a79a"},
-      {"shape": "leaf", "color": "#3f7034"}
-    ]
-  },
+  "art": {"base": "#ead9a0", "image": "Olivier salad in a round serving bowl: a creamy Russian potato salad of small, even cubes of potato, carrot, pink sausage, pickled cucumber and boiled egg with green peas, lightly coated in mayonnaise and topped with fresh dill."},
   "equipment": ["Large saucepan", "Medium saucepan", "Tray", "Large mixing bowl"],
   "ingredients": [
     {"id": "potatoes", "name": "waxy potatoes", "qty": 500, "unit": "g", "group": "Fruit and vegetables", "note": "Such as Charlotte, all about the same size"},

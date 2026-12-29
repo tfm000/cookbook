@@ -56,14 +56,14 @@ nav{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid
 .shelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:32px 24px}
 .card{display:block;text-decoration:none}.card h3{font-size:22px;margin:14px 0 2px}
 .card .dish{background:var(--tint);border-radius:28px;overflow:hidden;aspect-ratio:1;display:grid;place-items:center}
-.card svg{width:92%;transition:rotate .5s cubic-bezier(.2,.8,.2,1)}
-@media(hover:hover){.card:hover svg{rotate:18deg}.card:hover h3{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}}
+.card svg{width:92%}.card img{width:100%;height:100%;object-fit:cover;transition:scale .5s cubic-bezier(.2,.8,.2,1)}
+@media(hover:hover){.card:hover img{scale:1.05}.card:hover h3{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}}
 .blank{display:grid;justify-items:center;text-align:center;gap:14px;padding:50px 0}.blank svg{width:min(260px,70%)}
 
 /* recipe page */
 .head{background:var(--tint);overflow:clip}
 .head .in{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:20px;align-items:center;padding-block:4px 18px}
-.head svg{width:clamp(104px,29vw,430px);margin-right:-14px;view-transition-name:dish}
+.head :is(img,svg){width:clamp(104px,29vw,430px);height:auto;view-transition-name:dish}.head img{border-radius:24px}
 .back::before{content:"‹" / "";margin-right:8px;font-size:22px;line-height:1;translate:0 -1px}.back{display:inline-flex;align-items:center;min-height:44px;font-weight:650;text-decoration:none;grid-column:1/-1}
 .head p{margin-top:8px;max-width:60ch}.head .long{display:none}
 #where .in{display:flex;align-items:center;gap:4px}
@@ -130,7 +130,7 @@ kbd{display:none;font:600 14px/1 Mona,sans-serif;border:1.5px solid;border-radiu
 .need{list-style:none;margin:8px 0 0;padding:0;font-size:16px}.need li{padding:8px 0;border-bottom:1px solid var(--line)}.need .used,.need .used *{color:var(--soft);text-decoration:line-through}
 .aside h2{font-size:17px;font-stretch:104%;letter-spacing:0;margin-top:22px}.aside h2:first-child{margin-top:0}
 aside{display:none}
-.end{text-align:center;display:grid;gap:18px;justify-items:center;padding-top:5vh}.end svg{width:min(270px,60vw)}
+.end{text-align:center;display:grid;gap:18px;justify-items:center;padding-top:5vh}.end :is(img,svg){width:min(270px,60vw);height:auto}.end img{border-radius:28px}
 
 dialog{border:0;color:inherit;background:var(--bg);padding:20px max(20px,env(safe-area-inset-right)) calc(20px + env(safe-area-inset-bottom));width:100%;max-width:560px;max-height:86dvh;margin:auto auto 0;border-radius:28px 28px 0 0;overflow:auto;overscroll-behavior:contain}
 dialog::backdrop{background:#0b1513a8;overflow:hidden;overscroll-behavior:contain}
@@ -144,7 +144,7 @@ dialog header{display:flex;justify-content:space-between;align-items:center;gap:
   .shelf{grid-template-columns:1fr;gap:16px}.card{display:grid;grid-template-columns:118px minmax(0,1fr);gap:0 18px;align-items:center}.card .dish{border-radius:24px;grid-row:1/3}.card h3{margin:0;align-self:end}.card p{align-self:start}}
 @media(min-width:700px){.stages{display:block;columns:2 330px;column-gap:18px}.stage{margin-bottom:18px}.head .long{display:block}.about .long{display:none}
   .head .in{padding-block:14px 26px}.mid{padding-inline:28px;--say:28px}.now{padding:22px 28px 26px}.track{padding-inline:28px}}
-@media(min-width:1000px){.head{overflow:visible}.head svg{margin-block:-34px -52px;width:clamp(260px,27vw,400px);position:relative;z-index:1}.head h1{max-width:14ch}
+@media(min-width:1000px){.head{overflow:visible}.head :is(img,svg){margin-block:-34px 0;width:clamp(260px,27vw,400px)}.head img{border-radius:32px}.head h1{max-width:14ch}
   /* short sections share a row, four cards across */
   #shelf{display:flex;flex-wrap:wrap}#shelf section{width:min(100%,(100% + 24px)/4*var(--n) - 24px)}.shelf{grid-template-columns:repeat(min(var(--n),4),minmax(0,1fr))}
   .back{margin-bottom:-10px}
@@ -240,29 +240,10 @@ const clock=s=>{s=Math.max(0,Math.ceil(s));if(s>=172800)return `${Math.floor(s/8
   return h?`${h}:${String(m).padStart(2,'0')}:${x}`:`${m}:${x}`};
 const span=s=>[s>=60?mins(Math.floor(s/60)):'',s%60?`${s%60} sec`:''].filter(Boolean).join(' ');
 
-/* ---------- the dish, drawn from above ---------- */
-const dish=(id,art)=>{
-  const hex=(c,d)=>/^#[0-9a-f]{6}$/i.test(c)?c:d;art=art||{};
-  let h=2166136261;for(const c of String(id))h=Math.imul(h^c.charCodeAt(0),16777619);
-  const rnd=()=>{h=Math.imul(h^h>>>15,h|1);h^=h+Math.imul(h^h>>>7,h|61);return((h^h>>>14)>>>0)/4294967296};
-  const v=art.vessel,base=hex(art.base,'#e8a33d');
-  const [rim,lip]=v==='pan'?['#33303a','#56525f']:v==='tray'?['#8f98a3','#c3cad2']:v==='bowl'?['#1f6f8b','#3b93b0']:['#e9e4ee','#fff'];
-  const flat=v==='tray',glass=v==='glass';let bits='';
-  (art.bits||[]).forEach((b,j)=>{const c=hex(b.color,'#fff'),count=({chunk:11,leaf:9,ring:6,dot:24,strip:12,drizzle:1}[b.shape]||0)*(glass?.5:1);
-    if(b.shape==='drizzle'){bits+=`<path ${glass?'transform="translate(110 140) scale(.45)"':''} d="M132 176c28-52 92-66 132-36s30 92-22 108-92-14-74-52 72-30 74 6" fill="none" stroke="${c}" stroke-width="8" stroke-linecap="round" opacity=".9"/>`;return}
-    for(let i=0;i<count;i++){
-      const a=i*2.4+j*1.7+rnd()*.7,r=Math.sqrt((i+.6)/count)*92,x=200+Math.cos(a)*r*(flat?1.45:glass?.5:1),y=(glass?225:200)+Math.sin(a)*r,t=rnd()*360|0;
-      const s={chunk:`<rect x="-19" y="-14" width="38" height="30" rx="11" fill="#0003" transform="translate(3 5)"/><rect x="-19" y="-15" width="38" height="30" rx="11" fill="${c}"/><path d="M-11-8q9-5 20 0" stroke="#fff6" stroke-width="4" fill="none" stroke-linecap="round"/>`,
-        leaf:`<path d="M-15 0Q0-15 15 0Q0 15-15 0" fill="${c}"/><path d="M-11 0H11" stroke="#fff5" stroke-width="2"/>`,
-        ring:`<circle r="16" fill="none" stroke="${c}" stroke-width="5"/>`,dot:`<circle r="4.5" fill="${c}"/>`,
-        strip:`<rect x="-19" y="-5" width="38" height="10" rx="5" fill="${c}"/>`}[b.shape]||'';
-      bits+=`<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${t})">${s}</g>`}});
-  const body=glass? /* the one vessel seen from the side, so that it reads as a drink */
-    `<ellipse cx="206" cy="356" rx="88" ry="12" fill="#0002"/><path d="M104 44H296L272 340Q270 356 254 356H146Q130 356 128 340Z" fill="#fff" fill-opacity=".55"/><path d="M116 100H284L265 330Q264 342 252 342H148Q136 342 135 330Z" fill="${base}"/><ellipse cx="200" cy="100" rx="84" ry="9" fill="#fff5"/><path d="M104 44H296L272 340Q270 356 254 356H146Q130 356 128 340Z" fill="none" stroke="#c9c1d6" stroke-width="7" stroke-linejoin="round"/>`
-    :flat?`<rect x="28" y="72" width="360" height="270" rx="34" fill="#0002"/><rect x="20" y="62" width="360" height="270" rx="34" fill="${rim}"/><rect x="28" y="68" width="344" height="256" rx="28" fill="${lip}"/><rect x="42" y="82" width="316" height="228" rx="18" fill="${base}"/>`
-    :(v==='pan'?`<g transform="rotate(38 200 200)"><rect x="334" y="180" width="118" height="46" rx="20" fill="#0002"/><rect x="330" y="176" width="116" height="42" rx="20" fill="${rim}"/><circle cx="426" cy="197" r="7" fill="var(--tint)"/></g>`:'')
-    +`<circle cx="208" cy="212" r="156" fill="#0002"/><circle cx="200" cy="200" r="156" fill="${rim}"/><circle cx="198" cy="197" r="149" fill="${lip}"/><circle cx="200" cy="200" r="132" fill="${rim}"/><circle cx="200" cy="202" r="126" fill="${base}"/><path d="M96 168A110 110 0 0 1 178 96" fill="none" stroke="#fff5" stroke-width="7" stroke-linecap="round"/>`;
-  return `<svg viewBox="${v==='pan'?'34 34 366 366':'14 24 380 358'}" aria-hidden="true">${body}${bits}${glass?'<path d="M137 124L150 300" fill="none" stroke="#fff8" stroke-width="8" stroke-linecap="round"/>':''}</svg>`};
+/* ---------- the photograph of a dish, or an empty plate until there is one ---------- */
+const dish=(art,load='loading="lazy"')=>/^images\/[a-z0-9-]+\.webp$/.test(art?.file)
+  ?`<img src="${art.file}" alt="" width="768" height="768" decoding="async" ${load}>`
+  :'<svg viewBox="14 24 380 358" aria-hidden="true"><circle cx="208" cy="212" r="156" fill="#0002"/><circle cx="200" cy="200" r="156" fill="#e9e4ee"/><circle cx="198" cy="197" r="149" fill="#fff"/><circle cx="200" cy="200" r="132" fill="#e9e4ee"/><circle cx="200" cy="202" r="126" fill="#f4eff7"/></svg>';
 
 /* a dish's own colour as --h (hue) and --c (strength, 0 to 1): the page around it takes the same tone */
 const hue=art=>{const x=/^#[0-9a-f]{6}$/i.test(art?.base)?art.base:'#e8a33d';
@@ -321,9 +302,9 @@ const drawLibrary=()=>{
   const of=s=>hits.filter(([,r])=>s==='other'?!SECTIONS.includes(r.section):r.section===s);
   const show=[...SECTIONS,'other'].filter(s=>of(s).length);
   $('jump').innerHTML=all.length?[...SECTIONS,...show.filter(s=>s==='other')].map(s=>`<button data-go="${s}" ${of(s).length?'':'disabled'}>${cap(s)}${of(s).length?` <small>${of(s).length}</small>`:''}</button>`).join(''):'';
-  $('shelf').innerHTML=show.map(s=>`<section id="sec-${s}" style="--n:${of(s).length}"><h2>${cap(s)}</h2><div class="shelf">${of(s).map(([id,r])=>`<a class="card" href="#${esc(encodeURIComponent(id))}"><div class="dish" style="${hue(r.art)}">${dish(id,r.art)}</div><h3>${esc(r.title||id)}</h3><p class="soft">${r.sample===true?'<span class="badge">Sample</span> ':''}${[mins(+r.time?.total||0),'serves '+esc(r.servings),...list(r.tags?.cuisine).map(esc)].join(', ')}</p></a>`).join('')}</div></section>`).join('');
+  $('shelf').innerHTML=show.map(s=>`<section id="sec-${s}" style="--n:${of(s).length}"><h2>${cap(s)}</h2><div class="shelf">${of(s).map(([id,r])=>`<a class="card" href="#${esc(encodeURIComponent(id))}"><div class="dish" style="${hue(r.art)}">${dish(r.art)}</div><h3>${esc(r.title||id)}</h3><p class="soft">${r.sample===true?'<span class="badge">Sample</span> ':''}${[mins(+r.time?.total||0),'serves '+esc(r.servings),...list(r.tags?.cuisine).map(esc)].join(', ')}</p></a>`).join('')}</div></section>`).join('');
   $('note').innerHTML=hits.length?'':recipes&&all.length?'<p>No recipe matches. Try fewer words or filters.</p>'
-    :`<div class="blank">${dish('empty',{vessel:'plate',base:'#f4eff7',bits:[]})}<h2>${trouble?'Recipes can’t be shown':recipes?'No recipes yet':'Opening the cook book'}</h2><p>${esc(trouble||(recipes?'Recipes will appear here once they are added.':'One moment.'))}</p></div>`};
+    :`<div class="blank">${dish()}<h2>${trouble?'Recipes can’t be shown':recipes?'No recipes yet':'Opening the cook book'}</h2><p>${esc(trouble||(recipes?'Recipes will appear here once they are added.':'One moment.'))}</p></div>`};
 
 /* ---------- one recipe: what the recipe page and the cooking view share ---------- */
 const site=s=>{try{const u=new URL(s);return u.protocol==='https:'?u.hostname:''}catch{return ''}};
@@ -378,7 +359,7 @@ const drawRecipe=id=>{
   $('recipe').innerHTML=`<header class="head"><div class="in"><a class="back" href="#">All recipes</a><div>
     <h1 tabindex="-1">${esc(r.title)}</h1>${summary}
     <p>${r.sample===true?'<span class="badge">Sample</span> ':''}<b>${mins(r.time.active)} hands-on, ${mins(r.time.total)} in total</b></p>
-    <p><b>Contains</b> ${!Array.isArray(r.tags?.contains)?'not checked':esc(list(r.tags.contains).join(', '))||'none of the listed allergens'}. Check labels.</p></div>${dish(id,r.art)}</div></header>
+    <p><b>Contains</b> ${!Array.isArray(r.tags?.contains)?'not checked':esc(list(r.tags.contains).join(', '))||'none of the listed allergens'}. Check labels.</p></div>${dish(r.art,'fetchpriority="high"')}</div></header>
   <nav id="where" aria-label="Recipe sections"><div class="in">${[['shop','Shopping'],['prep','Prep'],['method','Method']].map(([x,n])=>`<button data-to="${x}">${n} <small data-count="${x}"></small></button>`).join('')}${cook}</div></nav>
   <div class="in page"><section id="shop" aria-labelledby="shop-title"><div class="bar"><h2 id="shop-title">Shopping list</h2><button id="copy">${share?'Share':'Copy list'}</button></div>
     <div class="step"><button id="less" aria-label="Fewer servings" ${serves<=1?'disabled':''}>−</button><output>${esc(people(serves))}</output><button id="more" aria-label="More servings" ${serves>=100?'disabled':''}>+</button></div>
@@ -434,7 +415,7 @@ const drawCook=(id,focus)=>{
     if(x!==now)return `<li class="${did?'did':''}"><button class="line" data-at="${esc(t.id)}">${did?CHECK+'<span class="sr">Done: </span>':''}<span>${x===next&&x.n===now.n?'<b>Next:</b> ':''}${c.say(t)}</span></button></li>`;
     return `<li class="now" aria-current="step" tabindex="-1"><p class="n">Step ${x.i+1} of ${x.stage.steps.length}${did?', done':''}</p>${c.body(t)}${c.buttons(t)}${t.timers?.some(x=>x.seconds>=3600)?'<p class="tip under">This page can only ring while it is open. For a wait this long, set your phone’s own alarm too.</p>':''}${t.tip?`<p class="tip under">${esc(t.tip)}</p>`:''}</li>`};
   const mid=now?`${jobs.length?`<div class="jobs"><b>Before you start this stage</b>${jobs.map(p=>`<label>${tick(p.id,m)}<span>${esc(p.task)}</span></label>${c.buttons(p)}`).join('')}</div>`:''}<ol>${c.steps.filter(x=>x.n===now.n).map(item).join('')}</ol>`
-    :`<div class="end">${dish(id,r.art)}<h2>That’s everything. Enjoy it.</h2><a class="button go" href="${home}">Back to the recipe</a><button data-do="again">Clear ticks and cook it again</button></div>`;
+    :`<div class="end">${dish(r.art)}<h2>That’s everything. Enjoy it.</h2><a class="button go" href="${home}">Back to the recipe</a><button data-do="again">Clear ticks and cook it again</button></div>`;
   $('kitchen').style.cssText=hue(r.art);
   $('kitchen').innerHTML=`<header>${close}<div><h1 tabindex="-1">${esc(now?now.stage.name:'All done')}</h1>${now&&many?`<p>Stage ${now.n+1} of ${r.stages.length}${now.stage.when?`<span class="sr">. ${esc(now.stage.when)}</span>`:''}</p>`:''}</div>${now?`<button data-do="plan">${many?'Plan':'Ingredients'}</button>`:'<span></span>'}</header>
     ${many?`<div class="track" aria-hidden="true">${r.stages.map(s=>`<i style="flex-grow:${s.steps.length};--at:${100*s.steps.filter(t=>m.done[t.id]).length/s.steps.length}%"></i>`).join('')}</div>`:''}
@@ -487,7 +468,7 @@ const draw=()=>{
   dockDraw();if(busy)fit()};
 /* a dish travels from its card to its recipe and back, where the browser can do that */
 const go=()=>{if(shown!==null)spots.set(shown,lastY);
-  const was=(shown||'').slice(1),card=()=>[...document.querySelectorAll('.card')].find(a=>a.hash.slice(1)===(was||location.hash.slice(1)))?.querySelector('svg');
+  const was=(shown||'').slice(1),card=()=>[...document.querySelectorAll('.card')].find(a=>a.hash.slice(1)===(was||location.hash.slice(1)))?.querySelector('.dish>*');
   const name=v=>{const s=card();if(s)s.style.viewTransitionName=v};
   if(!document.startViewTransition||calm()||document.hidden||route().cook||was.endsWith('/cook'))return draw();
   if(!was)name('dish');

@@ -372,3 +372,18 @@ test('a timer of a week shows days, and does not keep the screen on all week', a
   await page.clock.fastForward(165 * 3600 * 1000);
   await expect.poll(locks).toBe(1);
 });
+
+test('a recipe shows its own photograph, and an empty plate until it has one', async ({page}) => {
+  const pixel = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==', 'base64');
+  await page.route('**/images/*', route => route.fulfill({contentType: 'image/png', body: pixel}));
+  const file = 'images/curry-0123abcd.webp', art = {...curry.art, file};
+  await open(page, '', {curry: copy({art}), plain: copy({title: 'Plain'}), odd: copy({title: 'Odd', art: {...curry.art, file: 'https://example.com/x.webp'}})});
+  await expect(page.locator('.card img')).toHaveCount(1);
+  await expect(page.locator('.card svg')).toHaveCount(2);
+  await page.goto('./#curry');
+  const picture = page.locator('.head img');
+  await expect(picture).toHaveAttribute('src', file);
+  const box = await picture.boundingBox();
+  expect(Math.abs(box.width - box.height)).toBeLessThan(1);
+  expect(await fits(page)).toBe(true);
+});

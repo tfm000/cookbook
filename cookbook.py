@@ -3,11 +3,13 @@
 
     python3 cookbook.py check          check every file in recipes/
     python3 cookbook.py build _site    check, then write the site to _site/
+    python3 cookbook.py images         list the recipe images still to be made, as JSON with a prompt for each
 
 Exit code 0 on success, 1 when a recipe is invalid. Warnings do not change it. The format is in AGENTS.md.
 """
 from __future__ import annotations
 
+import hashlib
 import json
 import math
 import re
@@ -17,18 +19,21 @@ import unicodedata
 from collections import Counter, defaultdict
 from pathlib import Path
 from reprlib import repr as short
-from typing import Any, Iterator
+from typing import Any, Iterator, TextIO
 from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parent
-SOURCES = {"recipes", "fonts", "testdata", ".git", ".github"}  # folders never to build into
-OUTPUT = {"index.html", "recipes.json", "fonts"}
+SOURCES = {"recipes", "images", "fonts", "testdata", ".git", ".github"}  # folders never to build into
+OUTPUT = {"index.html", "recipes.json", "fonts", "images"}
 SCHEMA = 1
 KEBAB = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
 HEX = re.compile(r"#[0-9a-fA-F]{6}")
 TOKEN = re.compile(r"\{([^{}]*)\}")
-VESSELS = {"pan", "bowl", "tray", "plate", "glass"}
-SHAPES = {"chunk", "leaf", "ring", "dot", "drizzle", "strip"}
+# Added to every image description, so that all images look alike. Changing it makes every image out of date.
+IMAGE_STYLE = ("Professional cookbook photograph. The dish stands alone in the centre of the frame with clear space around "
+               "it, seen from a 45 degree angle. The background is one plain, seamless, warm off-white surface. Soft daylight "
+               "from the left, one gentle shadow to the right, sharp focus, natural colours. No text, no labels, no people.")
+IMAGE_FILE = re.compile(rf"({KEBAB.pattern})-[0-9a-f]{{8}}\.webp")
 SECTIONS = ("breakfasts", "brunches", "lunches", "snacks", "dinners", "desserts", "drinks")
 # The 14 UK allergens, then other things people avoid. Fixed, so that filters can be trusted.
 CONTAINS = {"celery", "crustaceans", "eggs", "fish", "gluten", "lupin", "milk", "molluscs", "mustard",
@@ -48,12 +53,12 @@ COUNT_UNITS = {"", "clove", "slice", "sprig", "stick", "bunch", "pinch", "dash",
 
 # Object -> (required fields, optional fields)
 Spec = tuple[set[str], set[str]]
-RECIPE: Spec = ({"schema", "title", "section", "tags", "servings", "time", "ingredients", "stages"},
-                {"summary", "source", "equipment", "notes", "art", "sample", "makes"})
+RECIPE: Spec = ({"schema", "title", "section", "tags", "servings", "time", "ingredients", "stages", "art"},
+                {"summary", "source", "equipment", "notes", "sample", "makes"})
 TAGS: Spec = ({"cuisine", "contains"}, {"other"})
 TIME: Spec = ({"active", "total"}, set())
 MAKES: Spec = ({"qty", "name"}, set())
-ART: Spec = ({"vessel", "base", "bits"}, set())
+ART: Spec = ({"base", "image"}, set())
 INGREDIENT: Spec = ({"id", "name", "qty", "unit"},
                     {"plural", "group", "note", "pack", "buy", "optional", "not_contains"})
 PACK: Spec = ({"qty", "unit", "name"}, {"plural"})
@@ -369,16 +374,10 @@ def check(recipe: Any, recipe_id: str) -> list[str]:
         texts(recipe["makes"], "name", "makes")
         if not _number(recipe["makes"]["qty"]):
             out.append("makes: qty must be a number above 0 and up to a million")
-    if "art" in recipe and fields(recipe["art"], ART, "art"):
-        art = recipe["art"]
-        if not _among(art["vessel"], VESSELS):
-            out.append(f"art: vessel must be one of {sorted(VESSELS)}")
-        if not isinstance(art["base"], str) or not HEX.fullmatch(art["base"]):
+    if fields(recipe["art"], ART, "art"):
+        texts(recipe["art"], "image", "art")
+        if not isinstance(recipe["art"]["base"], str) or not HEX.fullmatch(recipe["art"]["base"]):
             out.append("art: base must be a colour like #d9531e")
-        if not isinstance(art["bits"], list) or not all(
-                isinstance(b, dict) and b.keys() == {"shape", "color"} and _among(b["shape"], SHAPES)
-                and isinstance(b["color"], str) and HEX.fullmatch(b["color"]) for b in art["bits"]):
-            out.append(f"art: each bit is a shape from {sorted(SHAPES)} and a colour like #3f8f3a")
 
     contains: set[str] | None = None  # None when unusable, so that one mistake gives one message
     if fields(recipe["tags"], TAGS, "tags"):
@@ -596,6 +595,29 @@ def load(folder: Path) -> tuple[dict[str, Any], dict[str, list[str]]]:
     return recipes, problems
 
 
+def image_prompt(recipe: dict[str, Any]) -> str:
+    return f"{recipe['art']['image'].strip()} {IMAGE_STYLE}"
+
+
+def image_name(recipe_id: str, recipe: dict[str, Any]) -> str:
+    """The file of a recipe's image. A new description or style gives a new name, so an old image is never mistaken for it."""
+    return f"{recipe_id}-{hashlib.sha256(image_prompt(recipe).encode()).hexdigest()[:8]}.webp"
+
+
+def find_images(recipes: dict[str, Any], folder: Path) -> tuple[dict[str, str], dict[str, str]]:
+    """The image to show for each recipe that has one, and the file name of each image still to be made.
+
+    Until its new image is made, a recipe keeps showing the old one.
+    """
+    old: dict[str, str] = {}
+    for path in sorted(folder.iterdir()) if folder.is_dir() else ():
+        if found := IMAGE_FILE.fullmatch(path.name):
+            old[found[1]] = path.name
+    wanted = {i: image_name(i, r) for i, r in recipes.items()}
+    missing = {i: name for i, name in wanted.items() if not (folder / name).is_file()}
+    return {i: old[i] if i in missing else name for i, name in wanted.items() if i in old}, missing
+
+
 def build(recipes: dict[str, Any], out: Path) -> None:
     """Write the site. Only into a new or empty folder, or one that holds nothing but an earlier build."""
     out = out.resolve()
@@ -608,23 +630,39 @@ def build(recipes: dict[str, Any], out: Path) -> None:
     shutil.copyfile(ROOT / "index.html", out / "index.html")
     if (ROOT / "fonts").is_dir():
         shutil.copytree(ROOT / "fonts", out / "fonts", dirs_exist_ok=True)
+    shutil.rmtree(out / "images", ignore_errors=True)
+    shown, _ = find_images(recipes, ROOT / "images")
+    if shown:
+        (out / "images").mkdir()
+    for recipe_id, name in shown.items():
+        shutil.copyfile(ROOT / "images" / name, out / "images" / name)
+        recipe = recipes[recipe_id]
+        recipes = {**recipes, recipe_id: {**recipe, "art": {**recipe["art"], "file": f"images/{name}"}}}
     (out / "recipes.json").write_text(json.dumps(recipes, ensure_ascii=False, separators=(",", ":")), "utf-8")
 
 
-def _report(kind: str, name: str, found: list[str]) -> None:
+def _report(kind: str, name: str, found: list[str], file: TextIO | None = None) -> None:
     text = "\n".join([f"{kind} {name}", *(f"     - {p}" for p in found)])
-    print(text.encode("utf-8", "backslashreplace").decode())
+    print(text.encode("utf-8", "backslashreplace").decode(), file=file)
 
 
 def main(argv: list[str]) -> int:
-    if argv != ["check"] and not (len(argv) == 2 and argv[0] == "build"):
+    if argv not in (["check"], ["images"]) and not (len(argv) == 2 and argv[0] == "build"):
         print(__doc__, file=sys.stderr)
         return 2
     recipes, problems = load(ROOT / "recipes")
     for name, found in problems.items():
-        _report("FAIL", name, found)
+        _report("FAIL", name, found, sys.stderr if argv == ["images"] else None)
+    _, missing = find_images(recipes, ROOT / "images")
+    if argv == ["images"]:
+        print(json.dumps([{"id": i, "file": name, "prompt": image_prompt(recipes[i])} for i, name in missing.items()],
+                         ensure_ascii=False, indent=2))
+        return 1 if problems else 0
     for recipe_id, recipe in recipes.items():
-        if found := warn(recipe):
+        found = warn(recipe)
+        if recipe_id in missing:
+            found.append(f"no image for this description yet: images/{missing[recipe_id]}")
+        if found:
             _report("warn", f"{recipe_id}.json", found)
     print(f"{len(recipes)} valid, {len(problems)} invalid")
     if problems:

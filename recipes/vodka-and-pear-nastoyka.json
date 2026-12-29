@@ -26,24 +26,7 @@
     "active": 30,
     "total": 24510
   },
-  "art": {
-    "vessel": "glass",
-    "base": "#e8d27a",
-    "bits": [
-      {
-        "shape": "chunk",
-        "color": "#f4ecc2"
-      },
-      {
-        "shape": "strip",
-        "color": "#5a3a22"
-      },
-      {
-        "shape": "drizzle",
-        "color": "#d99a2b"
-      }
-    ]
-  },
+  "art": {"base": "#e8d27a", "image": "A clear glass bottle of very pale golden pear vodka with a stopper, next to one small shot glass filled with the same clear, pale golden drink, with one ripe green-yellow pear, a pear half and a vanilla pod beside them."},
   "equipment": [
     "2 litre glass jar with a tight lid",
     "Fine sieve",

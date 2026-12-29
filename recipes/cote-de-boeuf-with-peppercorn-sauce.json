@@ -26,28 +26,7 @@
     "total": 815
   },
   "source": "recipes by Alton Brown, Sip and Feast, Arla, RecipeTin Eats and Delicious magazine, compared and combined",
-  "art": {
-    "vessel": "plate",
-    "base": "#8c3b2a",
-    "bits": [
-      {
-        "shape": "strip",
-        "color": "#c4574a"
-      },
-      {
-        "shape": "drizzle",
-        "color": "#d9b98c"
-      },
-      {
-        "shape": "dot",
-        "color": "#6f7d3c"
-      },
-      {
-        "shape": "leaf",
-        "color": "#4f7a3a"
-      }
-    ]
-  },
+  "art": {"base": "#8c3b2a", "image": "A thick côte de boeuf rib-eye steak on a plate, with a dark crust, cut into thick slices that are evenly pink inside, next to its long rib bone, sprinkled with sea salt flakes and cracked black pepper, with a small jug of creamy pale brown sauce with whole green peppercorns."},
   "equipment": [
     "Instant-read meat thermometer",
     "Wire rack that fits over a baking tray",

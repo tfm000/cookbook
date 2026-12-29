@@ -26,24 +26,7 @@
     "active": 20,
     "total": 7220
   },
-  "art": {
-    "vessel": "glass",
-    "base": "#b5651d",
-    "bits": [
-      {
-        "shape": "strip",
-        "color": "#f08a24"
-      },
-      {
-        "shape": "strip",
-        "color": "#6b3a1e"
-      },
-      {
-        "shape": "dot",
-        "color": "#3b2314"
-      }
-    ]
-  },
+  "art": {"base": "#b5651d", "image": "A clear glass bottle of golden amber rum with a split vanilla pod inside and a stopper, next to one small tumbler of the same amber drink over ice, with a curl of orange zest, a cinnamon stick and a few cloves beside them."},
   "equipment": [
     "1 litre glass jar with a tight lid",
     "Vegetable peeler",

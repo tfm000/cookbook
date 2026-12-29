@@ -27,20 +27,7 @@
     "active": 7,
     "total": 8
   },
-  "art": {
-    "vessel": "glass",
-    "base": "#6b3a22",
-    "bits": [
-      {
-        "shape": "chunk",
-        "color": "#fff6ee"
-      },
-      {
-        "shape": "dot",
-        "color": "#f6c9d3"
-      }
-    ]
-  },
+  "art": {"base": "#6b3a22", "image": "One mug of rich, dark brown hot chocolate with a light foam on top and a small pile of half-melted white and pink mini marshmallows."},
   "equipment": [
     "Small saucepan",
     "Whisk or milk frother",

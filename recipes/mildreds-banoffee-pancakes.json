@@ -30,28 +30,7 @@
     "total": 75
   },
   "source": "Home version of a dish served at Mildreds, London",
-  "art": {
-    "vessel": "plate",
-    "base": "#e2ab62",
-    "bits": [
-      {
-        "shape": "ring",
-        "color": "#f6dc8b"
-      },
-      {
-        "shape": "drizzle",
-        "color": "#a85a1c"
-      },
-      {
-        "shape": "chunk",
-        "color": "#7b4a22"
-      },
-      {
-        "shape": "chunk",
-        "color": "#fff6e6"
-      }
-    ]
-  },
+  "art": {"base": "#e2ab62", "image": "A stack of three thick, fluffy golden pancakes on a plate, with caramelised banana slices and glossy caramel sauce between the layers and over the top, a spoonful of whipped cream, crushed caramel biscuit crumbs and chopped hazelnut praline, with pale vanilla cream sauce poured around the stack."},
   "equipment": [
     "2 small saucepans",
     "Large non-stick frying pan",

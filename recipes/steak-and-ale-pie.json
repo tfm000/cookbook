@@ -12,12 +12,7 @@
   "servings": 6,
   "makes": {"qty": 1, "name": "deep 23 cm pie"},
   "time": {"active": 95, "total": 510},
-  "art": {"vessel": "tray", "base": "#8a4b20", "bits": [
-    {"shape": "chunk", "color": "#5a2c17"},
-    {"shape": "strip", "color": "#e0a552"},
-    {"shape": "ring", "color": "#f0d3a0"},
-    {"shape": "leaf", "color": "#4f7a3a"}
-  ]},
+  "art": {"base": "#8a4b20", "image": "A deep, round British steak and ale pie with a golden brown shortcrust lid and crimped edge, with one wedge cut out to show chunks of beef and mushroom in dark, glossy gravy, next to a small jug of dark gravy."},
   "equipment": [
     "Heavy lidded casserole, about 4 litres, safe on the hob and in the oven",
     "Metal pie tin, 23 cm across the top and about 5 cm deep",

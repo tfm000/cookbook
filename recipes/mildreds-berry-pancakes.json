@@ -29,28 +29,7 @@
     "total": 60
   },
   "source": "Home version of a dish served at Mildreds, London",
-  "art": {
-    "vessel": "plate",
-    "base": "#e2ab62",
-    "bits": [
-      {
-        "shape": "drizzle",
-        "color": "#7a1f45"
-      },
-      {
-        "shape": "dot",
-        "color": "#3b3f7d"
-      },
-      {
-        "shape": "dot",
-        "color": "#c22f4e"
-      },
-      {
-        "shape": "chunk",
-        "color": "#fff6e6"
-      }
-    ]
-  },
+  "art": {"base": "#e2ab62", "image": "A stack of three thick, fluffy golden pancakes on a plate, with dark red berry compote between the layers and dripping over the top, a spoonful of whipped cream, and fresh blueberries, raspberries and blackberries, with pale vanilla cream sauce poured around the stack."},
   "equipment": [
     "2 small saucepans",
     "Large non-stick frying pan",

@@ -26,28 +26,7 @@
     "active": 40,
     "total": 24600
   },
-  "art": {
-    "vessel": "glass",
-    "base": "#8e1538",
-    "bits": [
-      {
-        "shape": "dot",
-        "color": "#3a1a4a"
-      },
-      {
-        "shape": "dot",
-        "color": "#c81e4a"
-      },
-      {
-        "shape": "dot",
-        "color": "#2f3f7a"
-      },
-      {
-        "shape": "leaf",
-        "color": "#3f8f3a"
-      }
-    ]
-  },
+  "art": {"base": "#8e1538", "image": "A clear glass bottle of deep ruby red berry vodka with a stopper, next to one small shot glass filled with the same clear, deep red drink, with a few raspberries, blackberries and blueberries beside them."},
   "equipment": [
     "Medium stainless steel saucepan",
     "2 litre glass jar with a tight lid",

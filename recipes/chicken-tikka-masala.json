@@ -25,28 +25,7 @@
     "active": 50,
     "total": 135
   },
-  "art": {
-    "vessel": "pan",
-    "base": "#d9531e",
-    "bits": [
-      {
-        "shape": "chunk",
-        "color": "#b9681f"
-      },
-      {
-        "shape": "drizzle",
-        "color": "#fff1d6"
-      },
-      {
-        "shape": "ring",
-        "color": "#f3c6dc"
-      },
-      {
-        "shape": "leaf",
-        "color": "#3f8f3a"
-      }
-    ]
-  },
+  "art": {"base": "#d9531e", "image": "Chicken tikka masala in a wide shallow bowl: charred chunks of chicken in a creamy orange-red tomato sauce next to fluffy white basmati rice, topped with thin rings of onion and fresh coriander leaves, with a lemon wedge on the side."},
   "equipment": [
     "Large lidded frying pan",
     "Lidded saucepan",
