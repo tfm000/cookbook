@@ -102,6 +102,11 @@ test('search ignores accents, and tags filter', async ({page}) => {
   expect(await titles(page)).toEqual(['Bánh mì', 'Donaudampfschifffahrtsgesellschaftskuchen']);
   await page.getByRole('button', {name: 'Clear filters'}).click();
   expect(await titles(page)).toHaveLength(5);
+  await page.getByRole('group', {name: 'Cuisine'}).getByRole('button', {name: 'Italy'}).click();
+  await page.getByRole('searchbox').fill('no such dish');
+  await expect(page.locator('.card')).toHaveCount(0);
+  await page.getByRole('button', {name: 'Show all recipes'}).click();
+  expect(await titles(page)).toHaveLength(5);
 });
 
 test('a recipe shows the shopping list, then prep by stage and form, then the steps', async ({page}) => {
@@ -111,6 +116,17 @@ test('a recipe shows the shopping list, then prep by stage and form, then the st
     'In a large bowl', 'Melt butter'].map(part => text.indexOf(part));
   expect(at).not.toContain(-1);
   expect(at).toEqual([...at].sort((a, b) => a - b));
+});
+
+test('the bar on a recipe marks the part on screen, also after a jump back to the top', async ({page}) => {
+  await open(page, 'curry');
+  const current = page.locator('#where [aria-current=true]');
+  const first = page.viewportSize().width >= 1000 ? 'Prep' : 'Shopping';
+  await expect(current).toContainText(first);
+  await page.evaluate(() => scrollTo(0, document.documentElement.scrollHeight));
+  await expect(current).toContainText('Method');
+  await page.evaluate(() => scrollTo(0, 0));
+  await expect(current).toContainText(first);
 });
 
 test('changing the servings changes the amounts everywhere', async ({page}) => {
