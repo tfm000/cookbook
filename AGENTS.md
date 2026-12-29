@@ -1,43 +1,89 @@
 # Cook book: guide for agents
 
-Each recipe is one file, `recipes/<recipe-id>.json`. The file name is the recipe's address on the site, so do not rename it.
+Each recipe is one file, `recipes/<recipe-id>.json`. The file name is its address on the site: lower-case words joined by hyphens, never renamed. Nothing else belongs in `recipes/`.
 
 ## Add or change a recipe
 
-1. Copy the shape of an existing recipe. Change only what was asked.
-2. Run `python3 cookbook.py check` and fix everything it reports.
+1. Start from the example below. When editing, change only what was asked and keep existing ids: ticks are saved by id.
+2. Run `python3 cookbook.py check`. Fix every error (`FAIL`), and every `warn` unless the text is right as it is.
 3. Commit. A push to `main` publishes the site; a pull request only runs the checks.
 
-When a recipe you are given leaves out something that matters (an amount, a time, which section), ask or say what you
-assumed. Never invent quantities silently. The repository may be public: leave personal details out of recipes.
+If the source leaves out something that matters (an amount, a time), ask, or say what you assumed. Never invent quantities silently. The repository is public: no personal details.
 
-## Format
+## Example
 
-| Field | Meaning |
-|---|---|
-| `schema` | `1` |
-| `title`, `summary`, `source`, `notes[]`, `equipment[]` | Text. Only `title` is required. An https `source` becomes a link |
-| `section` | `breakfasts`, `brunches`, `lunches`, `snacks`, `dinners`, `desserts` or `drinks`. The page sorts A to Z |
-| `tags.cuisine[]` | Country or region: `Italy` |
-| `tags.contains[]` | Everything that applies, from `CONTAINS` in `cookbook.py` (UK's 14 allergens, alcohol, beef, caffeine, pork). Drives the "Leave out" filter, so check every ingredient. `[]` means checked, none |
-| `tags.other[]` | Free tags: `Make ahead`. Reuse existing spellings |
-| `servings`, `time.active`, `time.total` | Whole number; minutes |
-| `ingredients[]` | The shopping list: `id, name, qty, unit`, optional `plural, group, note, pack, buy, optional`. `qty` is the total for all stages; `null` means to taste. `group` is the shop aisle. `pack` is `{qty, unit, name}` for a tin or packet. `buy: false` keeps it off the list (water) |
-| `stages[]` | In cooking order: `id, name, prep[], steps[]`, optional `when` ("The night before") |
-| `stages[].prep[]` | A portion `{id, ingredient, qty, unit, form}` such as 2 onions, finely diced; or a job `{id, task, timers}` such as heating the oven |
-| `stages[].steps[]` | `{id, text, timers, tip}`. Write each portion once as `{portion-id}`; the page fills in and scales the amount |
-| `timers[]` | `{label, seconds}`. A label makes sense by itself, as several can run at once |
-| `art` | Drawing: `vessel` (pan, bowl, tray, plate), `base` colour, `bits[]` of `{shape, color}` (chunk, leaf, ring, dot, drizzle, strip) |
-| `sample` | `true` only on demonstration recipes |
+`recipes/shortbread.json`:
 
-Units: g, kg, ml, l, tsp, tbsp, `""` for whole items, clove, slice, sprig, stick, bunch, pinch, handful, sheet, leaf.
-Use one kind of unit per ingredient (all weight, or all volume, or all count).
-Do not type a scaling quantity as plain text in a step: it will not change with the servings.
-Ids are lower case with hyphens and unique in the recipe. Keep them when editing, because ticks are saved by id.
+```json
+{
+  "schema": 1, "title": "Shortbread", "section": "snacks",
+  "tags": {"cuisine": ["Britain"], "contains": ["gluten", "milk"], "other": ["Baking"]},
+  "servings": 8, "makes": {"qty": 16, "name": "fingers"}, "time": {"active": 15, "total": 60},
+  "ingredients": [
+    {"id": "butter", "name": "soft butter", "qty": 200, "unit": "g", "group": "Dairy"},
+    {"id": "sugar", "name": "caster sugar", "qty": 100, "unit": "g", "group": "Baking"},
+    {"id": "flour", "name": "plain flour", "qty": 300, "unit": "g", "group": "Baking"}
+  ],
+  "stages": [{
+    "id": "bake", "name": "Mix and bake",
+    "prep": [
+      {"id": "heat-oven", "task": "Heat the oven to 180 °C, 160 °C fan, gas mark 4. Line a 20 cm square tin"},
+      {"id": "butter-all", "ingredient": "butter", "qty": 200, "unit": "g", "form": "cubed"},
+      {"id": "sugar-dough", "ingredient": "sugar", "qty": 100, "unit": "g"},
+      {"id": "flour-all", "ingredient": "flour", "qty": 300, "unit": "g", "form": "sifted"},
+      {"id": "sugar-extra", "ingredient": "sugar", "qty": null, "unit": "g", "form": "for dusting"}
+    ],
+    "steps": [
+      {"id": "mix", "text": "Beat {butter-all} with {sugar-dough}, then work in {flour-all}. Press into the tin."},
+      {"id": "bake-dough", "text": "Bake until pale gold.", "timers": [{"label": "Bake the shortbread", "seconds": 1800}]},
+      {"id": "finish", "text": "Dust with {sugar-extra}, cut into fingers and cool in the tin."}
+    ]
+  }],
+  "notes": ["Keeps for 1 week in an airtight tin."]
+}
+```
+
+## Fields
+
+Required unless marked optional. Unknown or repeated fields are errors. Text is never empty.
+
+- `schema`: `1`. `title`. `servings`: whole number, 1 to 100. `time`: `active` and `total`, whole minutes, active not above total.
+- `section`: breakfasts, brunches, lunches, snacks, dinners, desserts or drinks.
+- `tags.cuisine`: countries or regions, `[]` if none. `tags.contains`: see Allergens. `tags.other` (optional): free tags. Reuse existing spellings; different capitals or outer spaces are errors.
+- `ingredients`: the shopping list. `id`, `name`, `qty` (total for all stages; `null` = to taste), `unit`. Optional: `plural` ("onions"; required when `unit` is `""` and there is a qty), `group` (shop aisle), `note`, `pack` (`qty`, `unit`, `name`, optional `plural`: a 400 g tin), `buy: false` (tap water), `optional: true`, `not_contains`.
+- `stages`: in cooking order. `id`, `name`, `prep` (may be `[]`), `steps`; optional `when` ("The night before").
+- `prep` holds portions (`id`, `ingredient`, `qty`, `unit`; optional `form`, `shared`) and jobs (`id`, `task`; optional `timers`).
+- `steps`: `id`, `text`; optional `timers`, `tip`.
+- `timers`: `label` that makes sense by itself, and `seconds`, whole, up to 604800 (7 days). No timer? Leave `timers` out, never `[]`.
+- Optional: `summary`; `source` (a valid https address, or text such as a book name); `equipment` and `notes` (lists of text); `makes` (`qty`, `name`: the yield); `sample` (`true` on demonstrations only); `art`.
+- `art` needs all of `vessel` (pan, bowl, tray, plate, glass), `base` (colour like `#d9531e`) and `bits`, a list of `shape` (chunk, leaf, ring, dot, drizzle, strip) with `color`.
+
+Units: g, kg; ml, cl, l, tsp (5 ml), tbsp (15 ml); `""` for whole items, clove, slice, sprig, stick, bunch, pinch, dash, handful, sheet, leaf. Use one kind per ingredient: all weight, all volume, or the same count unit.
+
+## Portions
+
+- Ids are lower-case words joined by hyphens, unique in the whole recipe.
+- Every ingredient has at least one portion, and its portions add up to its `qty`.
+- Every portion is written exactly once as `{portion-id}` in a step's `text`, in its own stage or a later one. Never use the ingredient's id, and never a portion in a `tip`. Used twice? Make two portions.
+- The page fills in the amount, name and form. An amount typed as plain text does not scale, so "add 200 ml more water" gives a warning: make it a portion. Sizes (4 cm) and temperatures are fine.
+- To taste: `qty: null` for the ingredient and all its portions. Extra for dusting or greasing: a `null` portion beside the measured ones.
+- Split items: 3 eggs, separated, are one portion of 3 with form "yolks" and a later one of 3 with form "whites" and `shared: true`. The same goes for a lemon's zest and juice. Shared portions are not added up, follow one that is not shared, and never exceed the total.
+
+## Allergens
+
+`tags.contains` drives the "Leave out" filter, so people rely on it. `[]` means checked, none. Use: celery, crustaceans, eggs, fish, gluten, lupin, milk, molluscs, mustard, nuts, peanuts, sesame, soya, sulphites, alcohol, beef, caffeine, meat, pork, poultry. Beef, pork and poultry also need meat. Oats count as gluten. Caffeine means coffee, tea and cola, not chocolate.
+
+- The checker guesses from ingredient names and reports missing tags. It cannot know every product: think about compound ones yourself (stock cubes: celery; Worcestershire sauce: fish, often gluten; curry pastes: shrimp; dried fruit and wine: sulphites). If the brand decides, tag it and say so in the ingredient's `note`.
+- If a guess is wrong for this product, add `"not_contains": ["milk"]` to the ingredient. Never do so just to silence the check.
+- Vegan, Vegetarian, Pescatarian, Gluten free, Dairy free, Nut free and Alcohol free in `tags.other` must agree with `contains`.
+
+## Converting and cooking safely
+
+- US sources: convert to metric, prefer weight for solids, and say in `notes` that you converted. 1 cup = 240 ml; in grams: flour 125, white sugar 200, packed brown sugar 220, icing sugar 120, butter 227 (1 stick 113), cocoa 85, rolled oats 90, raw rice 185, honey 340. 1 oz = 28 g, 1 lb = 454 g, 1 US fl oz = 30 ml.
+- Ovens: °C, fan and gas mark together. 160/140 fan/gas 3, 180/160/4 (350 °F), 190/170/5, 200/180/6 (400 °F), 220/200/7.
+- Meat: give the temperature in the middle. Poultry, pork, mince, sausages and burgers: 75 °C for 30 seconds or 70 °C for 2 minutes. Whole cuts of beef or lamb may be pink if seared all over.
+- Storage goes in `notes`: how long it keeps, where, and how to reheat. Leftovers: fridge within 1 to 2 hours, eat within 2 days, reheat once until steaming hot. Rice: fridge within 1 hour, eat within 24 hours.
 
 ## Change the page or the format
 
-`index.html` is the whole page, with no build tools or dependencies. `cookbook.py build _site` puts it beside a
-`recipes.json` made from all the recipes. Preview with `python3 -m http.server -d _site`.
-Run `python3 -m unittest` after changing `cookbook.py`. A format change must be made in the page, the checker,
-the recipes and this guide together. Ticks and timers are saved in each reader's browser.
+`index.html` is the whole page, without build tools; `cookbook.py build _site` puts it beside a `recipes.json` made from all recipes, with `fonts/`. Change a format in the page, checker, recipes and this guide together, then run `python3 -m unittest`. Food words are in `FOOD_WORDS` in `cookbook.py`.

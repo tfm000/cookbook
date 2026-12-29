@@ -2,7 +2,7 @@
 
 Recipes with a shopping list, prep by stage, cooking steps and timers. Each recipe is one file in `recipes/`.
 Every push to `main` checks the recipes and publishes the site with GitHub Pages. An invalid recipe stops the
-publish, so the last good version stays up.
+publish, so the last good version stays up. Warnings are only printed.
 
 Preview locally:
 
