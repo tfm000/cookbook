@@ -65,6 +65,21 @@ test('every published recipe opens, fits the screen and loads nothing from elsew
   expect(outside).toEqual([]);
 });
 
+test('the page has an icon for tabs and for the home screen', async ({page}) => {
+  await open(page);
+  const icons = await page.evaluate(() => Promise.all(
+    [...document.querySelectorAll('link[rel=icon],link[rel=apple-touch-icon]')].map(async link => {
+      const image = new Image();
+      image.src = link.href;
+      await image.decode();
+      return [link.rel, link.type, image.naturalWidth];
+    })));
+  expect(icons.map(([rel]) => rel)).toEqual(['icon', 'icon', 'apple-touch-icon']);
+  expect(icons[0][2]).toBe(48);
+  expect(icons[1][1]).toBe('image/svg+xml');
+  expect(icons[2][2]).toBe(180);
+});
+
 test('sections are in order and recipes are A to Z', async ({page}) => {
   await open(page);
   expect(await page.locator('#shelf h2').allInnerTexts()).toEqual(['Lunches', 'Dinners', 'Desserts', 'Drinks']);

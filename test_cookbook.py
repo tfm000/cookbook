@@ -456,17 +456,20 @@ class SiteTest(unittest.TestCase):
         self.assertEqual(list(problems), ["b.json"])
         self.assertIn("'india' in b.json is spelled 'India' in a.json", problems["b.json"][0])
 
-    def test_build_copies_the_page_and_fonts(self) -> None:
+    def test_build_copies_the_page_fonts_and_icons(self) -> None:
         self.write("curry.json")
         out = self.root / "_site"
-        for fonts in (False, True):
-            if fonts:
-                (self.root / "fonts").mkdir()
-                (self.root / "fonts/a.woff2").write_text("font", "utf-8")
+        assets = ("fonts/a.woff2", "icons/icon.svg")
+        for present in (False, True):
+            if present:
+                for name in assets:
+                    (self.root / name).parent.mkdir()
+                    (self.root / name).write_text("asset", "utf-8")
             self.assertEqual(self.run_main("build", str(out))[0], 0)
             self.assertEqual(json.loads((out / "recipes.json").read_text("utf-8")), {"curry": GOOD})
             self.assertEqual((out / "index.html").read_text("utf-8"), "page")
-            self.assertEqual((out / "fonts/a.woff2").exists(), fonts)
+            for name in assets:
+                self.assertEqual((out / name).exists(), present, name)
 
     def test_build_refuses_folders_it_did_not_make(self) -> None:
         self.write("curry.json")
@@ -475,7 +478,7 @@ class SiteTest(unittest.TestCase):
         (self.root / "docs/index.html").write_text("mine", "utf-8")
         (self.root / "docs/cv.txt").write_text("mine", "utf-8")
         before = {p: p.is_file() and p.read_bytes() for p in self.root.rglob("*")}
-        for name in (".", "recipes", "recipes/new", "fonts", "fonts/new", "docs", "..", ".git/x", "index.html", "index.html/x"):
+        for name in (".", "recipes", "recipes/new", "fonts", "fonts/new", "icons/new", "docs", "..", ".git/x", "index.html", "index.html/x"):
             code, text = self.run_main("build", str(self.root / name))
             self.assertEqual(code, 1, name)
             self.assertIn("cannot build", text)
