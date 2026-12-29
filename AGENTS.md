@@ -94,6 +94,6 @@ Units: g, kg; ml, cl, l, tsp (5 ml), tbsp (15 ml); `""` for whole items, clove, 
 
 ## Change the page or the format
 
-`index.html` is the whole page, without build tools; `cookbook.py build _site` puts it beside a `recipes.json` made from all recipes, with `fonts/` and `icons/` (draw in `icon.svg`, then export the two PNG sizes; `icon-180.png` has square corners because phones round them). Change a format in the page, checker, recipes and this guide together, then run `python3 -m unittest`. After changing the page, run `npx playwright test` (setup in `README.md`), and add a test for new behaviour. Food words are in `FOOD_WORDS` in `cookbook.py`.
+`index.html` is the whole page, without build tools; `cookbook.py build _site` puts it beside a `recipes.json` made from all recipes, with `fonts/` and `icons/` (draw in `icon.svg`, then export the two PNG sizes; `icon-180.png` on a cream square, which phones round). Change a format in the page, checker, recipes and this guide together, then run `python3 -m unittest`. After changing the page, run `npx playwright test` (setup in `README.md`), and add a test for new behaviour. Food words are in `FOOD_WORDS` in `cookbook.py`.
 
 The look (`:root`): `--table` is the photos' backdrop. `--tint` (from `art.base`) marks the current step. Bottle green acts, yolk is only for timers, tomato only for finished ones. Mona Sans, wide in titles. Text has 4.5:1 contrast in light and dark. Buttons are 44 px or taller, 64 px in the cooking view (`#recipe-id/cook`).
