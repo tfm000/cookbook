@@ -74,8 +74,8 @@ Units: g, kg; ml, cl, l, tsp (5 ml), tbsp (15 ml); `""` for whole items, clove, 
 
 - Every recipe has one AI-generated image, all in one style. `art.image` describes the dish as served: vessel, colours, garnish, nothing that is not in the recipe. `IMAGE_STYLE` in `cookbook.py` adds light, background and camera.
 - `python3 cookbook.py images` lists the images still to be made, with prompt and file name. A new description or style gives a new name, so the old image is out of date: delete it once replaced.
-- No image generator at hand? Give the owner the prompt for ChatGPT, asking for a square image with an existing one attached as the style to match. Then save theirs: `convert in.png -resize 768x768 -strip -quality 82 images/<file>`.
-- Look at each new image next to its recipe. If something is wrong or missing, reword `art.image` and make it again.
+- No image generator at hand? Give the owner the prompt for ChatGPT, asking for a square image with an existing one attached as the style to match. Then save it: `convert in.png -resize 768x768 -strip -quality 82 images/<file>`.
+- Compare each image with its recipe. If it is wrong, make it again.
 
 ## Allergens
 
