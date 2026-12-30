@@ -1,0 +1,125 @@
+{
+  "schema": 1,
+  "title": "Mushroom risotto",
+  "summary": "Carnaroli rice cooked in porcini stock and white wine, then beaten off the heat with cold butter and Parmesan until it flows like a wave. Deeply browned mushrooms go through it and on top.",
+  "section": "dinners",
+  "tags": {
+    "cuisine": ["Italy"],
+    "contains": ["alcohol", "celery", "milk", "sulphites"],
+    "other": ["Date night"]
+  },
+  "art": {"base": "#b98d58", "image": "Creamy, loose, pale golden-brown mushroom risotto spread flat in a wide, shallow, off-white bowl, topped with a small pile of deeply browned sliced chestnut mushrooms and torn oyster mushrooms, a little finely grated Parmesan, chopped flat-leaf parsley and black pepper."},
+  "servings": 4,
+  "time": {"active": 55, "total": 65},
+  "source": "recipes by America's Test Kitchen, Giallo Zafferano, Adam Liaw and Great British Chefs, compared and combined",
+  "equipment": [
+    "Wide, heavy pan or shallow casserole, about 28 cm",
+    "Large frying pan",
+    "Medium saucepan and ladle",
+    "Fine sieve and kitchen paper"
+  ],
+  "ingredients": [
+    {"id": "chestnut", "name": "chestnut mushrooms", "qty": 300, "unit": "g", "group": "Fruit and vegetables"},
+    {"id": "oyster", "name": "oyster mushrooms", "qty": 200, "unit": "g", "note": "Or shiitake without their stalks, or any cultivated wild mix", "group": "Fruit and vegetables"},
+    {"id": "shallot", "name": "banana shallot", "plural": "banana shallots", "qty": 2, "unit": "", "note": "About 100 g in all", "group": "Fruit and vegetables"},
+    {"id": "garlic", "name": "garlic", "qty": 3, "unit": "clove", "group": "Fruit and vegetables"},
+    {"id": "thyme", "name": "fresh thyme", "qty": 4, "unit": "sprig", "group": "Fruit and vegetables"},
+    {"id": "parsley", "name": "flat-leaf parsley", "qty": 1, "unit": "handful", "group": "Fruit and vegetables"},
+    {"id": "lemon", "name": "lemon juice", "qty": 2, "unit": "tsp", "note": "From about half a lemon", "group": "Fruit and vegetables"},
+    {"id": "butter", "name": "unsalted butter", "qty": 90, "unit": "g", "group": "Dairy"},
+    {"id": "parmesan", "name": "Parmesan", "qty": 80, "unit": "g", "note": "A piece to grate yourself. Parmesan is made with animal rennet, so for vegetarians buy a vegetarian hard cheese", "group": "Dairy"},
+    {"id": "rice", "name": "carnaroli rice", "qty": 320, "unit": "g", "note": "Arborio also works, but overcooks sooner", "group": "Tins and dry goods"},
+    {"id": "porcini", "name": "dried porcini mushrooms", "qty": 20, "unit": "g", "group": "Tins and dry goods"},
+    {"id": "stock", "name": "low-salt vegetable stock", "qty": 1000, "unit": "ml", "note": "Most contain celery and some contain gluten. Check the label if that matters to you", "group": "Tins and dry goods"},
+    {"id": "oil", "name": "olive oil", "qty": 3, "unit": "tbsp", "group": "Tins and dry goods"},
+    {"id": "salt", "name": "fine sea salt", "qty": null, "unit": "tsp", "group": "Spices"},
+    {"id": "pepper", "name": "black pepper", "qty": null, "unit": "tsp", "group": "Spices"},
+    {"id": "wine", "name": "dry white wine", "qty": 150, "unit": "ml", "note": "Some wines are fined with animal products. Check the label if you cook for vegetarians", "group": "Drinks"},
+    {"id": "water", "name": "boiling water", "qty": 300, "unit": "ml", "buy": false}
+  ],
+  "stages": [
+    {
+      "id": "porcini-stock",
+      "name": "Porcini stock",
+      "after": [],
+      "prep": [
+        {"id": "porcini-all", "ingredient": "porcini", "qty": 20, "unit": "g", "form": "rinsed quickly"},
+        {"id": "water-soak", "ingredient": "water", "qty": 300, "unit": "ml"},
+        {"id": "stock-all", "ingredient": "stock", "qty": 1000, "unit": "ml"}
+      ],
+      "steps": [
+        {"id": "soak", "text": "Pour {water-soak} over {porcini-all} in a bowl and leave to soak.", "until": "the porcini are soft all through", "timers": [{"label": "Soak the porcini", "seconds": 1200}]},
+        {"id": "strain", "text": "Lift out the porcini, squeeze them over the bowl and chop them finely. Strain the soaking water through a sieve lined with kitchen paper into a saucepan, leaving the grit behind."},
+        {"id": "heat-stock", "text": "Add {stock-all} to the saucepan, bring it to a simmer, then keep it hot over a low heat.", "tip": "Cold stock stops the rice cooking each time you add it."}
+      ]
+    },
+    {
+      "id": "brown-mushrooms",
+      "name": "Brown the mushrooms",
+      "when": "While the porcini soak",
+      "after": [],
+      "prep": [
+        {"id": "chestnut-all", "ingredient": "chestnut", "qty": 300, "unit": "g", "form": "wiped clean, in 5 mm slices"},
+        {"id": "oyster-all", "ingredient": "oyster", "qty": 200, "unit": "g", "form": "torn into strips"},
+        {"id": "garlic-mushrooms", "ingredient": "garlic", "qty": 1, "unit": "clove", "form": "finely chopped"},
+        {"id": "thyme-all", "ingredient": "thyme", "qty": 4, "unit": "sprig", "form": "leaves picked"},
+        {"id": "oil-chestnut", "ingredient": "oil", "qty": 1, "unit": "tbsp"},
+        {"id": "oil-oyster", "ingredient": "oil", "qty": 1, "unit": "tbsp"},
+        {"id": "butter-mushrooms", "ingredient": "butter", "qty": 20, "unit": "g"},
+        {"id": "salt-mushrooms", "ingredient": "salt", "qty": null, "unit": "tsp"}
+      ],
+      "steps": [
+        {"id": "brown-chestnut", "text": "Heat {oil-chestnut} in a large frying pan over a high heat. Spread out {chestnut-all} and leave them alone for the first 4 minutes, then stir now and then. Tip onto a plate.", "until": "their liquid has gone and they are deep brown", "timers": [{"label": "Brown the chestnut mushrooms", "seconds": 480}], "tip": "If they do not fit in one layer, cook them in two batches. Crowded mushrooms steam. Salt them only at the end, because salt draws out water."},
+        {"id": "brown-oyster", "text": "Heat {oil-oyster} in the same pan and cook {oyster-all} in the same way.", "until": "browned, with crisp edges", "timers": [{"label": "Brown the oyster mushrooms", "seconds": 360}]},
+        {"id": "glaze", "text": "Return the chestnut mushrooms to the pan over a medium heat. Add {butter-mushrooms}, {garlic-mushrooms} and {thyme-all} and toss. Season with {salt-mushrooms}. Set aside the best-looking third for the top.", "until": "the garlic smells sweet but has not browned", "timers": [{"label": "Glaze the mushrooms", "seconds": 60}]}
+      ]
+    },
+    {
+      "id": "cook-rice",
+      "name": "Cook the rice",
+      "after": ["porcini-stock", "brown-mushrooms"],
+      "prep": [
+        {"id": "shallot-all", "ingredient": "shallot", "qty": 2, "unit": "", "form": "very finely chopped"},
+        {"id": "garlic-rice", "ingredient": "garlic", "qty": 2, "unit": "clove", "form": "finely chopped"},
+        {"id": "oil-rice", "ingredient": "oil", "qty": 1, "unit": "tbsp"},
+        {"id": "salt-rice", "ingredient": "salt", "qty": null, "unit": "tsp", "form": "a small pinch"},
+        {"id": "rice-all", "ingredient": "rice", "qty": 320, "unit": "g", "form": "not rinsed"},
+        {"id": "wine-all", "ingredient": "wine", "qty": 150, "unit": "ml"}
+      ],
+      "steps": [
+        {"id": "soften", "text": "Warm {oil-rice} in a wide, heavy pan over a medium-low heat. Cook {shallot-all} with {salt-rice}, then stir in {garlic-rice} and the chopped porcini for the last minute.", "until": "the shallots are soft and see-through, not brown", "timers": [{"label": "Soften the shallots", "seconds": 420}]},
+        {"id": "toast", "text": "Turn the heat up to medium. Add {rice-all} and stir all the time.", "until": "the grains are hot to the touch and glassy at the edges", "timers": [{"label": "Toast the rice", "seconds": 180}], "tip": "Toasting helps the grains to stay firm in the middle."},
+        {"id": "add-wine", "text": "Pour in {wine-all} and stir.", "until": "the pan is almost dry and the sharp smell has gone", "timers": [{"label": "Cook off the wine", "seconds": 120}]},
+        {"id": "ladle", "text": "Add two ladles of hot stock and keep it at a lively simmer. Stir often, and add another ladle each time a spoon drawn across the pan leaves a clear trail. Start tasting when the timer ends. Expect 15 to 18 minutes in all, and you may not need all the stock.", "until": "the rice is tender with a slight bite in the middle, and still a little soupy", "timers": [{"label": "First taste of the rice", "seconds": 840}], "tip": "If the stock runs out, carry on with hot water from the kettle."}
+      ]
+    },
+    {
+      "id": "finish",
+      "name": "Beat in the butter and serve",
+      "after": ["cook-rice"],
+      "prep": [
+        {"id": "warm-bowls", "task": "Warm 4 wide, shallow bowls"},
+        {"id": "butter-finish", "ingredient": "butter", "qty": 70, "unit": "g", "form": "fridge-cold, in 1 cm cubes"},
+        {"id": "parmesan-in", "ingredient": "parmesan", "qty": 65, "unit": "g", "form": "finely grated"},
+        {"id": "parmesan-top", "ingredient": "parmesan", "qty": 15, "unit": "g", "form": "finely grated"},
+        {"id": "lemon-all", "ingredient": "lemon", "qty": 2, "unit": "tsp"},
+        {"id": "parsley-all", "ingredient": "parsley", "qty": 1, "unit": "handful", "form": "leaves finely chopped"},
+        {"id": "salt-finish", "ingredient": "salt", "qty": null, "unit": "tsp"},
+        {"id": "pepper-finish", "ingredient": "pepper", "qty": null, "unit": "tsp", "form": "freshly ground"}
+      ],
+      "steps": [
+        {"id": "rest", "text": "Stir the larger share of the mushrooms into the rice. Take the pan off the heat and leave it still.", "timers": [{"label": "Rest the risotto", "seconds": 60}], "tip": "Off the boil, the butter and cheese melt into a smooth sauce and do not split."},
+        {"id": "beat", "text": "Add {butter-finish} and {parmesan-in}. Beat hard with a wooden spoon, shaking the pan. Loosen with a splash of hot stock or water if it is stiff.", "until": "it is glossy and flows in a slow wave when you tilt the pan", "timers": [{"label": "Beat in the butter and cheese", "seconds": 90}]},
+        {"id": "season", "text": "Stir in {lemon-all}. Taste, then season with {salt-finish}. The cheese is salty, so it may need very little."},
+        {"id": "plate", "text": "Warm the mushrooms you set aside for a minute in their pan. Spoon the risotto into the bowls and tap each one underneath so that it spreads flat. Top with the mushrooms, {parmesan-top}, {parsley-all} and {pepper-finish}. Serve at once."}
+      ]
+    }
+  ],
+  "notes": [
+    "Risotto thickens within minutes, so have everyone at the table before you beat in the butter.",
+    "To make it ahead, brown the mushrooms and finish the porcini stock stage up to a day before and keep them in the fridge, with the chopped porcini. Bring the stock back to the boil before you use it.",
+    "For 8, use two pans. A deep layer of rice cooks unevenly.",
+    "Use shop-bought mushrooms. Do not cook wild ones unless an expert has identified them.",
+    "Leftovers: cool quickly, put in the fridge within 1 hour and eat within 24 hours. Reheat once with a splash of water until steaming hot all through."
+  ]
+}

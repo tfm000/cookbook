@@ -1,0 +1,113 @@
+{
+  "schema": 1,
+  "title": "Mixed seasoning chicken",
+  "summary": "Crisp roast chicken thighs, seasoned overnight with a Caribbean blend of fresh herbs and a second blend of dry spices, with onion gravy and a bright green herb sauce.",
+  "source": "Claude's own version, after comparing Caribbean baked chicken recipes by Metemgee, Caribbean Pot and RecipeLion (Bajan baked chicken)",
+  "section": "dinners",
+  "tags": {
+    "cuisine": ["Caribbean"],
+    "contains": ["celery", "gluten", "meat", "milk", "poultry"],
+    "other": ["Chicken", "Make ahead"]
+  },
+  "servings": 4,
+  "time": {"active": 50, "total": 840},
+  "art": {"base": "#b8692b", "image": "Four golden brown roast chicken thighs with crisp, paprika-coloured skin on a wide, shallow cream stoneware plate, sitting on soft, glossy brown onions in a little gravy, with small spoonfuls of bright green herb sauce over the chicken and two lime wedges at the side."},
+  "equipment": [
+    "Food processor or blender",
+    "Roasting tin, about 35 x 25 cm, with a wire rack that fits inside",
+    "Frying pan",
+    "Food thermometer"
+  ],
+  "ingredients": [
+    {"id": "chicken", "name": "chicken thigh, bone in and skin on", "plural": "chicken thighs, bone in and skin on", "qty": 8, "unit": "", "group": "Meat", "note": "About 1.2 kg in total. A mix of thighs and drumsticks also works."},
+    {"id": "spring-onion", "name": "spring onion", "plural": "spring onions", "qty": 6, "unit": "", "group": "Fruit and vegetables"},
+    {"id": "parsley", "name": "flat-leaf parsley", "qty": 20, "unit": "g", "group": "Fruit and vegetables"},
+    {"id": "coriander", "name": "fresh coriander", "qty": 20, "unit": "g", "group": "Fruit and vegetables", "note": "If you can find culantro, also sold as shado beni, use half the weight of that instead."},
+    {"id": "thyme", "name": "fresh thyme", "qty": 10, "unit": "sprig", "group": "Fruit and vegetables"},
+    {"id": "celery", "name": "celery", "qty": 1, "unit": "stick", "group": "Fruit and vegetables"},
+    {"id": "garlic", "name": "garlic", "qty": 6, "unit": "clove", "group": "Fruit and vegetables"},
+    {"id": "ginger", "name": "fresh ginger", "qty": 15, "unit": "g", "group": "Fruit and vegetables"},
+    {"id": "chilli", "name": "Scotch bonnet chilli", "plural": "Scotch bonnet chillies", "qty": 1, "unit": "", "group": "Fruit and vegetables", "note": "Very hot. Use half for a gentle warmth."},
+    {"id": "lime", "name": "lime", "plural": "limes", "qty": 2, "unit": "", "group": "Fruit and vegetables"},
+    {"id": "onion", "name": "large onion", "plural": "large onions", "qty": 2, "unit": "", "group": "Fruit and vegetables"},
+    {"id": "butter", "name": "unsalted butter", "qty": 20, "unit": "g", "group": "Dairy"},
+    {"id": "oil", "name": "olive oil", "qty": 4, "unit": "tbsp", "group": "Tins and dry goods"},
+    {"id": "stock", "name": "chicken stock", "qty": 350, "unit": "ml", "group": "Tins and dry goods", "note": "Low in salt, because it cooks down. Many cubes and pots contain celery or gluten, so check the label."},
+    {"id": "paprika", "name": "sweet paprika", "qty": 2, "unit": "tsp", "group": "Spices"},
+    {"id": "onion-granules", "name": "onion granules", "qty": 1, "unit": "tsp", "group": "Spices"},
+    {"id": "garlic-granules", "name": "garlic granules", "qty": 1, "unit": "tsp", "group": "Spices"},
+    {"id": "ground-coriander", "name": "ground coriander", "qty": 1, "unit": "tsp", "group": "Spices"},
+    {"id": "pepper", "name": "ground black pepper", "qty": 1, "unit": "tsp", "group": "Spices"},
+    {"id": "salt", "name": "fine salt", "qty": 2, "unit": "tsp", "group": "Spices"}
+  ],
+  "stages": [
+    {
+      "id": "season", "name": "Season the chicken", "when": "The day before, or at least 12 hours before cooking",
+      "prep": [
+        {"id": "spring-onion-chopped", "ingredient": "spring-onion", "qty": 6, "unit": "", "form": "roughly chopped"},
+        {"id": "parsley-chopped", "ingredient": "parsley", "qty": 20, "unit": "g", "form": "roughly chopped, stalks and all"},
+        {"id": "coriander-chopped", "ingredient": "coriander", "qty": 20, "unit": "g", "form": "roughly chopped, stalks and all"},
+        {"id": "thyme-leaves", "ingredient": "thyme", "qty": 6, "unit": "sprig", "form": "leaves only"},
+        {"id": "celery-chopped", "ingredient": "celery", "qty": 1, "unit": "stick", "form": "roughly chopped"},
+        {"id": "garlic-peeled", "ingredient": "garlic", "qty": 6, "unit": "clove", "form": "peeled"},
+        {"id": "ginger-chopped", "ingredient": "ginger", "qty": 15, "unit": "g", "form": "peeled and roughly chopped"},
+        {"id": "chilli-deseeded", "ingredient": "chilli", "qty": 1, "unit": "", "form": "deseeded, wearing gloves"},
+        {"id": "lime-juice", "ingredient": "lime", "qty": 1, "unit": "", "form": "juiced"},
+        {"id": "oil-paste", "ingredient": "oil", "qty": 2, "unit": "tbsp", "form": "for the herb paste"},
+        {"id": "salt-paste", "ingredient": "salt", "qty": 0.5, "unit": "tsp", "form": "for the herb paste"},
+        {"id": "salt-dry", "ingredient": "salt", "qty": 1.5, "unit": "tsp", "form": "for the dry seasoning"},
+        {"id": "paprika-all", "ingredient": "paprika", "qty": 2, "unit": "tsp"},
+        {"id": "onion-granules-all", "ingredient": "onion-granules", "qty": 1, "unit": "tsp"},
+        {"id": "garlic-granules-all", "ingredient": "garlic-granules", "qty": 1, "unit": "tsp"},
+        {"id": "ground-coriander-all", "ingredient": "ground-coriander", "qty": 1, "unit": "tsp"},
+        {"id": "pepper-all", "ingredient": "pepper", "qty": 1, "unit": "tsp"},
+        {"id": "chicken-dried", "ingredient": "chicken", "qty": 8, "unit": "", "form": "patted very dry, not rinsed"}
+      ],
+      "steps": [
+        {"id": "blend-paste", "text": "Blend {spring-onion-chopped}, {parsley-chopped}, {coriander-chopped}, {thyme-leaves}, {celery-chopped}, {garlic-peeled}, {ginger-chopped}, {chilli-deseeded}, {lime-juice}, {oil-paste} and {salt-paste}, scraping down the sides once or twice.", "until": "you have a thick, spoonable green paste"},
+        {"id": "save-paste", "text": "Before you touch the chicken, spoon a quarter of the paste into a small, clean bowl. Cover and chill it for the green sauce.", "tip": "This part is eaten uncooked, so it must never meet the raw chicken or its spoon."},
+        {"id": "mix-dry", "text": "Mix {salt-dry}, {paprika-all}, {onion-granules-all}, {garlic-granules-all}, {ground-coriander-all} and {pepper-all}."},
+        {"id": "season-chicken", "text": "Loosen the skin of {chicken-dried} with a finger, keeping one edge attached. Push the rest of the herb paste under the skin and rub it over the undersides. Smooth the skin back, wipe it clean with kitchen paper, then rub the dry seasoning all over.", "tip": "Wet herbs on top of the skin burn and stop it crisping. Underneath, they season the meat and stay green."},
+        {"id": "chill-chicken", "text": "Set the chicken skin side up on a rack over a tray. Chill it uncovered on the lowest shelf of the fridge for 12 to 24 hours.", "until": "the skin feels dry and tight", "timers": [{"label": "Chill the seasoned chicken", "seconds": 43200}]}
+      ]
+    },
+    {
+      "id": "roast", "name": "Roast the chicken", "after": ["season"],
+      "prep": [
+        {"id": "chicken-out", "task": "Take the chicken and the saved herb paste out of the fridge 30 minutes before roasting", "timers": [{"label": "Take the chill off the chicken", "seconds": 1800}]},
+        {"id": "heat-oven", "task": "Heat the oven to 200 °C, 180 °C fan, gas mark 6"},
+        {"id": "onion-sliced", "ingredient": "onion", "qty": 2, "unit": "", "form": "sliced 1 cm thick"},
+        {"id": "thyme-whole", "ingredient": "thyme", "qty": 4, "unit": "sprig", "form": "left whole"},
+        {"id": "stock-tin", "ingredient": "stock", "qty": 150, "unit": "ml", "form": "for the roasting tin"},
+        {"id": "oil-skin", "ingredient": "oil", "qty": 1, "unit": "tbsp", "form": "for the skin"}
+      ],
+      "steps": [
+        {"id": "fill-tin", "text": "Spread {onion-sliced} and {thyme-whole} in the roasting tin and pour in {stock-tin}. Set the rack on top with the chicken on it, skin side up and not touching. Dab the skin with {oil-skin}."},
+        {"id": "roast-chicken", "text": "Roast in the upper half of the oven. Turn the tin round after 25 minutes, and add a splash of water if the onions look dry.", "until": "the skin is deep golden and crisp, and the thickest part of every thigh, away from the bone, reads about 85 °C", "timers": [{"label": "Turn the roasting tin", "seconds": 1500}, {"label": "Check the chicken", "seconds": 2700}], "tip": "Chicken is safe at 75 °C for 30 seconds, but thighs turn more tender at about 85 °C."},
+        {"id": "rest-chicken", "text": "Move the chicken to a warm plate, skin side up. Leave it uncovered so that the skin stays crisp.", "timers": [{"label": "Rest the chicken", "seconds": 600}]}
+      ]
+    },
+    {
+      "id": "finish", "name": "Make the gravy and green sauce", "when": "While the chicken rests", "after": ["roast"],
+      "prep": [
+        {"id": "stock-gravy", "ingredient": "stock", "qty": 200, "unit": "ml", "form": "for the gravy"},
+        {"id": "butter-cold", "ingredient": "butter", "qty": 20, "unit": "g", "form": "fridge cold, cubed"},
+        {"id": "oil-sauce", "ingredient": "oil", "qty": 1, "unit": "tbsp", "form": "for the green sauce"},
+        {"id": "lime-wedges", "ingredient": "lime", "qty": 1, "unit": "", "form": "cut into wedges"}
+      ],
+      "steps": [
+        {"id": "reduce-gravy", "text": "Spoon most of the fat off the tin juices and pick out the thyme stalks. Scrape the onions and juices into a frying pan, add {stock-gravy} and boil hard, stirring now and then.", "until": "the onions are glossy and the gravy coats a spoon", "timers": [{"label": "Reduce the gravy", "seconds": 420}]},
+        {"id": "finish-gravy", "text": "Take the pan off the heat and stir in {butter-cold}, a few cubes at a time, until the gravy shines. Tip in any juices from the resting chicken."},
+        {"id": "green-sauce", "text": "Stir {oil-sauce} into the saved herb paste. Squeeze in one of {lime-wedges}, then taste.", "until": "it is sharp, hot and loose enough to spoon"},
+        {"id": "serve", "text": "Spoon the onions and gravy onto a warm dish and sit the chicken on top. Dot with the green sauce and serve with the other lime wedges."}
+      ]
+    }
+  ],
+  "notes": [
+    "Mixed seasoning here means two blends: a fresh green one, as used across the Caribbean, and a dry all-purpose one. It is not jerk: there is no allspice and no smoke.",
+    "Serve with rice and peas, fried plantain or a crisp cabbage slaw.",
+    "Make ahead: the herb paste keeps for 2 days in the fridge in a covered jar.",
+    "Do not wash raw chicken: it splashes bacteria around the kitchen. Patting it dry is enough.",
+    "Leftovers: put them in the fridge within 1 to 2 hours and eat within 2 days. Reheat once only, in a hot oven, until steaming hot all the way through."
+  ]
+}
