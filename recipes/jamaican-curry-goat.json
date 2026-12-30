@@ -1,0 +1,118 @@
+{
+  "schema": 1,
+  "title": "Jamaican curry goat",
+  "summary": "Goat on the bone, marinated overnight, browned, then simmered with burnt curry powder, pimento, thyme and a whole Scotch bonnet until it falls off the bone in a thick, glossy gravy.",
+  "source": "a comparison of Jamaican curry goat recipes, including those by Jamaicans.com, SBS Food, Immaculate Bites and Andy Cooks",
+  "section": "dinners",
+  "tags": {
+    "cuisine": ["Jamaica"],
+    "contains": ["meat", "mustard"],
+    "other": ["Curry", "Dairy free", "Make ahead", "Spicy"]
+  },
+  "servings": 6,
+  "time": {"active": 75, "total": 1000},
+  "art": {"base": "#b8791f", "image": "A wide, shallow, dark stoneware bowl of Jamaican curry goat: chunks of tender goat on the bone and pieces of potato in a thick, glossy, deep golden brown curry gravy, with one whole red Scotch bonnet chilli and a sprig of thyme on top and a scattering of sliced green spring onion."},
+  "equipment": [
+    "Large bowl with a lid, or a food bag, for marinating",
+    "Heavy lidded casserole or Dutch pot, 5 to 6 litres",
+    "Disposable gloves for the chilli",
+    "Large, shallow spoon for skimming"
+  ],
+  "ingredients": [
+    {"id": "goat", "name": "goat shoulder or neck on the bone", "qty": 1.8, "unit": "kg", "group": "Meat", "note": "Ask the butcher to saw it into 4 cm pieces. Halal and Caribbean butchers usually have it. Mutton on the bone is the best swap."},
+    {"id": "onion", "name": "large onion", "plural": "large onions", "qty": 2, "unit": "", "group": "Fruit and vegetables"},
+    {"id": "spring-onion", "name": "spring onion", "plural": "spring onions", "qty": 6, "unit": "", "group": "Fruit and vegetables"},
+    {"id": "garlic", "name": "garlic", "qty": 8, "unit": "clove", "group": "Fruit and vegetables"},
+    {"id": "ginger", "name": "fresh ginger", "qty": 40, "unit": "g", "group": "Fruit and vegetables"},
+    {"id": "thyme", "name": "fresh thyme", "qty": 10, "unit": "sprig", "group": "Fruit and vegetables"},
+    {"id": "scotch-bonnet", "name": "Scotch bonnet chilli", "plural": "Scotch bonnet chillies", "qty": 2, "unit": "", "group": "Fruit and vegetables", "note": "Very hot. For a milder curry, leave out the chopped one and keep only the whole one."},
+    {"id": "potato", "name": "floury potatoes", "qty": 500, "unit": "g", "group": "Fruit and vegetables", "note": "Such as Maris Piper. Some fall apart and thicken the gravy."},
+    {"id": "lime", "name": "lime", "plural": "limes", "qty": 1, "unit": "", "group": "Fruit and vegetables"},
+    {"id": "curry-powder", "name": "Jamaican curry powder", "qty": 6, "unit": "tbsp", "group": "Spices", "note": "Use a Caribbean brand, mild or hot. Many contain mustard and some salt, and some may contain traces of gluten, celery or milk, so check the label."},
+    {"id": "ground-pimento", "name": "ground pimento (allspice)", "qty": 1, "unit": "tsp", "group": "Spices"},
+    {"id": "pimento-berries", "name": "whole pimento (allspice) berries", "qty": 1, "unit": "tsp", "group": "Spices"},
+    {"id": "pepper", "name": "ground black pepper", "qty": 1, "unit": "tsp", "group": "Spices"},
+    {"id": "salt", "name": "fine salt", "qty": 3, "unit": "tsp", "group": "Spices"},
+    {"id": "oil", "name": "vegetable oil", "qty": 4, "unit": "tbsp", "group": "Tins and dry goods"},
+    {"id": "water", "name": "boiling water", "qty": 1, "unit": "l", "group": "Tap", "buy": false}
+  ],
+  "stages": [
+    {
+      "id": "marinate", "name": "Marinate the goat", "when": "The night before", "after": [],
+      "prep": [
+        {"id": "goat-pieces", "ingredient": "goat", "qty": 1.8, "unit": "kg", "form": "in 4 cm pieces, wiped free of bone splinters and patted dry"},
+        {"id": "curry-marinade", "ingredient": "curry-powder", "qty": 3, "unit": "tbsp", "form": "for the marinade"},
+        {"id": "ground-pimento-all", "ingredient": "ground-pimento", "qty": 1, "unit": "tsp"},
+        {"id": "pepper-all", "ingredient": "pepper", "qty": 1, "unit": "tsp"},
+        {"id": "salt-marinade", "ingredient": "salt", "qty": 3, "unit": "tsp"},
+        {"id": "spring-onion-marinade", "ingredient": "spring-onion", "qty": 4, "unit": "", "form": "chopped"},
+        {"id": "garlic-marinade", "ingredient": "garlic", "qty": 4, "unit": "clove", "form": "crushed, for the marinade"},
+        {"id": "ginger-marinade", "ingredient": "ginger", "qty": 20, "unit": "g", "form": "finely grated, for the marinade"},
+        {"id": "thyme-leaves", "ingredient": "thyme", "qty": 4, "unit": "sprig", "form": "leaves picked"},
+        {"id": "scotch-bonnet-chopped", "ingredient": "scotch-bonnet", "qty": 1, "unit": "", "form": "deseeded and finely chopped, wearing gloves"}
+      ],
+      "steps": [
+        {"id": "season-goat", "text": "Put {goat-pieces} in the large bowl. Add {curry-marinade}, {ground-pimento-all}, {pepper-all} and {salt-marinade} and rub them firmly into the meat.", "tip": "There is no need to wash the meat. Wiping it removes splinters without splashing bacteria around the sink."},
+        {"id": "add-aromatics", "text": "Add {spring-onion-marinade}, {garlic-marinade}, {ginger-marinade}, {thyme-leaves} and {scotch-bonnet-chopped}. With gloves on, turn everything together.", "until": "every piece is coated"},
+        {"id": "chill-goat", "text": "Cover and chill overnight. Between 4 and 24 hours works.", "timers": [{"label": "Marinate the goat", "seconds": 43200}]}
+      ]
+    },
+    {
+      "id": "brown", "name": "Brown the goat and burn the curry", "when": "About 4 hours before eating", "after": ["marinate"],
+      "prep": [
+        {"id": "goat-out", "task": "Take the goat out of the fridge 30 minutes before cooking", "timers": [{"label": "Take the chill off the goat", "seconds": 1800}]},
+        {"id": "oil-browning", "ingredient": "oil", "qty": 2, "unit": "tbsp", "form": "for browning"},
+        {"id": "oil-curry", "ingredient": "oil", "qty": 2, "unit": "tbsp", "form": "for the curry powder"},
+        {"id": "curry-burning", "ingredient": "curry-powder", "qty": 2, "unit": "tbsp", "form": "for burning"},
+        {"id": "onion-chopped", "ingredient": "onion", "qty": 2, "unit": "", "form": "chopped"},
+        {"id": "garlic-pot", "ingredient": "garlic", "qty": 4, "unit": "clove", "form": "crushed, for the pot"},
+        {"id": "ginger-pot", "ingredient": "ginger", "qty": 20, "unit": "g", "form": "finely grated, for the pot"}
+      ],
+      "steps": [
+        {"id": "scrape", "text": "Scrape the marinade off the goat and keep it in the bowl. It goes in the pot later, and would scorch now."},
+        {"id": "brown-goat", "text": "Heat a third of {oil-browning} in the casserole over a medium-high heat. Brown the goat in three batches, turning now and then and adding more oil for each batch. Lift each batch onto a plate.", "until": "well browned on at least two sides", "timers": [{"label": "Brown one batch of goat", "seconds": 360}], "tip": "The spices on the meat catch quickly. If the bottom of the pot turns black, wipe it out before going on."},
+        {"id": "burn-curry", "text": "Turn the heat down to medium and add {oil-curry}. Stir in {curry-burning} and keep stirring.", "until": "it smells toasted and turns a shade darker, but not black", "timers": [{"label": "Burn the curry powder", "seconds": 60}], "tip": "Jamaican cooks call this burning the curry. It takes away the raw, powdery taste. If it does go black, throw it out and start again, because it turns bitter."},
+        {"id": "soften-onion", "text": "Add {onion-chopped} straight away and stir, scraping up the brown bits. Add a splash of water if it sticks.", "until": "soft and golden", "timers": [{"label": "Soften the onions", "seconds": 480}]},
+        {"id": "fry-aromatics", "text": "Stir in {garlic-pot}, {ginger-pot} and the marinade from the bowl.", "until": "fragrant", "timers": [{"label": "Fry the garlic, ginger and marinade", "seconds": 120}]}
+      ]
+    },
+    {
+      "id": "simmer", "name": "Simmer until tender", "after": ["brown"],
+      "prep": [
+        {"id": "water-boiling", "ingredient": "water", "qty": 1, "unit": "l"},
+        {"id": "thyme-pot", "ingredient": "thyme", "qty": 6, "unit": "sprig", "form": "tied together"},
+        {"id": "pimento-berries-all", "ingredient": "pimento-berries", "qty": 1, "unit": "tsp"},
+        {"id": "scotch-bonnet-whole", "ingredient": "scotch-bonnet", "qty": 1, "unit": "", "form": "whole, not pierced"}
+      ],
+      "steps": [
+        {"id": "own-juices", "text": "Return the goat and its juices to the pot and stir to coat. Cover, turn the heat down to medium-low and let the meat cook in its own juices.", "until": "there is a shallow pool of juice in the pot", "timers": [{"label": "Cook the goat in its juices", "seconds": 600}]},
+        {"id": "add-water", "text": "Pour in {water-boiling}, but stop when it comes level with the top of the meat, and keep any left over for topping up. Add {thyme-pot} and {pimento-berries-all}, and float {scotch-bonnet-whole} on top. Bring to a gentle simmer.", "tip": "Whole, the chilli gives its fruity scent and little heat. Stir around it, because if it bursts the curry becomes very hot."},
+        {"id": "simmer-goat", "text": "Cover, leaving the lid slightly open, and simmer over a low heat with only a few bubbles breaking. Stir every 20 minutes, and top up with a splash of the hot water if the meat stands clear of the liquid.", "until": "a fork slides into the meat easily, but it still holds to the bone", "timers": [{"label": "Check the goat", "seconds": 5400}, {"label": "Goat should be nearly tender", "seconds": 7200}], "tip": "Goat varies a lot with age. Older meat or mutton can need up to an hour more. Do not add the potatoes until it is nearly there."}
+      ]
+    },
+    {
+      "id": "finish", "name": "Thicken and finish", "after": ["simmer"],
+      "prep": [
+        {"id": "potato-chunks", "ingredient": "potato", "qty": 500, "unit": "g", "form": "peeled and cut into 3 cm chunks"},
+        {"id": "curry-finish", "ingredient": "curry-powder", "qty": 1, "unit": "tbsp", "form": "for the gravy"},
+        {"id": "lime-juice", "ingredient": "lime", "qty": 1, "unit": "", "form": "juiced"},
+        {"id": "salt-taste", "ingredient": "salt", "qty": null, "unit": "tsp", "form": "to taste"},
+        {"id": "spring-onion-serve", "ingredient": "spring-onion", "qty": 2, "unit": "", "form": "finely sliced"}
+      ],
+      "steps": [
+        {"id": "add-potato", "text": "Lift out the whole chilli and keep it. Skim the fat off the top. Stir in {potato-chunks} and {curry-finish}, pushing the potatoes under the liquid. Simmer without the lid, stirring gently now and then.", "until": "the potatoes are soft and the meat pulls off the bone with no effort", "timers": [{"label": "Check the potatoes and meat", "seconds": 1800}]},
+        {"id": "thicken", "text": "Lift out the thyme stalks. Crush four or five pieces of potato against the side of the pot and stir them in. If the gravy is still thin, bubble it a little harder.", "until": "the gravy is glossy and coats the back of a spoon", "timers": [{"label": "Thicken the gravy", "seconds": 300}]},
+        {"id": "rest", "text": "Take the pot off the heat, cover and rest, so that the gravy settles and thickens.", "timers": [{"label": "Rest the curry goat", "seconds": 900}]},
+        {"id": "serve", "text": "Stir in half of {lime-juice}, then taste. Add more juice and {salt-taste} until it tastes bright and savoury. Spoon into a warm, wide bowl, scatter with {spring-onion-serve} and lay the whole chilli on top as a garnish.", "tip": "Warn everyone about the whole chilli, the pimento berries and small bones."}
+      ]
+    }
+  ],
+  "notes": [
+    "Serve with rice and peas or plain rice, and steamed cabbage or fried plantain.",
+    "Food safety: the long simmer takes the goat far past 75 °C in the middle. Do not taste the marinade before it has cooked.",
+    "Boneless goat: use 1.2 kg and start checking after 75 minutes. The gravy will have less body.",
+    "Make ahead: it tastes even better the next day. Cool it in a wide, shallow dish, put it in the fridge within 1 to 2 hours and eat within 2 days. Reheat once only, covered, over a low heat with a splash of water, until steaming hot all the way through.",
+    "Freezing: freeze without the potatoes, which turn grainy, for up to 3 months. Thaw in the fridge, then add freshly boiled potatoes when you reheat it.",
+    "The amounts and times combine several published recipes. This version has not been test cooked."
+  ]
+}
