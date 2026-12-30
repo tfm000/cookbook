@@ -1,0 +1,152 @@
+{
+  "schema": 1,
+  "title": "Fisherman's pie",
+  "summary": "Smoked haddock, cod, salmon and king prawns in a leek and white wine sauce made with prawn-shell milk, under golden Cheddar mash with a crisp crumb.",
+  "source": "a comparison of British fish pies, including those by Rick Stein, Tom Aikens and Delicious magazine",
+  "section": "dinners",
+  "tags": {
+    "cuisine": ["Britain"],
+    "contains": ["alcohol", "crustaceans", "eggs", "fish", "gluten", "milk", "mustard", "sulphites"],
+    "other": ["Baking", "Fish", "Make ahead", "Pescatarian", "Pie"]
+  },
+  "servings": 6,
+  "makes": {"qty": 1, "name": "deep 30 x 20 cm pie"},
+  "time": {"active": 75, "total": 155},
+  "art": {"base": "#d9a441", "image": "A deep, rectangular white ceramic baking dish of British fisherman's pie, topped with fork-ridged mashed potato baked golden brown with melted Cheddar and crisp breadcrumbs, with one scoop taken from a front corner to show large flakes of white fish, pink salmon, pink prawns and a piece of boiled egg in a creamy sauce flecked with leek and green herbs."},
+  "equipment": [
+    "Baking dish, about 30 x 20 cm and 7 cm deep (3.5 litres)",
+    "Two medium saucepans and one large saucepan",
+    "Fine sieve",
+    "Potato ricer or masher",
+    "Wide, shallow tray for cooling the sauce",
+    "Baking tray to go under the dish",
+    "Food thermometer"
+  ],
+  "ingredients": [
+    {"id": "smoked-haddock", "name": "undyed smoked haddock fillet", "qty": 300, "unit": "g", "group": "Fish", "note": "Skinless and boneless. Smoked cod also works."},
+    {"id": "cod", "name": "thick cod loin", "qty": 300, "unit": "g", "group": "Fish", "note": "Skinless and boneless. Haddock, hake or pollack are just as good."},
+    {"id": "salmon", "name": "salmon fillet", "qty": 200, "unit": "g", "group": "Fish", "note": "Skinless and boneless."},
+    {"id": "prawns", "name": "raw king prawns in their shells", "qty": 250, "unit": "g", "group": "Fish", "note": "The shells flavour the sauce. If you can only find peeled raw prawns, buy 150 g and leave out the shells. Prawns are often treated with sulphites, so check the label."},
+    {"id": "potatoes", "name": "floury potatoes", "qty": 1, "unit": "kg", "group": "Fruit and vegetables", "note": "Maris Piper or King Edward."},
+    {"id": "leek", "name": "large leek", "plural": "large leeks", "qty": 1, "unit": "", "group": "Fruit and vegetables", "note": "About 200 g once trimmed."},
+    {"id": "shallot", "name": "banana shallot", "plural": "banana shallots", "qty": 1, "unit": "", "group": "Fruit and vegetables"},
+    {"id": "lemon", "name": "unwaxed lemon", "plural": "unwaxed lemons", "qty": 1, "unit": "", "group": "Fruit and vegetables"},
+    {"id": "parsley", "name": "flat-leaf parsley", "qty": 20, "unit": "g", "group": "Fruit and vegetables"},
+    {"id": "dill", "name": "fresh dill", "qty": 10, "unit": "g", "group": "Fruit and vegetables"},
+    {"id": "milk", "name": "whole milk", "qty": 575, "unit": "ml", "group": "Dairy"},
+    {"id": "cream", "name": "double cream", "qty": 150, "unit": "ml", "group": "Dairy"},
+    {"id": "butter", "name": "unsalted butter", "qty": 160, "unit": "g", "group": "Dairy"},
+    {"id": "cheddar", "name": "mature Cheddar", "qty": 100, "unit": "g", "group": "Dairy"},
+    {"id": "eggs", "name": "large egg", "plural": "large eggs", "qty": 5, "unit": "", "group": "Dairy"},
+    {"id": "flour", "name": "plain flour", "qty": 55, "unit": "g", "group": "Baking"},
+    {"id": "breadcrumbs", "name": "panko breadcrumbs", "qty": 25, "unit": "g", "group": "Baking"},
+    {"id": "wine", "name": "dry white wine", "qty": 100, "unit": "ml", "group": "Drinks"},
+    {"id": "mustard", "name": "Dijon mustard", "qty": 2, "unit": "tsp", "group": "Tins and dry goods"},
+    {"id": "bay", "name": "bay leaf", "plural": "bay leaves", "qty": 1, "unit": "", "group": "Spices"},
+    {"id": "peppercorns", "name": "black peppercorns", "qty": 1, "unit": "tsp", "group": "Spices"},
+    {"id": "nutmeg", "name": "nutmeg", "qty": null, "unit": "tsp", "group": "Spices"},
+    {"id": "white-pepper", "name": "ground white pepper", "qty": 0.5, "unit": "tsp", "group": "Spices"},
+    {"id": "salt", "name": "fine salt", "qty": 3, "unit": "tsp", "group": "Spices"}
+  ],
+  "stages": [
+    {
+      "id": "fish", "name": "Prepare the fish and flavour the milk", "after": [],
+      "prep": [
+        {"id": "pin-bones", "task": "Run a finger over all the fish and pull out any bones with tweezers"},
+        {"id": "prawns-whole", "ingredient": "prawns", "qty": 250, "unit": "g"},
+        {"id": "cod-chunks", "ingredient": "cod", "qty": 300, "unit": "g", "form": "cut into 4 cm chunks"},
+        {"id": "salmon-chunks", "ingredient": "salmon", "qty": 200, "unit": "g", "form": "cut into 4 cm chunks"},
+        {"id": "salt-fish", "ingredient": "salt", "qty": 1, "unit": "tsp", "form": "for the fish"},
+        {"id": "butter-shells", "ingredient": "butter", "qty": 15, "unit": "g", "form": "for frying the shells"},
+        {"id": "shallot-sliced", "ingredient": "shallot", "qty": 1, "unit": "", "form": "sliced"},
+        {"id": "milk-infuse", "ingredient": "milk", "qty": 500, "unit": "ml", "form": "for the sauce"},
+        {"id": "bay-all", "ingredient": "bay", "qty": 1, "unit": ""},
+        {"id": "peppercorns-all", "ingredient": "peppercorns", "qty": 1, "unit": "tsp"},
+        {"id": "smoked-haddock-all", "ingredient": "smoked-haddock", "qty": 300, "unit": "g", "form": "in 2 or 3 large pieces"}
+      ],
+      "steps": [
+        {"id": "peel-prawns", "text": "Peel {prawns-whole} and keep the shells and heads. Slit the back of each prawn and pull out the dark vein. Cover the prawns and put them in the fridge."},
+        {"id": "salt-the-fish", "text": "Toss {cod-chunks} and {salmon-chunks} with {salt-fish}. Cover and leave in the fridge until you build the pie.", "tip": "The salt firms and seasons the fish, and draws out water that would thin the sauce."},
+        {"id": "fry-shells", "text": "Melt {butter-shells} in a medium saucepan over a medium-high heat. Fry the prawn shells and {shallot-sliced}, pressing down on the heads.", "until": "the shells are pink and smell toasted", "timers": [{"label": "Fry the prawn shells", "seconds": 240}]},
+        {"id": "infuse-milk", "text": "Pour in {milk-infuse} and add {bay-all} and {peppercorns-all}. Bring just to a simmer, then turn the heat to its lowest and let it steam without boiling.", "timers": [{"label": "Infuse the milk", "seconds": 900}]},
+        {"id": "poach-haddock", "text": "Strain the milk through a fine sieve, pressing hard on the shells, and return it to the wiped-out pan. Bring back to a bare simmer, slide in {smoked-haddock-all}, cover and take off the heat.", "until": "the haddock just starts to flake", "timers": [{"label": "Poach the smoked haddock", "seconds": 360}]},
+        {"id": "flake-haddock", "text": "Lift out the haddock and drain it well. Break it into very large flakes, cover and chill. Keep the milk for the sauce."}
+      ]
+    },
+    {
+      "id": "sauce", "name": "Make the leek and wine sauce", "after": ["fish"],
+      "prep": [
+        {"id": "butter-sauce", "ingredient": "butter", "qty": 55, "unit": "g", "form": "for the sauce"},
+        {"id": "leek-sliced", "ingredient": "leek", "qty": 1, "unit": "", "form": "washed well, halved lengthways and thinly sliced"},
+        {"id": "wine-all", "ingredient": "wine", "qty": 100, "unit": "ml"},
+        {"id": "flour-all", "ingredient": "flour", "qty": 55, "unit": "g"},
+        {"id": "cream-all", "ingredient": "cream", "qty": 150, "unit": "ml"},
+        {"id": "mustard-all", "ingredient": "mustard", "qty": 2, "unit": "tsp"},
+        {"id": "lemon-zest", "ingredient": "lemon", "qty": 1, "unit": "", "form": "zest, finely grated"},
+        {"id": "lemon-juice", "ingredient": "lemon", "qty": 0.5, "unit": "", "form": "juice", "shared": true},
+        {"id": "pepper-sauce", "ingredient": "white-pepper", "qty": 0.25, "unit": "tsp", "form": "for the sauce"},
+        {"id": "salt-sauce", "ingredient": "salt", "qty": null, "unit": "tsp", "form": "to taste"}
+      ],
+      "steps": [
+        {"id": "soften-leek", "text": "Melt {butter-sauce} in a medium saucepan over a low heat. Add {leek-sliced}, cover and cook gently, stirring now and then.", "until": "silky soft but not coloured", "timers": [{"label": "Soften the leek", "seconds": 600}]},
+        {"id": "reduce-wine", "text": "Turn the heat up to medium-high, pour in {wine-all} and let it bubble.", "until": "almost all the liquid has gone and the leeks look buttery", "timers": [{"label": "Reduce the wine", "seconds": 240}]},
+        {"id": "cook-roux", "text": "Turn the heat down to medium. Stir in {flour-all} and keep stirring so that it does not brown.", "timers": [{"label": "Cook the flour", "seconds": 120}]},
+        {"id": "add-milk", "text": "Add the warm haddock milk a ladle at a time, stirring until smooth after each. Stir in {cream-all} and simmer gently, stirring often.", "until": "very thick: a spoon drawn across the bottom of the pan leaves a clear trail", "timers": [{"label": "Simmer the sauce", "seconds": 360}], "tip": "It should seem too thick. The raw fish loosens it in the oven."},
+        {"id": "season-sauce", "text": "Take off the heat and stir in {mustard-all}, {pepper-sauce}, the zest of {lemon-zest} and the juice of {lemon-juice}. Taste, then add {salt-sauce} only if it needs it: the smoked haddock has already salted the milk."},
+        {"id": "cool-sauce", "text": "Spread the sauce in a wide, shallow tray, press baking paper onto the surface and leave to cool.", "until": "it is barely warm and holds its shape", "timers": [{"label": "Cool the sauce", "seconds": 1500}], "tip": "A cool, set sauce holds up the mash and keeps the fish from cooking before the pie reaches the oven."}
+      ]
+    },
+    {
+      "id": "mash", "name": "Boil the eggs and make the mash", "when": "While the sauce cooks and cools", "after": [],
+      "prep": [
+        {"id": "eggs-whole", "ingredient": "eggs", "qty": 3, "unit": "", "form": "whole, for boiling"},
+        {"id": "potatoes-chunks", "ingredient": "potatoes", "qty": 1, "unit": "kg", "form": "peeled and cut into even 4 cm chunks"},
+        {"id": "salt-potatoes", "ingredient": "salt", "qty": 2, "unit": "tsp", "form": "for the potato water"},
+        {"id": "butter-mash", "ingredient": "butter", "qty": 75, "unit": "g", "form": "cubed, for the mash"},
+        {"id": "milk-mash", "ingredient": "milk", "qty": 75, "unit": "ml", "form": "hot, for the mash"},
+        {"id": "egg-yolks", "ingredient": "eggs", "qty": 2, "unit": "", "form": "yolks only"},
+        {"id": "cheddar-mash", "ingredient": "cheddar", "qty": 60, "unit": "g", "form": "finely grated, for the mash"},
+        {"id": "pepper-mash", "ingredient": "white-pepper", "qty": 0.25, "unit": "tsp", "form": "for the mash"},
+        {"id": "nutmeg-grated", "ingredient": "nutmeg", "qty": null, "unit": "tsp", "form": "freshly grated"}
+      ],
+      "steps": [
+        {"id": "boil-eggs", "text": "Lower {eggs-whole} into a pan of simmering water and cook. Cool under cold running water, then peel and halve lengthways.", "timers": [{"label": "Boil the eggs", "seconds": 480}]},
+        {"id": "boil-potatoes", "text": "Put {potatoes-chunks} in a large pan, cover with cold water and add {salt-potatoes}. Bring to the boil, then simmer.", "until": "a knife slides through without resistance", "timers": [{"label": "Simmer the potatoes", "seconds": 960}]},
+        {"id": "dry-potatoes", "text": "Drain well, return to the hot pan and leave to steam dry, shaking now and then.", "until": "the edges look chalky", "timers": [{"label": "Steam dry the potatoes", "seconds": 180}]},
+        {"id": "mash-potatoes", "text": "Push the potatoes through a ricer, or mash until smooth. Beat in {butter-mash}, then the hot {milk-mash}. Off the heat, beat in the yolks of {egg-yolks}, then {cheddar-mash}, {pepper-mash} and a little {nutmeg-grated}. Cover to keep warm.", "until": "smooth and soft enough to spread, but stiff enough to hold a peak", "tip": "Use a spoon, not a blender or food processor, which make mash gluey."}
+      ]
+    },
+    {
+      "id": "build", "name": "Build the pie", "after": ["sauce", "mash"],
+      "prep": [
+        {"id": "heat-oven", "task": "Heat the oven to 200 °C, 180 °C fan, gas mark 6, with a baking tray inside"},
+        {"id": "parsley-chopped", "ingredient": "parsley", "qty": 20, "unit": "g", "form": "leaves, finely chopped"},
+        {"id": "dill-chopped", "ingredient": "dill", "qty": 10, "unit": "g", "form": "fronds, chopped"},
+        {"id": "breadcrumbs-all", "ingredient": "breadcrumbs", "qty": 25, "unit": "g"},
+        {"id": "butter-crumb", "ingredient": "butter", "qty": 15, "unit": "g", "form": "melted, for the crumb"},
+        {"id": "cheddar-top", "ingredient": "cheddar", "qty": 40, "unit": "g", "form": "finely grated, for the top"}
+      ],
+      "steps": [
+        {"id": "dry-fish", "text": "Pat the cod, salmon and prawns very dry with kitchen paper."},
+        {"id": "fold-filling", "text": "Stir {parsley-chopped} and {dill-chopped} into the cool sauce. Gently fold in the cod, salmon, prawns and flaked haddock. Spoon into the baking dish, level it and tuck in the egg halves, evenly spaced.", "tip": "Fold as little as you can, so that the fish stays in big pieces."},
+        {"id": "top-mash", "text": "Spoon the mash around the edge first and seal it to the dish, then fill in the middle. Drag a fork across to make deep ridges."},
+        {"id": "add-crumb", "text": "Mix {breadcrumbs-all} with {butter-crumb} and {cheddar-top}, and scatter over the mash."}
+      ]
+    },
+    {
+      "id": "bake", "name": "Bake and serve", "after": ["build"],
+      "prep": [],
+      "steps": [
+        {"id": "bake-pie", "text": "Set the dish on the hot tray and bake at once. If the top browns too soon, lay foil loosely over it.", "until": "deep golden, bubbling at the edges, and 70 °C in the middle for 2 minutes", "timers": [{"label": "Check the pie", "seconds": 2100}, {"label": "Pie should be done", "seconds": 2700}]},
+        {"id": "rest-pie", "text": "Rest the pie before serving, so that the sauce settles and thickens.", "timers": [{"label": "Rest the pie", "seconds": 600}]}
+      ]
+    }
+  ],
+  "notes": [
+    "Serve with buttered peas, purple sprouting broccoli or a sharp green salad.",
+    "Make ahead: chill the sauce until fridge cold before adding the fish, and let the mash cool too. Build the pie, cover and keep in the fridge for up to 24 hours. Bake for 50 to 60 minutes, to 70 °C in the middle for 2 minutes.",
+    "The two spare egg whites keep for 2 days in the fridge, or 3 months in the freezer.",
+    "Leftovers: put them in the fridge within 1 to 2 hours and eat within 2 days. Reheat once only, covered, in the oven until steaming hot all the way through. The prawns will be firmer.",
+    "The alcohol does not all cook off, so the pie is not alcohol free."
+  ]
+}
