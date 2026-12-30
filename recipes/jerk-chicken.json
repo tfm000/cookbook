@@ -1,0 +1,597 @@
+{
+  "schema": 1,
+  "title": "Jerk chicken",
+  "summary": "Whole chicken legs marinated overnight in toasted allspice, Scotch bonnet, thyme and spring onion, roasted over bay leaves, then glazed and charred. Served with a sharp pineapple salsa.",
+  "section": "dinners",
+  "tags": {
+    "cuisine": [
+      "Jamaica"
+    ],
+    "contains": [
+      "gluten",
+      "meat",
+      "poultry",
+      "soya"
+    ],
+    "other": [
+      "Dairy free",
+      "Make ahead",
+      "Nut free",
+      "Spicy"
+    ]
+  },
+  "servings": 4,
+  "time": {
+    "active": 50,
+    "total": 830
+  },
+  "source": "recipes by Saveur, America's Test Kitchen, SBS Food and Barbecue Bible, compared and combined",
+  "art": {
+    "base": "#8a4322",
+    "image": "Four whole roast chicken legs, thigh and drumstick in one piece, on an oval stoneware platter. The skin is dark mahogany, glossy with a sticky glaze and charred at the edges, with flecks of green thyme and crushed spice. Beside them are lime wedges, a small bowl of salsa made of diced yellow pineapple, red onion and chopped coriander, and a small jug of dark brown glaze."
+  },
+  "equipment": [
+    "Food processor or blender",
+    "Pestle and mortar or spice grinder",
+    "Rack that fits over a deep baking tray",
+    "Instant-read meat thermometer",
+    "Disposable gloves for the chillies"
+  ],
+  "ingredients": [
+    {
+      "id": "chicken",
+      "name": "whole chicken leg",
+      "qty": 4,
+      "unit": "",
+      "plural": "whole chicken legs",
+      "note": "Bone in and skin on, thigh and drumstick in one piece, about 300 g each",
+      "group": "Meat"
+    },
+    {
+      "id": "spring-onion",
+      "name": "spring onion",
+      "qty": 6,
+      "unit": "",
+      "plural": "spring onions",
+      "group": "Fruit and vegetables"
+    },
+    {
+      "id": "chilli",
+      "name": "Scotch bonnet chilli",
+      "qty": 2,
+      "unit": "",
+      "plural": "Scotch bonnet chillies",
+      "note": "Very hot. Use 1 for a milder dish, or 3 with their seeds for a fierce one. Habaneros are the closest swap",
+      "group": "Fruit and vegetables"
+    },
+    {
+      "id": "garlic",
+      "name": "garlic",
+      "qty": 5,
+      "unit": "clove",
+      "group": "Fruit and vegetables"
+    },
+    {
+      "id": "ginger",
+      "name": "fresh ginger",
+      "qty": 20,
+      "unit": "g",
+      "group": "Fruit and vegetables"
+    },
+    {
+      "id": "thyme",
+      "name": "fresh thyme leaves",
+      "qty": 10,
+      "unit": "g",
+      "note": "Picked weight. Buy about 20 g on the stalk",
+      "group": "Fruit and vegetables"
+    },
+    {
+      "id": "lime",
+      "name": "lime",
+      "qty": 4,
+      "unit": "",
+      "plural": "limes",
+      "note": "Unwaxed, as the zest is used",
+      "group": "Fruit and vegetables"
+    },
+    {
+      "id": "pineapple",
+      "name": "ripe pineapple flesh",
+      "qty": 300,
+      "unit": "g",
+      "note": "About half a medium pineapple",
+      "group": "Fruit and vegetables"
+    },
+    {
+      "id": "red-onion",
+      "name": "small red onion",
+      "qty": 1,
+      "unit": "",
+      "plural": "small red onions",
+      "group": "Fruit and vegetables"
+    },
+    {
+      "id": "coriander",
+      "name": "fresh coriander",
+      "qty": 15,
+      "unit": "g",
+      "group": "Fruit and vegetables"
+    },
+    {
+      "id": "orange-juice",
+      "name": "smooth orange juice",
+      "qty": 150,
+      "unit": "ml",
+      "group": "Fruit and vegetables"
+    },
+    {
+      "id": "soy",
+      "name": "dark soy sauce",
+      "qty": 2,
+      "unit": "tbsp",
+      "note": "Most contain wheat. For a gluten free dish use tamari and check its label",
+      "group": "Tins and dry goods"
+    },
+    {
+      "id": "oil",
+      "name": "rapeseed oil",
+      "qty": 3,
+      "unit": "tbsp",
+      "group": "Tins and dry goods"
+    },
+    {
+      "id": "sugar",
+      "name": "dark muscovado sugar",
+      "qty": 60,
+      "unit": "g",
+      "group": "Baking"
+    },
+    {
+      "id": "allspice",
+      "name": "whole allspice berries (pimento)",
+      "qty": 2,
+      "unit": "tbsp",
+      "note": "Whole berries, toasted and ground, make the dish. Old ground allspice is much weaker",
+      "group": "Spices"
+    },
+    {
+      "id": "peppercorns",
+      "name": "black peppercorns",
+      "qty": 2,
+      "unit": "tsp",
+      "group": "Spices"
+    },
+    {
+      "id": "cinnamon",
+      "name": "ground cinnamon",
+      "qty": 0.5,
+      "unit": "tsp",
+      "group": "Spices"
+    },
+    {
+      "id": "nutmeg",
+      "name": "nutmeg",
+      "qty": 0.25,
+      "unit": "tsp",
+      "group": "Spices"
+    },
+    {
+      "id": "bay",
+      "name": "bay leaf",
+      "qty": 10,
+      "unit": "",
+      "plural": "bay leaves",
+      "note": "Fresh if you can. They stand in for the pimento leaves used in Jamaica",
+      "group": "Spices"
+    },
+    {
+      "id": "salt",
+      "name": "fine sea salt",
+      "qty": 12,
+      "unit": "g",
+      "note": "About 2 level teaspoons, plus a little for the salsa",
+      "group": "Spices"
+    },
+    {
+      "id": "water",
+      "name": "water",
+      "qty": 250,
+      "unit": "ml",
+      "buy": false,
+      "group": "Tap"
+    }
+  ],
+  "stages": [
+    {
+      "id": "marinade",
+      "name": "Marinate the chicken",
+      "when": "The day before, 12 to 24 hours ahead",
+      "after": [],
+      "prep": [
+        {
+          "id": "allspice-paste",
+          "ingredient": "allspice",
+          "qty": 1,
+          "unit": "tbsp"
+        },
+        {
+          "id": "pepper-all",
+          "ingredient": "peppercorns",
+          "qty": 2,
+          "unit": "tsp"
+        },
+        {
+          "id": "spring-onion-all",
+          "ingredient": "spring-onion",
+          "qty": 6,
+          "unit": "",
+          "form": "trimmed and roughly chopped"
+        },
+        {
+          "id": "chilli-all",
+          "ingredient": "chilli",
+          "qty": 2,
+          "unit": "",
+          "form": "stalks and seeds removed"
+        },
+        {
+          "id": "garlic-all",
+          "ingredient": "garlic",
+          "qty": 5,
+          "unit": "clove",
+          "form": "peeled"
+        },
+        {
+          "id": "ginger-all",
+          "ingredient": "ginger",
+          "qty": 20,
+          "unit": "g",
+          "form": "peeled and sliced"
+        },
+        {
+          "id": "thyme-all",
+          "ingredient": "thyme",
+          "qty": 10,
+          "unit": "g"
+        },
+        {
+          "id": "lime-zest",
+          "ingredient": "lime",
+          "qty": 2,
+          "unit": "",
+          "form": "zest finely grated"
+        },
+        {
+          "id": "lime-juice-paste",
+          "ingredient": "lime",
+          "qty": 1,
+          "unit": "",
+          "form": "juiced",
+          "shared": true
+        },
+        {
+          "id": "soy-all",
+          "ingredient": "soy",
+          "qty": 2,
+          "unit": "tbsp"
+        },
+        {
+          "id": "oil-all",
+          "ingredient": "oil",
+          "qty": 3,
+          "unit": "tbsp"
+        },
+        {
+          "id": "sugar-paste",
+          "ingredient": "sugar",
+          "qty": 30,
+          "unit": "g"
+        },
+        {
+          "id": "cinnamon-all",
+          "ingredient": "cinnamon",
+          "qty": 0.5,
+          "unit": "tsp"
+        },
+        {
+          "id": "nutmeg-all",
+          "ingredient": "nutmeg",
+          "qty": 0.25,
+          "unit": "tsp",
+          "form": "finely grated"
+        },
+        {
+          "id": "salt-paste",
+          "ingredient": "salt",
+          "qty": 12,
+          "unit": "g"
+        },
+        {
+          "id": "chicken-all",
+          "ingredient": "chicken",
+          "qty": 4,
+          "unit": "",
+          "form": "patted dry"
+        }
+      ],
+      "steps": [
+        {
+          "id": "toast",
+          "text": "Toast {allspice-paste} and {pepper-all} in a small dry frying pan over a medium heat, shaking often. Tip out and grind to a powder.",
+          "until": "they smell warm and fragrant",
+          "timers": [
+            {
+              "label": "Toast the spices",
+              "seconds": 120
+            }
+          ]
+        },
+        {
+          "id": "blend",
+          "text": "Put the ground spices in a food processor with {spring-onion-all}, {chilli-all}, {garlic-all}, {ginger-all}, {thyme-all}, {lime-zest}, {lime-juice-paste}, {soy-all}, {oil-all}, {sugar-paste}, {cinnamon-all}, {nutmeg-all} and {salt-paste}. Blend, scraping down the sides.",
+          "until": "it is a thick paste with a little texture left",
+          "tip": "Wear gloves for the chillies and keep your hands away from your eyes. Stand back when you open the lid."
+        },
+        {
+          "id": "reserve",
+          "text": "Before it touches the raw chicken, spoon one fifth of the paste into a clean tub for the glaze. Cover it and put it in the fridge."
+        },
+        {
+          "id": "rub",
+          "text": "Cut 3 deep slashes, down to the bone, across the skin side of {chicken-all}. Rub the rest of the paste all over, into the cuts and under the skin. Cover and marinate at the bottom of the fridge for 12 to 24 hours.",
+          "timers": [
+            {
+              "label": "Marinate the chicken, 12 hours at least",
+              "seconds": 43200
+            }
+          ],
+          "tip": "The slashes carry salt and spice to the bone and help the thickest part to cook evenly."
+        }
+      ]
+    },
+    {
+      "id": "roast",
+      "name": "Roast over bay and allspice",
+      "after": [
+        "marinade"
+      ],
+      "prep": [
+        {
+          "id": "heat-oven",
+          "task": "Heat the oven to 190 °C, 170 °C fan, gas mark 5"
+        },
+        {
+          "id": "bay-all",
+          "ingredient": "bay",
+          "qty": 10,
+          "unit": ""
+        },
+        {
+          "id": "allspice-tray",
+          "ingredient": "allspice",
+          "qty": 1,
+          "unit": "tbsp",
+          "form": "lightly crushed"
+        },
+        {
+          "id": "water-tray",
+          "ingredient": "water",
+          "qty": 250,
+          "unit": "ml"
+        }
+      ],
+      "steps": [
+        {
+          "id": "tray",
+          "text": "Scatter {bay-all} and {allspice-tray} over a deep baking tray, pour in {water-tray} and set a rack on top.",
+          "tip": "The water scents the oven and stops the sweet drips from burning."
+        },
+        {
+          "id": "load",
+          "text": "Scrape thick blobs of paste off the chicken, but leave a thin coat. Lay the legs on the rack, skin side up and not touching. Throw away the paste left in the dish."
+        },
+        {
+          "id": "roast-legs",
+          "text": "Roast in the middle of the oven. Start checking when the timer ends, in the thickest part of the thigh and away from the bone.",
+          "until": "the middle reads 80 °C",
+          "timers": [
+            {
+              "label": "First temperature check on the chicken",
+              "seconds": 2400
+            }
+          ],
+          "tip": "Chicken is safe at 75 °C, but legs turn tender only above about 80 °C. Expect 40 to 55 minutes in all."
+        }
+      ]
+    },
+    {
+      "id": "glaze",
+      "name": "Jerk glaze",
+      "when": "While the chicken roasts",
+      "after": [
+        "marinade"
+      ],
+      "prep": [
+        {
+          "id": "orange-all",
+          "ingredient": "orange-juice",
+          "qty": 150,
+          "unit": "ml"
+        },
+        {
+          "id": "sugar-glaze",
+          "ingredient": "sugar",
+          "qty": 30,
+          "unit": "g"
+        },
+        {
+          "id": "lime-juice-glaze",
+          "ingredient": "lime",
+          "qty": 1,
+          "unit": "",
+          "form": "juiced (the second one you zested, kept wrapped in the fridge)",
+          "shared": true
+        }
+      ],
+      "steps": [
+        {
+          "id": "simmer",
+          "text": "Put the paste you kept back in a small saucepan with {orange-all} and {sugar-glaze}. Bring to the boil, then simmer over a medium heat, stirring often.",
+          "until": "it is glossy and coats the back of a spoon",
+          "timers": [
+            {
+              "label": "Simmer the glaze",
+              "seconds": 600
+            }
+          ]
+        },
+        {
+          "id": "sharpen",
+          "text": "Take off the heat, stir in {lime-juice-glaze} and taste. Pour half into a small jug to serve, and keep half for brushing.",
+          "tip": "It should be hot, sweet, sour and salty all at once. If it gets too thick, loosen it with a splash of water."
+        }
+      ]
+    },
+    {
+      "id": "salsa",
+      "name": "Pineapple salsa",
+      "when": "While the chicken roasts",
+      "after": [],
+      "prep": [
+        {
+          "id": "pineapple-all",
+          "ingredient": "pineapple",
+          "qty": 300,
+          "unit": "g",
+          "form": "cut into 5 mm dice"
+        },
+        {
+          "id": "red-onion-all",
+          "ingredient": "red-onion",
+          "qty": 1,
+          "unit": "",
+          "form": "very finely diced"
+        },
+        {
+          "id": "lime-juice-salsa",
+          "ingredient": "lime",
+          "qty": 1,
+          "unit": "",
+          "form": "juiced"
+        },
+        {
+          "id": "coriander-all",
+          "ingredient": "coriander",
+          "qty": 15,
+          "unit": "g",
+          "form": "leaves and fine stalks chopped"
+        },
+        {
+          "id": "salt-salsa",
+          "ingredient": "salt",
+          "qty": null,
+          "unit": "g",
+          "form": "to taste"
+        }
+      ],
+      "steps": [
+        {
+          "id": "mix-salsa",
+          "text": "Stir {red-onion-all} with {lime-juice-salsa} and {salt-salsa}, and leave it to soften.",
+          "timers": [
+            {
+              "label": "Soften the onion in lime",
+              "seconds": 600
+            }
+          ]
+        },
+        {
+          "id": "finish-salsa",
+          "text": "Fold in {pineapple-all} and {coriander-all}. Keep it cool until you serve."
+        }
+      ]
+    },
+    {
+      "id": "char",
+      "name": "Glaze and char",
+      "after": [
+        "roast",
+        "glaze"
+      ],
+      "prep": [
+        {
+          "id": "heat-grill",
+          "task": "Heat the grill to high, with a shelf about 15 cm below it"
+        }
+      ],
+      "steps": [
+        {
+          "id": "first-coat",
+          "text": "Brush the skin with half of the brushing glaze. Grill the chicken on its rack, skin side up, and watch it all the time.",
+          "until": "the glaze bubbles and starts to darken",
+          "timers": [
+            {
+              "label": "Grill the first coat of glaze",
+              "seconds": 150
+            }
+          ]
+        },
+        {
+          "id": "second-coat",
+          "text": "Brush on the rest of the brushing glaze and grill again, turning the tray if one side colours faster.",
+          "until": "the skin is dark and sticky, with black patches at the edges",
+          "timers": [
+            {
+              "label": "Grill the second coat of glaze",
+              "seconds": 120
+            }
+          ],
+          "tip": "You want char in spots, not all over. If it blackens too fast, move the tray down a shelf."
+        },
+        {
+          "id": "rest",
+          "text": "Rest the chicken on a warm platter, uncovered so that the skin stays crisp.",
+          "timers": [
+            {
+              "label": "Rest the chicken",
+              "seconds": 480
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "serve",
+      "name": "Serve",
+      "after": [
+        "char",
+        "salsa"
+      ],
+      "prep": [
+        {
+          "id": "lime-wedges",
+          "ingredient": "lime",
+          "qty": 1,
+          "unit": "",
+          "form": "cut into wedges"
+        }
+      ],
+      "steps": [
+        {
+          "id": "plate",
+          "text": "Serve the legs whole, or chop each through the bone into 3 or 4 pieces with a heavy cleaver, as jerk stands do. Add the salsa, {lime-wedges} and the jug of glaze.",
+          "tip": "Chopping can leave small splinters of bone. Cut through the joint instead if children are eating."
+        }
+      ]
+    }
+  ],
+  "notes": [
+    "On a barbecue, which is closer to the Jamaican way: heap lit charcoal on one side only and add a chunk of hardwood, or pimento wood if you can buy it. Cook the legs skin side up on the cooler side with the lid on, at about 150 to 170 °C, until the thickest part reads 80 °C, usually 60 to 75 minutes. Then brush with glaze and char over the coals for a few minutes, turning often.",
+    "The oven version has no wood smoke. Whole toasted allspice, bay and a hard finish under the grill bring it as close as an oven allows.",
+    "Traditional pairing: rice and peas, fried plantain or festival (sweet fried dumplings).",
+    "Do not use the paste left from the raw chicken as a sauce. The glaze is made from paste kept apart from the start.",
+    "When scaling up, use two trays and swap their shelves halfway through, and grill in batches.",
+    "Leftovers: put in the fridge within 1 to 2 hours and eat within 2 days. Reheat once, covered, in a hot oven until steaming hot all the way through, or eat cold."
+  ]
+}
