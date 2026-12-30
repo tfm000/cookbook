@@ -529,6 +529,13 @@ const speak=on=>{if(loud===on)return;loud=on;try{if(navigator.audioSession)navig
 speak(false);
 const wake=()=>{if(Sound)try{if(!audio){audio=new Sound();audio.onstatechange=()=>dockDraw()}if(audio.state!=='running')audio.resume().catch(()=>{})}catch{}};
 for(const e of['pointerdown','click','keydown'])addEventListener(e,wake); /* browsers allow sound only after a tap or a key */
+/* A tap counts only if its button is still there when it ends. Starting the sound, or a timer that runs out, redraws the
+   strip in between, so a redraw waits for the end of a press: 1.5 seconds at most, so that an alarm is never held up. */
+let pressed=-9e9,owed=false;
+const pressing=()=>performance.now()-pressed<1500,hold=()=>{pressed=performance.now()},release=()=>{if(pressing())pressed=performance.now()-1300};
+addEventListener('pointerdown',hold,true);addEventListener('click',()=>{pressed=-9e9},true); /* a click can follow the release a moment later */
+for(const e of['pointerup','pointercancel','keyup'])addEventListener(e,release,true);
+addEventListener('keydown',e=>{if(e.key===' '&&!e.repeat&&e.target.closest?.('button'))hold()},true);
 const beep=()=>{if(audio?.state!=='running')return;for(const [d,f] of[[0,880],[.18,1175],[.36,880]]){const o=audio.createOscillator(),g=audio.createGain(),t=audio.currentTime+.05+d;
   o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.7,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+.16);o.connect(g).connect(audio.destination);o.start(t);o.stop(t+.17)}};
 const flip=t=>{if(t.end){t.left=left(t);t.end=0}else t.end=Date.now()+t.left*1000};
@@ -544,7 +551,7 @@ const awake=async()=>{ /* keep the screen on in the cooking view, in the last 2 
 const from=t=>{const id=t.key.split('/')[0];return known(id)&&id!==here()?String(known(id).title??id):''};
 const ready=t=>t.end&&left(t)>1800?`Ready at ${new Date(t.end).toLocaleString([],{...(left(t)>86400?{weekday:'short',day:'numeric',month:'short'}:{}),hour:'2-digit',minute:'2-digit'})}`:'';
 const order=()=>[...timers].sort((a,b)=>(b.rang>0)-(a.rang>0)||a.rang-b.rang||left(a)-left(b));
-const dockDraw=()=>{awake();
+const dockDraw=()=>{awake();if(owed=pressing())return;
   const dock=$('dock'),at=dock.contains(document.activeElement)?document.activeElement:null,row=at?.closest('[data-key]'),n=[...dock.children].indexOf(row);
   const mute=timers.length&&Sound&&audio?.state!=='running';
   dock.innerHTML=order().map(t=>{const more=[from(t),ready(t)].filter(Boolean).map(x=>`<small>${esc(x)}</small>`).join('');return t.rang
@@ -592,6 +599,7 @@ const paint=()=>{
     const all=row.querySelector('[data-all]');if(all){all.hidden=any;for(const b of mine)b.hidden=!any}}};
 const due=t=>t.end&&!t.rang&&left(t)<=0;
 const beat=()=>{
+  if(owed&&!pressing())dockDraw();
   if(timers.some(due)){nextBeep=0;if($('plan').open)$('plan').close();if($('timer').open&&!timers.some(t=>due(t)&&t.key===timerKey))$('timer').close(); /* so that Dismiss can be reached */
     editTimers(()=>{for(const t of timers.filter(due)){t.rang=Date.now();$('say').textContent=`Timer done: ${[t.label,from(t)].filter(Boolean).join(', ')}`;try{navigator.vibrate?.([300,150,300])}catch{}}})}
   else paint();
