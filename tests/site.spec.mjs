@@ -184,6 +184,7 @@ test('several timers run at once, pause, extend, outlive a reload and ring', asy
   await page.clock.fastForward('00:31');
   await expect(dock(page).getByText('Done: Toast the spices')).toBeVisible();
   await dock(page).getByRole('button', {name: 'Dismiss'}).click();
+  await expect(dock(page).getByText('Done: Toast the spices')).toBeHidden();
   await expect(dock(page).locator('time')).toHaveCount(1);
 
   await chip(page, 'Soften the onions').click();
@@ -195,8 +196,41 @@ test('several timers run at once, pause, extend, outlive a reload and ring', asy
   expect(+(await sheet(page).locator('time').innerText()).split(':')[0]).toBe(+paused.split(':')[0] + 1);
   await sheet(page).getByRole('button', {name: 'Cancel'}).click();
   await expect(sheet(page)).toBeHidden();
-  await expect(page.locator('#dock')).toHaveText(''); // in Safari something is left here now and then: the log then says what
+  await expect(page.locator('#dock')).toHaveText('');
   await expect(dock(page)).toBeHidden();
+});
+
+test('a tap still counts when the sound starts or another timer ends during it', async ({page}) => {
+  /* the sound starts a moment after the first touch, as on a real device */
+  await page.addInitScript(() => {
+    window.AudioContext = window.webkitAudioContext = class {
+      state = 'suspended';
+      async resume() { setTimeout(() => { this.state = 'running'; this.onstatechange?.(); }, 20); }
+      currentTime = 0;
+      createOscillator() { return {frequency: {}, connect: () => ({connect() {}}), start() {}, stop() {}}; }
+      createGain() { return {gain: {setValueAtTime() {}, exponentialRampToValueAtTime() {}}}; }
+    };
+  });
+  await page.clock.install();
+  await open(page, 'curry');
+  await start(page, 'Toast the spices');
+  await start(page, 'Soften the onions');
+  await page.reload();
+  const press = async (button, during) => {
+    const box = await button.boundingBox();
+    await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+    await page.mouse.down();
+    await during();
+    await page.mouse.up();
+  };
+  await press(chip(page, 'Toast the spices'), () => page.clock.runFor(150));
+  await expect(sheet(page)).toBeVisible();
+  await expect(dock(page).getByText('Tap to turn on the alarm sound')).toBeHidden();
+  await sheet(page).getByRole('button', {name: 'Close'}).click();
+  await page.clock.runFor(58_500);
+  await press(chip(page, 'Soften the onions'), () => page.clock.runFor(1000));
+  await expect(sheet(page)).toContainText('Soften the onions');
+  await expect(page.locator('#dock')).toContainText('Done: Toast the spices');
 });
 
 test('recipes that arrive late leave an open timer alone', async ({page}) => {
