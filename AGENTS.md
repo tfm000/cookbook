@@ -1,4 +1,4 @@
-# Cook book: guide for agents
+# Tyler’s Cookbook: guide for agents
 
 Each recipe is one file, `recipes/<recipe-id>.json`. The file name is its address on the site: lower-case words joined by hyphens, never renamed. Nothing else belongs in `recipes/`. Its image is in `images/`.
 

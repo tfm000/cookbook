@@ -85,7 +85,9 @@ test('the title of the site stays on one line and clear of the search box', asyn
   const many = Array.from({length: 40}, (_, n) => `Tag number ${n}`);
   await open(page, '', {curry: copy({tags: tags(['India'], [], many)})});
   await page.getByRole('button', {name: 'Filter'}).click();
-  for (const width of [280, 320, 390, 660, 1000, 1440]) {
+  await expect(page).toHaveTitle('Tyler’s Cookbook');
+  await expect(page.getByRole('heading', {level: 1})).toHaveText('Tyler’s Cookbook');
+  for (const width of [280, 320, 390, 660, 999, 1000, 1440]) {
     await page.setViewportSize({width, height: 800});
     for (const part of ['.find', '#tags']) {
       const box = await page.locator(part).boundingBox();
