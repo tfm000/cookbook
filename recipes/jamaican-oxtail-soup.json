@@ -1,0 +1,130 @@
+{
+  "schema": 1,
+  "title": "Jamaican oxtail soup",
+  "summary": "Slow-simmered oxtail in a golden pumpkin broth scented with pimento, thyme and Scotch bonnet, with yellow yam, cho cho, corn and chewy spinners.",
+  "source": "a comparison of Caribbean beef and oxtail soups, including those by Caribbean Pot, My Island Jamaica and Seasoned Skillet",
+  "section": "dinners",
+  "tags": {
+    "cuisine": ["Jamaica"],
+    "contains": ["beef", "gluten", "meat"],
+    "other": ["Beef", "Dairy free", "Make ahead", "Nut free", "Soup"]
+  },
+  "servings": 6,
+  "time": {"active": 90, "total": 330},
+  "art": {"base": "#d98a1f", "image": "A wide, shallow bowl of Jamaican oxtail soup: three browned pieces of oxtail on the bone in a glossy, golden orange pumpkin broth, with chunks of pale yellow yam, orange pumpkin and carrot, pale green cho cho, a round of corn on the cob and slim, tapered white dumplings, scattered with sliced spring onion and thyme leaves, with a wedge of lime on the rim."},
+  "equipment": [
+    "Heavy lidded pot, at least 7 litres",
+    "Small square of muslin and kitchen string, or a tea infuser",
+    "Stick blender or jug blender",
+    "Ladle for skimming the fat",
+    "Gloves for peeling the yam and cho cho, which can make skin itch"
+  ],
+  "ingredients": [
+    {"id": "oxtail", "name": "oxtail", "qty": 1.5, "unit": "kg", "group": "Meat", "note": "Ask the butcher to cut it through the joints into pieces about 4 cm thick, with a mix of large and small ones."},
+    {"id": "pumpkin", "name": "Caribbean pumpkin", "qty": 650, "unit": "g", "group": "Fruit and vegetables", "note": "Weight after peeling and removing the seeds: buy about 900 g. Also sold as calabaza. Crown Prince or butternut squash is the best stand-in; carving pumpkins are too watery."},
+    {"id": "yam", "name": "yellow yam", "qty": 450, "unit": "g", "group": "Fruit and vegetables", "note": "Weight after peeling: buy about 600 g. Sold in Caribbean shops and some large supermarkets. White yam or a floury potato can stand in; potato cooks faster."},
+    {"id": "chocho", "name": "cho cho", "plural": "cho chos", "qty": 1, "unit": "", "group": "Fruit and vegetables", "note": "Also sold as chayote or christophene."},
+    {"id": "carrot", "name": "large carrot", "plural": "large carrots", "qty": 2, "unit": "", "group": "Fruit and vegetables"},
+    {"id": "corn", "name": "corn on the cob", "plural": "corn on the cob", "qty": 2, "unit": "", "group": "Fruit and vegetables"},
+    {"id": "onion", "name": "large onion", "plural": "large onions", "qty": 1, "unit": "", "group": "Fruit and vegetables"},
+    {"id": "spring-onion", "name": "spring onion", "plural": "spring onions", "qty": 6, "unit": "", "group": "Fruit and vegetables", "note": "Called escallion in Jamaica."},
+    {"id": "garlic", "name": "garlic", "qty": 6, "unit": "clove", "group": "Fruit and vegetables"},
+    {"id": "ginger", "name": "fresh ginger", "qty": 20, "unit": "g", "group": "Fruit and vegetables"},
+    {"id": "scotch-bonnet", "name": "Scotch bonnet", "plural": "Scotch bonnets", "qty": 1, "unit": "", "group": "Fruit and vegetables", "note": "Choose a firm one with no splits, because it goes in whole."},
+    {"id": "thyme", "name": "fresh thyme", "qty": 10, "unit": "sprig", "group": "Fruit and vegetables"},
+    {"id": "lime", "name": "lime", "plural": "limes", "qty": 1, "unit": "", "group": "Fruit and vegetables"},
+    {"id": "flour", "name": "plain flour", "qty": 200, "unit": "g", "group": "Baking"},
+    {"id": "oil", "name": "sunflower oil", "qty": 2, "unit": "tbsp", "group": "Tins and dry goods"},
+    {"id": "pimento", "name": "pimento berry", "plural": "pimento berries", "qty": 12, "unit": "", "group": "Spices", "note": "Sold in most supermarkets as whole allspice."},
+    {"id": "salt", "name": "fine salt", "qty": 4.5, "unit": "tsp", "group": "Spices"},
+    {"id": "pepper", "name": "ground black pepper", "qty": 1, "unit": "tsp", "group": "Spices"},
+    {"id": "water", "name": "water", "qty": 2.61, "unit": "l", "group": "Tap", "buy": false}
+  ],
+  "stages": [
+    {
+      "id": "season", "name": "Season the oxtail", "when": "The night before, or at least 1 hour ahead", "after": [],
+      "prep": [
+        {"id": "oxtail-dry", "ingredient": "oxtail", "qty": 1.5, "unit": "kg", "form": "patted dry, thick outer fat trimmed off"},
+        {"id": "salt-oxtail", "ingredient": "salt", "qty": 2, "unit": "tsp"},
+        {"id": "pepper-all", "ingredient": "pepper", "qty": 1, "unit": "tsp"}
+      ],
+      "steps": [
+        {"id": "season-oxtail", "text": "Rub {oxtail-dry} all over with {salt-oxtail} and {pepper-all}. Cover and chill for at least 1 hour, or overnight for the best flavour.", "timers": [{"label": "Oxtail is ready to brown", "seconds": 3600}], "tip": "There is no need to wash the meat. Rinsing raw meat only spreads bacteria around the sink."}
+      ]
+    },
+    {
+      "id": "broth", "name": "Brown and simmer the oxtail", "after": ["season"],
+      "prep": [
+        {"id": "oil-frying", "ingredient": "oil", "qty": 2, "unit": "tbsp", "form": "for frying"},
+        {"id": "onion-chopped", "ingredient": "onion", "qty": 1, "unit": "", "form": "roughly chopped"},
+        {"id": "garlic-crushed", "ingredient": "garlic", "qty": 6, "unit": "clove", "form": "crushed"},
+        {"id": "ginger-grated", "ingredient": "ginger", "qty": 20, "unit": "g", "form": "peeled and finely grated"},
+        {"id": "water-broth", "ingredient": "water", "qty": 2.5, "unit": "l", "form": "for the broth"},
+        {"id": "thyme-bundle", "ingredient": "thyme", "qty": 8, "unit": "sprig", "form": "for the bundle"},
+        {"id": "spring-onion-bundle", "ingredient": "spring-onion", "qty": 4, "unit": "", "form": "trimmed and bruised with the side of a knife"},
+        {"id": "pimento-bag", "ingredient": "pimento", "qty": 12, "unit": "", "form": "lightly cracked, tied in muslin"},
+        {"id": "salt-broth", "ingredient": "salt", "qty": 2, "unit": "tsp"},
+        {"id": "pumpkin-broth", "ingredient": "pumpkin", "qty": 450, "unit": "g", "form": "peeled and cut into 3 cm chunks, for the broth"}
+      ],
+      "steps": [
+        {"id": "brown-oxtail", "text": "Heat {oil-frying} in the pot over a medium-high heat. Brown the oxtail in three batches, turning now and then, and lift each batch onto a plate.", "until": "deep mahogany brown on both cut sides", "timers": [{"label": "Brown one batch of oxtail", "seconds": 480}], "tip": "The browning gives the broth its depth, so take your time. If the bottom of the pot starts to blacken, turn the heat down."},
+        {"id": "soften-onion", "text": "Pour off all but a thin film of fat. Turn the heat down to medium, add {onion-chopped} and cook, scraping up the brown bits.", "until": "soft and golden", "timers": [{"label": "Soften the onion", "seconds": 480}]},
+        {"id": "fry-garlic", "text": "Stir in {garlic-crushed} and {ginger-grated}.", "until": "fragrant", "timers": [{"label": "Fry the garlic and ginger", "seconds": 60}]},
+        {"id": "start-broth", "text": "Return the oxtail and its juices to the pot and pour in {water-broth}. Bring slowly to a simmer and skim off the grey foam. Tie {thyme-bundle} and {spring-onion-bundle} together with string, then add them with {pimento-bag} and {salt-broth}."},
+        {"id": "simmer-oxtail", "text": "Cover with the lid slightly open and simmer very gently, with only a few bubbles breaking the surface. Turn the oxtail now and then, and top up with hot water if it is no longer covered.", "timers": [{"label": "Add the pumpkin to the oxtail", "seconds": 7200}], "tip": "A hard boil makes the broth greasy and cloudy, and the meat stringy."},
+        {"id": "add-pumpkin", "text": "Add {pumpkin-broth} and keep simmering.", "until": "the pumpkin is very soft and the oxtail gives way to a fork but still clings to the bone", "timers": [{"label": "Check the pumpkin and oxtail", "seconds": 1800}], "tip": "Large pieces of oxtail can need up to an hour more. Scoop out the pumpkin when it is soft and let the meat carry on."}
+      ]
+    },
+    {
+      "id": "dough", "name": "Make the spinner dough", "when": "While the oxtail simmers", "after": [],
+      "prep": [
+        {"id": "flour-dough", "ingredient": "flour", "qty": 200, "unit": "g", "form": "for the dough"},
+        {"id": "salt-dough", "ingredient": "salt", "qty": 0.5, "unit": "tsp"},
+        {"id": "water-dough", "ingredient": "water", "qty": 110, "unit": "ml", "form": "for the dough"}
+      ],
+      "steps": [
+        {"id": "knead", "text": "Mix {flour-dough} and {salt-dough} in a bowl. Stir in {water-dough} a little at a time, stopping when the dough comes together. Knead it on the worktop.", "until": "smooth, firm and no longer sticky", "timers": [{"label": "Knead the dough", "seconds": 300}], "tip": "A firm dough gives the proper chew. A wet one falls apart in the soup."},
+        {"id": "rest-dough", "text": "Cover the dough with an upturned bowl and leave it to rest, so that it rolls without springing back.", "timers": [{"label": "Rest the dough", "seconds": 1200}]}
+      ]
+    },
+    {
+      "id": "finish-broth", "name": "Blend and skim the broth", "after": ["broth"],
+      "prep": [],
+      "steps": [
+        {"id": "lift-out", "text": "Lift the oxtail onto a plate and cover it. Take out the herb bundle and the pimento bag and throw them away."},
+        {"id": "skim", "text": "Take the pot off the heat and let the broth settle. Ladle the clear fat off the top.", "timers": [{"label": "Let the broth settle", "seconds": 300}], "tip": "Oxtail gives off a lot of fat, and removing it is what keeps the soup from tasting heavy."},
+        {"id": "blend", "text": "Blend the broth, pumpkin and onion in the pot with a stick blender. In a jug blender, work in small batches with the lid's vent open under a folded cloth, because hot soup can spurt.", "until": "smooth, golden and just thick enough to coat a spoon"}
+      ]
+    },
+    {
+      "id": "provisions", "name": "Cook the vegetables and spinners", "after": ["dough", "finish-broth"],
+      "prep": [
+        {"id": "yam-chunks", "ingredient": "yam", "qty": 450, "unit": "g", "form": "peeled, cut into 4 cm chunks and kept in cold water"},
+        {"id": "carrot-chunks", "ingredient": "carrot", "qty": 2, "unit": "", "form": "peeled and cut into 3 cm lengths"},
+        {"id": "corn-rounds", "ingredient": "corn", "qty": 2, "unit": "", "form": "each cut into 3 rounds"},
+        {"id": "scotch-bonnet-whole", "ingredient": "scotch-bonnet", "qty": 1, "unit": "", "form": "whole, stalk on"},
+        {"id": "chocho-wedges", "ingredient": "chocho", "qty": 1, "unit": "", "form": "peeled, stone removed, cut into 8 wedges"},
+        {"id": "pumpkin-cubes", "ingredient": "pumpkin", "qty": 200, "unit": "g", "form": "peeled and cut into 3 cm cubes, to keep whole"},
+        {"id": "spring-onion-sliced", "ingredient": "spring-onion", "qty": 2, "unit": "", "form": "finely sliced"},
+        {"id": "thyme-leaves", "ingredient": "thyme", "qty": 2, "unit": "sprig", "form": "leaves only"},
+        {"id": "lime-wedges", "ingredient": "lime", "qty": 1, "unit": "", "form": "cut into 6 wedges"},
+        {"id": "salt-taste", "ingredient": "salt", "qty": null, "unit": "tsp", "form": "to taste"}
+      ],
+      "steps": [
+        {"id": "start-yam", "text": "Bring the broth back to a gentle simmer. Drain {yam-chunks}, then add to the pot with {carrot-chunks} and {corn-rounds}. Float {scotch-bonnet-whole} on top.", "timers": [{"label": "Start the yam, carrots and corn", "seconds": 600}], "tip": "Stir gently from now on. A whole Scotch bonnet gives perfume and a little warmth, but a burst one makes the pot fiery."},
+        {"id": "roll-spinners", "text": "Meanwhile, pinch the dough into 18 pieces. Roll each between your palms into a slim dumpling about 7 cm long with tapered ends."},
+        {"id": "add-spinners", "text": "Drop the spinners in one at a time. Add {chocho-wedges} and {pumpkin-cubes}, and simmer with the lid slightly open. Loosen with a splash of hot water if the soup gets too thick.", "until": "the spinners float and are cooked through, and a knife slides easily into the middle of the yam", "timers": [{"label": "Cook the spinners and vegetables", "seconds": 1200}], "tip": "Yam must be fully cooked. If a chunk is still firm in the middle, give it 5 to 10 minutes more."},
+        {"id": "return-oxtail", "text": "Slide the oxtail and its juices back in and simmer gently.", "until": "the meat is steaming hot all the way through", "timers": [{"label": "Heat the oxtail through", "seconds": 600}]},
+        {"id": "serve", "text": "Lift out the Scotch bonnet without breaking it. Taste the soup and add {salt-taste}. Share the oxtail, vegetables and spinners between wide, warm bowls, ladle the broth over and scatter with {spring-onion-sliced} and {thyme-leaves}. Serve with {lime-wedges} to squeeze over."}
+      ]
+    }
+  ],
+  "notes": [
+    "Not test cooked yet. The amounts and times come from comparing published recipes. Blending the pumpkin into the broth and serving with lime are refinements, not tradition.",
+    "The time allows 1 hour for seasoning the oxtail. Overnight is better.",
+    "Many Jamaican cooks add a packet of pumpkin or cock soup mix. This soup gets its body from pumpkin and long simmering instead. If you use a packet, add less salt and check its label for celery, gluten and milk.",
+    "For more heat, pierce the Scotch bonnet once with the tip of a knife before it goes in.",
+    "Make ahead: stop after blending the broth. Cool the broth and oxtail quickly, put them in the fridge within 1 to 2 hours and finish the soup within 2 days. Any fat left sets on top and lifts off. Bring to the boil before adding the yam.",
+    "Leftovers: put them in the fridge within 1 to 2 hours and eat within 2 days. Reheat once only, with a splash of water, until steaming hot all the way through. The spinners get softer and the soup thickens as it stands."
+  ]
+}
