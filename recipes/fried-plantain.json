@@ -31,7 +31,7 @@
         {"id": "plantains-whole", "ingredient": "plantains", "qty": 3, "unit": "", "form": "unpeeled"}
       ],
       "steps": [
-        {"id": "mix-salt", "text": "Rub {salt-all}, {allspice-all} and {lime-zest} together with your fingertips, leaving some salt flakes whole."},
+        {"id": "mix-salt", "text": "Rub {salt-all}, {allspice-all} and the zest of {lime-zest} together with your fingertips, leaving some salt flakes whole."},
         {"id": "slice", "text": "Trim the ends from {plantains-whole}. Slit each skin from end to end and ease it off. Cut the fruit on a steep slant into slices 1.5 cm thick, about 8 from each.", "tip": "A steep slant gives long ovals with more surface to caramelise. Handle them gently: they should be soft and a little sticky."}
       ]
     },
@@ -52,7 +52,7 @@
     {
       "id": "serve", "name": "Finish and serve",
       "prep": [
-        {"id": "lime-wedges", "ingredient": "lime", "qty": 1, "unit": "", "form": "the zested fruit, cut into wedges", "shared": true}
+        {"id": "lime-wedges", "ingredient": "lime", "qty": 1, "unit": "", "form": "cut into wedges", "shared": true}
       ],
       "steps": [
         {"id": "finish", "text": "Pile the plantain loosely on a warm plate and scatter with the allspice salt while still hot. Serve at once with {lime-wedges} to squeeze over."}
