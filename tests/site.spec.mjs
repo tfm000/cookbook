@@ -195,6 +195,7 @@ test('several timers run at once, pause, extend, outlive a reload and ring', asy
   expect(+(await sheet(page).locator('time').innerText()).split(':')[0]).toBe(+paused.split(':')[0] + 1);
   await sheet(page).getByRole('button', {name: 'Cancel'}).click();
   await expect(sheet(page)).toBeHidden();
+  await expect(dock(page)).toHaveText(''); // in Safari something is left here now and then: the log then says what
   await expect(dock(page)).toBeHidden();
 });
 
