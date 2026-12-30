@@ -46,6 +46,7 @@ test('every published recipe opens, fits the screen and loads nothing from elsew
   const outside = [];
   page.on('request', r => r.url().startsWith(baseURL) || outside.push(r.url()));
   const recipes = await (await request.get('recipes.json')).json();
+  test.setTimeout(30_000 + 5_000 * Object.keys(recipes).length); // this one test opens every step of every recipe
   await page.goto('./');
   await expect(page.locator('.card')).toHaveCount(Object.keys(recipes).length);
   for (const [id, recipe] of Object.entries(recipes)) {
