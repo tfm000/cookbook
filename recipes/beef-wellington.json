@@ -1,0 +1,176 @@
+{
+  "schema": 1,
+  "title": "Beef Wellington with Madeira sauce",
+  "summary": "Salted beef fillet, seared and wrapped in mushroom duxelles, Parma ham, thin chive crêpes and all-butter puff pastry. Pink in the middle, crisp underneath, with a glossy Madeira sauce.",
+  "source": "a comparison of recipes by Gordon Ramsay, Richard Holden, Sainsbury's Magazine, Delicious magazine, ThermoWorks and America's Test Kitchen",
+  "section": "dinners",
+  "tags": {
+    "cuisine": ["Britain"],
+    "contains": ["alcohol", "beef", "celery", "eggs", "gluten", "meat", "milk", "mustard", "pork", "sulphites"],
+    "other": ["Baking", "Beef", "Date night", "Make ahead"]
+  },
+  "servings": 6,
+  "makes": {"qty": 1, "name": "Wellington, about 25 cm long"},
+  "time": {"active": 130, "total": 975},
+  "art": {"base": "#b9772f", "image": "A beef Wellington on a plain wooden board, its glossy, deep golden puff pastry scored with fine curved lines and sprinkled with sea salt flakes, with two thick slices cut from one end to show evenly pink beef fillet ringed by a thin dark layer of mushroom duxelles and crisp pastry, next to a small jug of glossy dark brown Madeira sauce."},
+  "equipment": [
+    "Food thermometer, needed to get the beef right",
+    "Food processor, for the mushrooms",
+    "Large heavy frying pan",
+    "Non-stick frying pan, about 24 cm across the base",
+    "Medium saucepan and a fine sieve",
+    "Wire rack and a heavy baking tray",
+    "Kitchen string, cling film and baking paper",
+    "Rolling pin and pastry brush"
+  ],
+  "ingredients": [
+    {"id": "beef", "name": "beef fillet, in one piece", "qty": 1, "unit": "kg", "group": "Meat", "note": "Ask the butcher for a trimmed centre cut, the same thickness all the way along, about 22 cm long. It must not be mechanically tenderised."},
+    {"id": "ham", "name": "Parma ham", "qty": 12, "unit": "slice", "group": "Meat", "note": "Very thin slices."},
+    {"id": "mushrooms", "name": "chestnut mushrooms", "qty": 700, "unit": "g", "group": "Fruit and vegetables"},
+    {"id": "shallot", "name": "large shallot", "plural": "large shallots", "qty": 4, "unit": "", "group": "Fruit and vegetables"},
+    {"id": "garlic", "name": "garlic", "qty": 2, "unit": "clove", "group": "Fruit and vegetables"},
+    {"id": "thyme", "name": "fresh thyme", "qty": 7, "unit": "sprig", "group": "Fruit and vegetables"},
+    {"id": "chives", "name": "fresh chives", "qty": 10, "unit": "g", "group": "Fruit and vegetables"},
+    {"id": "pastry", "name": "all-butter puff pastry", "qty": 500, "unit": "g", "group": "Dairy", "pack": {"qty": 500, "unit": "g", "name": "block"}, "note": "Buy a block and not a ready-rolled sheet, which is too small. If frozen, thaw it overnight in the fridge."},
+    {"id": "butter", "name": "unsalted butter", "qty": 105, "unit": "g", "group": "Dairy"},
+    {"id": "milk", "name": "whole milk", "qty": 175, "unit": "ml", "group": "Dairy"},
+    {"id": "egg", "name": "egg", "plural": "eggs", "qty": 3, "unit": "", "group": "Dairy"},
+    {"id": "flour", "name": "plain flour", "qty": 75, "unit": "g", "group": "Baking"},
+    {"id": "porcini", "name": "dried porcini mushrooms", "qty": 15, "unit": "g", "group": "Tins and dry goods"},
+    {"id": "stock", "name": "beef stock", "qty": 600, "unit": "ml", "group": "Tins and dry goods", "note": "Use a good fresh one, low in salt, because it is boiled down. Many contain celery or gluten, so check the label."},
+    {"id": "mustard", "name": "English mustard", "qty": 2, "unit": "tbsp", "group": "Tins and dry goods"},
+    {"id": "vinegar", "name": "sherry vinegar", "qty": 1, "unit": "tsp", "group": "Tins and dry goods"},
+    {"id": "oil", "name": "rapeseed oil", "qty": 2, "unit": "tbsp", "group": "Tins and dry goods"},
+    {"id": "madeira", "name": "medium-dry Madeira", "qty": 300, "unit": "ml", "group": "Drinks"},
+    {"id": "salt", "name": "fine salt", "qty": 2.25, "unit": "tsp", "group": "Spices"},
+    {"id": "flakes", "name": "sea salt flakes", "qty": null, "unit": "tsp", "group": "Spices"},
+    {"id": "pepper", "name": "ground black pepper", "qty": 1.5, "unit": "tsp", "group": "Spices"},
+    {"id": "water", "name": "boiling water", "qty": 250, "unit": "ml", "group": "Tap", "buy": false}
+  ],
+  "stages": [
+    {
+      "id": "salt-beef", "name": "Salt the beef", "when": "The evening before", "after": [],
+      "prep": [
+        {"id": "beef-tied", "ingredient": "beef", "qty": 1, "unit": "kg", "form": "patted dry and tied with string every 3 cm"},
+        {"id": "salt-fillet", "ingredient": "salt", "qty": 1.5, "unit": "tsp", "form": "for the beef"}
+      ],
+      "steps": [
+        {"id": "salt-overnight", "text": "Rub {beef-tied} all over with {salt-fillet}. Set it on a rack over a tray and leave it uncovered at the bottom of the fridge overnight.", "timers": [{"label": "Salt the beef", "seconds": 43200}], "tip": "The salt seasons the meat all the way in, and the dry surface browns faster. The string keeps it round, so that it cooks evenly."}
+      ]
+    },
+    {
+      "id": "duxelles", "name": "Make the mushroom duxelles", "when": "On the day, about 4 and a half hours before eating", "after": [],
+      "prep": [
+        {"id": "porcini-all", "ingredient": "porcini", "qty": 15, "unit": "g"},
+        {"id": "water-porcini", "ingredient": "water", "qty": 250, "unit": "ml"},
+        {"id": "mushrooms-chopped", "ingredient": "mushrooms", "qty": 700, "unit": "g", "form": "wiped clean and pulsed in batches to coarse crumbs"},
+        {"id": "shallot-duxelles", "ingredient": "shallot", "qty": 2, "unit": "", "form": "very finely chopped"},
+        {"id": "garlic-crushed", "ingredient": "garlic", "qty": 2, "unit": "clove", "form": "crushed"},
+        {"id": "thyme-leaves", "ingredient": "thyme", "qty": 4, "unit": "sprig", "form": "leaves only, chopped"},
+        {"id": "butter-duxelles", "ingredient": "butter", "qty": 40, "unit": "g", "form": "for the mushrooms"},
+        {"id": "madeira-duxelles", "ingredient": "madeira", "qty": 100, "unit": "ml", "form": "for the mushrooms"},
+        {"id": "salt-duxelles", "ingredient": "salt", "qty": 0.5, "unit": "tsp"},
+        {"id": "pepper-duxelles", "ingredient": "pepper", "qty": 0.5, "unit": "tsp"}
+      ],
+      "steps": [
+        {"id": "soak-porcini", "text": "Cover {porcini-all} with {water-porcini} and leave to soak. Lift out the porcini, squeeze them dry over the bowl and chop them very finely. Strain the liquid through a sieve lined with kitchen paper and keep it in the fridge for the sauce.", "timers": [{"label": "Soak the porcini", "seconds": 1200}]},
+        {"id": "soften-shallots", "text": "Melt {butter-duxelles} in a large frying pan over a medium heat. Cook {shallot-duxelles} gently, then stir in {garlic-crushed} and {thyme-leaves} for the last minute.", "until": "soft but not brown", "timers": [{"label": "Soften the shallots", "seconds": 300}]},
+        {"id": "dry-mushrooms", "text": "Turn the heat up to medium-high. Add {mushrooms-chopped}, the porcini, {salt-duxelles} and {pepper-duxelles}. Cook, stirring often.", "until": "all the liquid has gone and the mushrooms sizzle and start to brown", "timers": [{"label": "Cook the mushrooms dry", "seconds": 1080}], "tip": "This is the step that prevents a soggy crust, so do not rush it."},
+        {"id": "madeira-reduce", "text": "Pour in {madeira-duxelles} and cook until dry again.", "until": "a spoon dragged through leaves a clean trail and no liquid runs back", "timers": [{"label": "Cook off the Madeira", "seconds": 300}]},
+        {"id": "cool-duxelles", "text": "Spread the duxelles thinly on a plate and cool, then chill.", "until": "completely cold", "timers": [{"label": "Cool and chill the duxelles", "seconds": 2400}]}
+      ]
+    },
+    {
+      "id": "sear", "name": "Sear the beef", "when": "While the mushrooms cool", "after": ["salt-beef"],
+      "prep": [
+        {"id": "oil-sear", "ingredient": "oil", "qty": 2, "unit": "tbsp"},
+        {"id": "pepper-beef", "ingredient": "pepper", "qty": 1, "unit": "tsp"},
+        {"id": "mustard-all", "ingredient": "mustard", "qty": 2, "unit": "tbsp"}
+      ],
+      "steps": [
+        {"id": "brown-beef", "text": "Pat the beef dry and rub it with {pepper-beef}. Heat {oil-sear} in a large heavy pan until it just starts to smoke. Sear the beef fast, turning it every 30 seconds or so, then stand it on each end.", "until": "every surface is brown, both ends included", "timers": [{"label": "Sear the beef", "seconds": 240}], "tip": "Work quickly over a high heat, so that the outside browns while the middle stays cold."},
+        {"id": "mustard-beef", "text": "Lift the beef onto a clean rack. Snip off and throw away the string, then brush the hot beef all over with {mustard-all}. Chill it, uncovered.", "until": "cold to the touch", "timers": [{"label": "Chill the seared beef", "seconds": 1800}]}
+      ]
+    },
+    {
+      "id": "crepes", "name": "Make the chive crêpes", "when": "While the beef chills", "after": [],
+      "prep": [
+        {"id": "flour-crepes", "ingredient": "flour", "qty": 75, "unit": "g", "form": "for the crêpes"},
+        {"id": "egg-crepes", "ingredient": "egg", "qty": 1, "unit": "", "form": "whole, for the crêpes"},
+        {"id": "milk-crepes", "ingredient": "milk", "qty": 175, "unit": "ml"},
+        {"id": "salt-crepes", "ingredient": "salt", "qty": 0.25, "unit": "tsp"},
+        {"id": "chives-chopped", "ingredient": "chives", "qty": 10, "unit": "g", "form": "finely chopped"},
+        {"id": "butter-crepes", "ingredient": "butter", "qty": 15, "unit": "g", "form": "melted, for the pan"}
+      ],
+      "steps": [
+        {"id": "batter", "text": "Whisk {flour-crepes}, {egg-crepes}, {salt-crepes} and a splash of {milk-crepes} to a smooth paste. Whisk in the rest of the milk, then {chives-chopped}. Rest the batter.", "timers": [{"label": "Rest the batter", "seconds": 1200}]},
+        {"id": "fry-crepes", "text": "Brush the non-stick pan with a little of {butter-crepes} and set it over a medium heat. Swirl in a quarter of the batter, as thin as you can. Cook for about 1 minute, turn, and cook for 20 seconds more. Make 4 crêpes, brushing the pan with butter each time, and cool them in one layer.", "until": "set and barely coloured", "timers": [{"label": "Turn the crêpe", "seconds": 60}], "tip": "The crêpes soak up juices that would otherwise reach the pastry."}
+      ]
+    },
+    {
+      "id": "wrap", "name": "Wrap the beef", "after": ["duxelles", "sear", "crepes"],
+      "prep": [
+        {"id": "ham-all", "ingredient": "ham", "qty": 12, "unit": "slice"}
+      ],
+      "steps": [
+        {"id": "lay-out", "text": "Overlap two long sheets of cling film on the worktop. Lay the crêpes on it, two by two and overlapping so that there are no gaps, and trim to a rectangle about 34 cm by 30 cm. Cover with {ham-all}, slightly overlapping. Spread the cold duxelles over the ham in a thin, even layer, leaving 2 cm clear along the far edge."},
+        {"id": "roll-beef", "text": "Pat the beef dry if it has wept, without wiping off the mustard. Set it along the near edge. Lift the cling film and roll the beef up tightly, so that the edges just meet. Trim any thick overlap and fold in the ends."},
+        {"id": "chill-roll", "text": "Twist the ends of the cling film like a cracker to make a tight, even log. Chill.", "until": "firm enough to hold its shape", "timers": [{"label": "Chill the wrapped beef", "seconds": 1800}]}
+      ]
+    },
+    {
+      "id": "pastry-case", "name": "Wrap in pastry", "after": ["wrap"],
+      "prep": [
+        {"id": "pastry-out", "task": "Take the pastry out of the fridge 10 minutes before rolling"},
+        {"id": "flour-rolling", "ingredient": "flour", "qty": null, "unit": "g", "form": "for rolling"},
+        {"id": "pastry-all", "ingredient": "pastry", "qty": 500, "unit": "g"},
+        {"id": "egg-glaze", "ingredient": "egg", "qty": 2, "unit": "", "form": "yolks only, beaten, for the glaze"}
+      ],
+      "steps": [
+        {"id": "roll-pastry", "text": "Dust the worktop with {flour-rolling}. Roll {pastry-all} into a rectangle about 38 cm by 36 cm and 3 to 4 mm thick. Brush off loose flour, then brush the pastry thinly with some of the glaze: {egg-glaze}. Keep the rest."},
+        {"id": "wrap-pastry", "text": "Take the cling film off the beef and set the beef on the pastry. Roll it up tightly, with an overlap of about 3 cm, and trim off the rest. Press the ends flat, trim them and tuck them under. Set the parcel, seam down, on baking paper.", "tip": "Double layers of pastry stay raw inside, so keep the overlaps small."},
+        {"id": "score-pastry", "text": "Brush all over with yolk, then chill, uncovered. Brush with yolk again. Score fine curved lines with the back of a knife, without cutting through.", "timers": [{"label": "Chill the Wellington", "seconds": 1800}]}
+      ]
+    },
+    {
+      "id": "bake", "name": "Bake and rest", "after": ["pastry-case"],
+      "prep": [
+        {"id": "heat-oven", "task": "While the Wellington chills, heat the oven to 220 °C, 200 °C fan, gas mark 7, with a heavy baking tray inside"},
+        {"id": "flakes-top", "ingredient": "flakes", "qty": null, "unit": "tsp", "form": "for the top"}
+      ],
+      "steps": [
+        {"id": "bake-wellington", "text": "Sprinkle with {flakes-top}. Slide the Wellington, on its paper, onto the hot tray and bake. After 30 minutes, push the thermometer in from one end to the very centre of the beef, then check every 5 minutes. Lay foil loosely on top if the pastry browns too soon.", "until": "deep golden, and 45 °C in the centre", "timers": [{"label": "Check the centre of the beef", "seconds": 1800}, {"label": "Wellington should be nearly ready", "seconds": 2400}], "tip": "Trust the thermometer and not the clock. The hot tray crisps the base."},
+        {"id": "rest-wellington", "text": "Move the Wellington to a wire rack and rest it, uncovered. The centre keeps heating by about 8 to 10 °C.", "until": "the centre stops climbing, at about 54 °C for medium-rare", "timers": [{"label": "Rest the Wellington", "seconds": 1200}], "tip": "For medium-rare, if it stops below 50 °C, give it another 5 minutes in the oven."}
+      ]
+    },
+    {
+      "id": "sauce", "name": "Make the Madeira sauce and serve", "when": "Start as the Wellington goes into the oven", "after": ["duxelles"],
+      "prep": [
+        {"id": "butter-shallots", "ingredient": "butter", "qty": 10, "unit": "g", "form": "for frying"},
+        {"id": "shallot-sauce", "ingredient": "shallot", "qty": 2, "unit": "", "form": "thinly sliced"},
+        {"id": "thyme-sauce", "ingredient": "thyme", "qty": 3, "unit": "sprig", "form": "whole"},
+        {"id": "madeira-sauce", "ingredient": "madeira", "qty": 200, "unit": "ml", "form": "for the sauce"},
+        {"id": "stock-all", "ingredient": "stock", "qty": 600, "unit": "ml"},
+        {"id": "vinegar-all", "ingredient": "vinegar", "qty": 1, "unit": "tsp"},
+        {"id": "butter-cold", "ingredient": "butter", "qty": 40, "unit": "g", "form": "fridge cold, cut into cubes"},
+        {"id": "salt-taste", "ingredient": "salt", "qty": null, "unit": "tsp", "form": "to taste"}
+      ],
+      "steps": [
+        {"id": "brown-shallots", "text": "Melt {butter-shallots} in a saucepan over a medium heat and fry {shallot-sauce}.", "until": "golden brown", "timers": [{"label": "Brown the shallots", "seconds": 480}]},
+        {"id": "reduce-madeira", "text": "Add {madeira-sauce} and {thyme-sauce} and boil.", "until": "syrupy, with about a quarter left", "timers": [{"label": "Reduce the Madeira", "seconds": 480}]},
+        {"id": "reduce-stock", "text": "Pour in {stock-all} and the porcini liquid, leaving any grit behind. Boil hard, then strain through a fine sieve into a clean pan.", "until": "about a third is left and it lightly coats a spoon", "timers": [{"label": "Reduce the sauce", "seconds": 1500}]},
+        {"id": "finish-sauce", "text": "Just before serving, warm the sauce over a low heat. Whisk in {butter-cold} a cube at a time, then {vinegar-all}. Taste, and add {salt-taste} only if it needs it. Do not let it boil again."},
+        {"id": "carve", "text": "Trim the ends off the rested Wellington. Cut it into thick slices with a sharp serrated knife, using long, gentle strokes. Serve at once, with the sauce in a jug."}
+      ]
+    }
+  ],
+  "notes": [
+    "Other levels of doneness: for rare, take it out of the oven at 40 °C and expect about 50 °C after resting. For medium, take it out at 50 °C and expect about 60 °C. How far it climbs varies with the oven and the thickness of the beef, so watch the thermometer while it rests.",
+    "Pink beef is safe only when it is a whole cut and every outside surface has been seared. As a precaution for anyone very young, older, pregnant or with a weak immune system, cook the middle to 70 °C for 2 minutes.",
+    "Make ahead: the duxelles and crêpes can be made the day before and kept covered in the fridge. The whole Wellington can be wrapped in pastry up to 12 hours ahead and kept in the fridge. Glaze it again just before baking.",
+    "To feed 12, make two of this size. One larger Wellington would need a different oven time.",
+    "Serve with creamy mash or roast potatoes and something green, such as buttered beans or cabbage.",
+    "Leftovers: put them in the fridge within 1 to 2 hours and eat within 2 days. The Wellington is good cold. To eat it hot, reheat once only, in the oven, until steaming hot all the way through, which cooks the beef well done. Bring the sauce back to a boil.",
+    "The alcohol does not all cook off, so neither the Wellington nor the sauce is alcohol free."
+  ]
+}
