@@ -335,7 +335,7 @@
         },
         {
           "id": "reserve",
-          "text": "Before it touches the raw chicken, spoon one fifth of the paste into a clean tub for the glaze. Cover it and put it in the fridge."
+          "text": "Before it touches the raw chicken, spoon one fifth of the paste into a clean tub. Cover it and put it in the fridge, with the second zested lime, wrapped, for the glaze."
         },
         {
           "id": "rub",
@@ -430,7 +430,7 @@
           "ingredient": "lime",
           "qty": 1,
           "unit": "",
-          "form": "juiced (the second one you zested, kept wrapped in the fridge)",
+          "form": "juiced",
           "shared": true
         }
       ],
