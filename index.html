@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <!-- Recipes are files in recipes/, built into recipes.json. See AGENTS.md in the repository. -->
-<title>Cook book</title>
-<meta name="description" content="A cook book with shopping lists, prep by stage, cooking steps and timers.">
+<title>Tyler’s Cookbook</title>
+<meta name="description" content="A cookbook with shopping lists, prep by stage, cooking steps and timers.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="icons/icon-48.png" sizes="48x48" type="image/png">
@@ -43,8 +43,7 @@ label small{display:block;color:var(--soft);font-size:15px}
 
 /* library */
 .top{display:grid;gap:18px;max-width:none;padding:clamp(22px,3vw,40px) calc(max(0px,(100% - 1320px)/2) + var(--side)) clamp(20px,2.4vw,34px);background:var(--table)}
-.top h1{white-space:nowrap;font-size:clamp(30px,13vw,46px);font-weight:850;font-stretch:125%;letter-spacing:-.035em;line-height:.9;margin-left:-.05em}
-@media(min-width:660px){.top h1{font-size:clamp(46px,7vw,88px)}}
+.top h1{white-space:nowrap;font-size:clamp(24px,9.2vw,64px);font-weight:850;font-stretch:125%;letter-spacing:-.035em;line-height:.9;margin-left:-.05em}
 .find{display:flex;gap:10px}.find svg{flex:none}
 .seek{flex:1;max-width:460px;position:relative;display:grid;align-items:center}.seek svg{position:absolute;left:18px;pointer-events:none}
 #search{width:100%;min-height:52px;border:2px solid var(--ink);border-radius:99px;background:var(--bg);padding:8px 16px 8px 48px}#search::placeholder{color:var(--soft);opacity:1}
@@ -167,7 +166,7 @@ dialog header{display:flex;justify-content:space-between;align-items:center;gap:
   .head :is(img,svg){position:absolute;right:0;top:0;height:100%;width:auto;margin:0}
   /* short sections share a row and fill it, three or four cards across */
   #shelf{display:flex;flex-wrap:wrap}#shelf section{--w:min(var(--n),4);flex:var(--w) 0 calc((100% + 24px)/4*var(--w) - 24.1px);max-width:calc(454px*var(--w) - 24px)}.shelf{grid-template-columns:repeat(min(var(--n),4),minmax(0,1fr))}
-  #where .in{padding-block:8px}#where button{flex:none;flex-direction:row;gap:8px;padding:9px 16px;border-radius:0}#where [data-to=shop]{display:none}#where .button{display:inline-flex;margin-left:auto}.top{grid-template-columns:minmax(0,1fr) 440px;align-items:center}#tags{grid-column:1/-1}h2{font-size:28px}#where button:nth-of-type(2){margin-left:calc(340px + clamp(32px,4vw,64px) - 16px)}
+  #where .in{padding-block:8px}#where button{flex:none;flex-direction:row;gap:8px;padding:9px 16px;border-radius:0}#where [data-to=shop]{display:none}#where .button{display:inline-flex;margin-left:auto}.top{grid-template-columns:minmax(0,1fr) 380px;align-items:center}.top h1{font-size:min(5.4vw,84px)}#tags{grid-column:1/-1}h2{font-size:28px}#where button:nth-of-type(2){margin-left:calc(340px + clamp(32px,4vw,64px) - 16px)}
   #start{display:none!important}
   .page{display:grid;grid-template-columns:340px minmax(0,1fr);column-gap:clamp(32px,4vw,64px);align-items:start}
   #shop{position:sticky;top:62px;max-height:calc(100dvh - 62px - var(--foot,0px));overflow-y:auto;padding-right:10px;margin-right:-10px;scrollbar-width:thin}
@@ -197,7 +196,7 @@ dialog header{display:flex;justify-content:space-between;align-items:center;gap:
 </head>
 <body>
 <div id="library">
-  <header class="in top"><h1 tabindex="-1">Cook book</h1>
+  <header class="in top"><h1 tabindex="-1">Tyler’s Cookbook</h1>
     <div class="find"><div class="seek"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M13.200 13.200L18 18M15 8.500a6.500 6.500 0 1 1-13 0a6.500 6.500 0 0 1 13 0z" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round"/></svg><input id="search" type="search" placeholder="Search recipes" aria-label="Search recipes or ingredients"></div>
       <button id="filter" aria-expanded="false" aria-controls="tags"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 5h16M5 10h10M8 15h4" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round"/></svg><span>Filter</span></button></div>
     <div id="tags" hidden></div></header>
@@ -326,7 +325,7 @@ const drawLibrary=()=>{
   $('jump').innerHTML=all.length?[...SECTIONS,'other'].filter(s=>all.some(([,r])=>s==='other'?!SECTIONS.includes(r.section):r.section===s)).map(s=>`<button data-go="${s}" ${of(s).length?'':'disabled'}>${cap(s)}${of(s).length?` <small>${of(s).length}</small>`:''}</button>`).join(''):'';
   $('shelf').innerHTML=show.map(s=>`<section id="sec-${s}" style="--n:${of(s).length}"><h2>${cap(s)}</h2><div class="shelf">${of(s).map(([id,r])=>`<a class="card" href="#${esc(encodeURIComponent(id))}"><div class="dish">${dish(r.art)}</div><div><h3>${esc(r.title||id)}</h3><p class="soft">${r.sample===true?'<span class="badge">Sample</span> ':''}<b>${mins(+r.time?.active||0)} hands-on</b> ${mins(+r.time?.total||0)} in total<span class="more">, ${['serves\u00a0'+esc(r.servings),...list(r.tags?.cuisine).map(esc)].join(', ')}</span></p></div></a>`).join('')}</div></section>`).join('');
   $('note').innerHTML=hits.length?'':recipes&&all.length?'<div class="none"><h2>No recipe matches</h2><p>Try fewer words, or start again with the whole book.</p><button data-all-recipes>Show all recipes</button></div>'
-    :`<div class="blank">${dish()}<h2>${trouble?'Recipes can’t be shown':recipes?'No recipes yet':'Opening the cook book'}</h2><p>${esc(trouble||(recipes?'Recipes will appear here once they are added.':'One moment.'))}</p></div>`};
+    :`<div class="blank">${dish()}<h2>${trouble?'Recipes can’t be shown':recipes?'No recipes yet':'Opening the cookbook'}</h2><p>${esc(trouble||(recipes?'Recipes will appear here once they are added.':'One moment.'))}</p></div>`};
 
 /* ---------- one recipe: what the recipe page and the cooking view share ---------- */
 const site=s=>{try{const u=new URL(s);return u.protocol==='https:'?u.hostname:''}catch{return ''}};
@@ -397,7 +396,7 @@ const drawRecipe=id=>{
     ${r.notes?.length?`<ul>${r.notes.map(n=>`<li>${esc(n)}</li>`).join('')}</ul>`:''}
     <p class="soft">${[['Section',cap(String(r.section))],['Cuisine',list(r.tags?.cuisine).join(', ')],['Tagged',list(r.tags?.other).join(', ')]].filter(x=>x[1]).map(([n,v])=>`${n}: ${esc(v)}`).join('. ')}.${link?` From ${link}.`:''}</p>
     <div><button id="clear"></button></div></section></div></div>`;
-  $('start').innerHTML=cook;document.title=`${r.title}, Cook book`;counts();paint();spy();
+  $('start').innerHTML=cook;document.title=`${r.title}, Tyler’s Cookbook`;counts();paint();spy();
   $('copy').onclick=async e=>{const b=e.currentTarget,label=b.textContent,text=`${r.title}, ${people(serves)}\n`+[...groups].map(([g,l])=>`\n${g}\n`+l.map(i=>`- ${phrase(i,i,k,true)}${plus(i)}${pack(i)?` (${pack(i)})`:''}${i.qty==null?', to taste':''}${i.optional?', optional':''}`).join('\n')).join('\n');
     if(share)return navigator.share({text}).catch(()=>{});
     try{await navigator.clipboard.writeText(text);b.textContent='Copied'}catch{b.textContent='Copying is blocked here'}
@@ -478,13 +477,13 @@ let shown=null,lastY=0;const spots=new Map(); /* how far down each view was, to 
 addEventListener('scroll',()=>{lastY=scrollY},{passive:true});
 const draw=()=>{
   const {id,cook}=route(),r=known(id),open=!!id,to=location.hash,moved=shown!==null&&shown!==to||document.activeElement?.tagName==='H1',from=shown;
-  const plain=(title,text)=>{document.title=`${title}, Cook book`;document.body.classList.remove('cooking');$('kitchen').hidden=$('start').hidden=$('moves').hidden=true;$('recipe').hidden=false;
+  const plain=(title,text)=>{document.title=`${title}, Tyler’s Cookbook`;document.body.classList.remove('cooking');$('kitchen').hidden=$('start').hidden=$('moves').hidden=true;$('recipe').hidden=false;
     $('recipe').innerHTML=`<div class="in"><a class="back" href="#">All recipes</a><h1 tabindex="-1">${esc(title)}</h1><p>${esc(text)}</p></div>`};
   if(from!==null&&from!==to)for(const d of [$('plan'),$('timer')])if(d.open)d.close(); /* not when the recipes only arrive late */
   const busy=!!(open&&r&&cook);document.body.classList.toggle('cooking',busy);
   $('library').hidden=open;$('recipe').hidden=!open||busy;$('kitchen').hidden=$('moves').hidden=!busy;$('start').hidden=!open||!r||busy;
   if(!busy)$('kitchen').innerHTML='';if(!open||busy)$('recipe').innerHTML='';
-  if(!open){document.title='Cook book';drawLibrary()}
+  if(!open){document.title='Tyler’s Cookbook';drawLibrary()}
   else if(r)try{busy?drawCook(id):drawRecipe(id)}catch(e){console.error(e);plain(`${r.title||id} can’t be shown`,'This recipe has a formatting problem. The other recipes are not affected.')}
   else plain(trouble?'Recipes can’t be shown':recipes?'That recipe isn’t in the book':'Opening the recipe',trouble);
   if(from!==to){if(from!==null)scrollTo(0,!open||from===to+'/cook'?spots.get(to)||0:0);shown=to}

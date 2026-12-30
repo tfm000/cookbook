@@ -1,4 +1,4 @@
-# Cook book
+# Tyler’s Cookbook
 
 Recipes with a shopping list, prep by stage, cooking steps and timers. Each recipe is one file in `recipes/`.
 Every push to `main` checks the recipes, tests the site in Chrome, Firefox and Safari's engine, and publishes the site with GitHub Pages. An invalid recipe or a failed test stops the
