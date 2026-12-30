@@ -1,0 +1,70 @@
+{
+  "schema": 1,
+  "title": "Fried plantain",
+  "summary": "Black-ripe plantain fried gently until the edges caramelise and the middle turns soft and sweet, finished with allspice salt and lime.",
+  "section": "snacks",
+  "tags": {
+    "cuisine": ["Jamaica"],
+    "contains": [],
+    "other": ["Dairy free", "Gluten free", "Nut free", "Vegan", "Vegetarian"]
+  },
+  "servings": 4,
+  "makes": {"qty": 24, "name": "slices"},
+  "time": {"active": 25, "total": 25},
+  "art": {"base": "#d98a2b", "image": "Fried ripe plantain on a round, plain ceramic plate: thick, slanting oval slices, deep golden with dark caramelised edges and soft, glossy middles, loosely overlapping, sprinkled with flaky sea salt and fine green lime zest, with lime wedges at the side."},
+  "equipment": ["Heavy frying pan, 28 cm wide, with deep sides", "Cooking thermometer, if you have one", "Wire rack over a baking tray", "Tongs or a thin spatula"],
+  "ingredients": [
+    {"id": "plantains", "name": "very ripe plantain", "plural": "very ripe plantains", "qty": 3, "unit": "", "group": "Fruit and vegetables", "note": "About 250 g each in their skins. The skins should be mostly black and the fruit should give when pressed. Yellow ones need several more days at room temperature"},
+    {"id": "lime", "name": "unwaxed lime", "plural": "unwaxed limes", "qty": 1, "unit": "", "group": "Fruit and vegetables"},
+    {"id": "oil", "name": "sunflower oil", "qty": 350, "unit": "ml", "group": "Tins and dry goods", "note": "For shallow frying. Most of it stays in the pan"},
+    {"id": "salt", "name": "flaky sea salt", "qty": 1, "unit": "tsp", "group": "Spices"},
+    {"id": "allspice", "name": "ground allspice", "qty": 0.25, "unit": "tsp", "group": "Spices", "note": "Called pimento in Jamaica"}
+  ],
+  "stages": [
+    {
+      "id": "prepare", "name": "Season the salt and slice",
+      "prep": [
+        {"id": "heat-oven", "task": "Heat the oven to 120 °C, 100 °C fan, gas mark ½, to keep the first batch warm. Set a wire rack over a baking tray"},
+        {"id": "salt-all", "ingredient": "salt", "qty": 1, "unit": "tsp"},
+        {"id": "allspice-all", "ingredient": "allspice", "qty": 0.25, "unit": "tsp"},
+        {"id": "lime-zest", "ingredient": "lime", "qty": 1, "unit": "", "form": "zest finely grated"},
+        {"id": "plantains-whole", "ingredient": "plantains", "qty": 3, "unit": "", "form": "unpeeled"}
+      ],
+      "steps": [
+        {"id": "mix-salt", "text": "Rub {salt-all}, {allspice-all} and the zest of {lime-zest} together with your fingertips, leaving some salt flakes whole."},
+        {"id": "slice", "text": "Trim the ends from {plantains-whole}. Slit each skin from end to end and ease it off. Cut the fruit on a steep slant into slices 1.5 cm thick, about 8 from each.", "tip": "A steep slant gives long ovals with more surface to caramelise. Handle them gently: they should be soft and a little sticky."}
+      ]
+    },
+    {
+      "id": "fry", "name": "Fry in two batches",
+      "prep": [
+        {"id": "oil-all", "ingredient": "oil", "qty": 350, "unit": "ml"}
+      ],
+      "steps": [
+        {"id": "heat-oil", "text": "Pour {oil-all} into the frying pan. It should come about halfway up the slices once they are in, and no more than a third of the way up the pan. Heat over a medium heat to 165 °C.", "until": "the edge of a slice bubbles gently and steadily when dipped in", "tip": "Never leave hot oil alone, and never put water on it. If it smokes, turn off the heat and let it cool."},
+        {"id": "fry-one", "text": "Lower in half the slices, laying them away from you in one layer with space between them. Leave them still.", "timers": [{"label": "Turn the first batch of plantain", "seconds": 180}], "until": "deep golden underneath", "tip": "Keep the oil between 160 and 170 °C. Ripe plantain is full of sugar, so hotter oil burns the outside before the middle softens."},
+        {"id": "turn-one", "text": "Turn each slice and fry the other side.", "timers": [{"label": "Lift out the first batch of plantain", "seconds": 150}], "until": "deep amber with dark edges, and soft all the way through"},
+        {"id": "drain-one", "text": "Let the oil drip off, then move the slices to the rack and into the oven. Bring the oil back to 165 °C.", "tip": "Use a rack, not kitchen paper: the caramelised sugar sticks to paper."},
+        {"id": "fry-two", "text": "Fry the rest of the slices in the same way, in one layer.", "timers": [{"label": "Turn the second batch of plantain", "seconds": 180}], "until": "deep golden underneath"},
+        {"id": "turn-two", "text": "Turn them and fry the other side, then drain on the rack.", "timers": [{"label": "Lift out the second batch of plantain", "seconds": 150}], "until": "deep amber with dark edges, and soft all the way through"}
+      ]
+    },
+    {
+      "id": "serve", "name": "Finish and serve",
+      "prep": [
+        {"id": "lime-wedges", "ingredient": "lime", "qty": 1, "unit": "", "form": "cut into wedges", "shared": true}
+      ],
+      "steps": [
+        {"id": "finish", "text": "Pile the plantain loosely on a warm plate and scatter with the allspice salt while still hot. Serve at once with {lime-wedges} to squeeze over."}
+      ]
+    }
+  ],
+  "notes": [
+    "Serves 4 as a side dish. Good with jerk chicken, curry goat, or rice and peas.",
+    "Plain fried ripe plantain is the everyday Caribbean version. The allspice salt and lime are this recipe's own finish: leave them out and use a little salt for the classic.",
+    "Do not use green or firm yellow plantain here: it stays starchy and dry. To ripen plantain faster, keep it in a paper bag at room temperature.",
+    "For more servings, fry more batches in the same pan, topping up the oil only to keep the depth, rather than scaling up the oil.",
+    "Best straight from the pan. Put leftovers in the fridge within 1 to 2 hours and eat within 2 days. Reheat once on a tray at 200 °C, 180 °C fan, gas mark 6 for about 8 minutes, until steaming hot.",
+    "Let the oil cool completely before you strain or bin it. Do not pour it down the sink."
+  ]
+}
