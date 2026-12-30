@@ -46,6 +46,7 @@ test('every published recipe opens, fits the screen and loads nothing from elsew
   const outside = [];
   page.on('request', r => r.url().startsWith(baseURL) || outside.push(r.url()));
   const recipes = await (await request.get('recipes.json')).json();
+  test.setTimeout(30_000 + 5_000 * Object.keys(recipes).length); // this one test opens every step of every recipe
   await page.goto('./');
   await expect(page.locator('.card')).toHaveCount(Object.keys(recipes).length);
   for (const [id, recipe] of Object.entries(recipes)) {
@@ -194,6 +195,7 @@ test('several timers run at once, pause, extend, outlive a reload and ring', asy
   expect(+(await sheet(page).locator('time').innerText()).split(':')[0]).toBe(+paused.split(':')[0] + 1);
   await sheet(page).getByRole('button', {name: 'Cancel'}).click();
   await expect(sheet(page)).toBeHidden();
+  await expect(page.locator('#dock')).toHaveText(''); // in Safari something is left here now and then: the log then says what
   await expect(dock(page)).toBeHidden();
 });
 
