@@ -1,0 +1,134 @@
+{
+  "schema": 1,
+  "title": "Duck and sauerkraut shchi",
+  "summary": "Russian sour cabbage soup (щи): a clear, slow duck broth with porcini, sauerkraut baked in duck fat until sweet and tawny, and large, tender pieces of duck. Rested overnight, as sutochnye shchi should be.",
+  "source": "a comparison of Russian shchi recipes, including those by Igor Sindeev of bistro Ba, Alexey Onegin and Gastronom",
+  "section": "dinners",
+  "tags": {
+    "cuisine": ["Russia"],
+    "contains": ["celery", "gluten", "meat", "milk", "poultry", "sulphites"],
+    "other": ["Make ahead", "Nut free", "Soup"]
+  },
+  "servings": 6,
+  "time": {"active": 80, "total": 1080},
+  "art": {"base": "#b9782e", "image": "A deep, dark brown stoneware bowl of Russian duck and sauerkraut shchi: a clear, amber brown broth with a few tiny golden beads of fat, full of soft, tawny strands of sauerkraut, large pieces of dark, tender duck meat without skin or bone, slices of brown porcini mushroom, small chunks of pale yellow potato and thin sticks of carrot, topped with one spoonful of white soured cream just starting to melt and chopped green dill, with one slice of dark rye bread resting beside the bowl."},
+  "equipment": [
+    "Large lidded pot, at least 5 litres",
+    "Lidded casserole that can go on the hob and in the oven",
+    "Fine sieve, and muslin or a paper coffee filter",
+    "Wide, shallow containers for cooling the soup"
+  ],
+  "ingredients": [
+    {"id": "duck", "name": "duck leg", "plural": "duck legs", "qty": 4, "unit": "", "group": "Meat", "note": "About 230 g each, on the bone and with the skin on. The skin gives the fat for the cabbage."},
+    {"id": "sauerkraut", "name": "sauerkraut", "qty": 600, "unit": "g", "group": "Tins and dry goods", "note": "Weight after draining: a 900 g jar holds about 600 g. Choose a plain, sour one made with cabbage and salt, not wine sauerkraut. Some brands contain sulphites, so check the label."},
+    {"id": "porcini", "name": "dried porcini", "qty": 25, "unit": "g", "group": "Tins and dry goods"},
+    {"id": "onion", "name": "large onion", "plural": "large onions", "qty": 2, "unit": "", "group": "Fruit and vegetables"},
+    {"id": "carrot", "name": "carrot", "plural": "carrots", "qty": 2, "unit": "", "group": "Fruit and vegetables"},
+    {"id": "celeriac", "name": "celeriac", "qty": 150, "unit": "g", "group": "Fruit and vegetables", "note": "Weight after peeling."},
+    {"id": "potato", "name": "waxy potatoes", "qty": 400, "unit": "g", "group": "Fruit and vegetables", "note": "Charlotte is a good choice."},
+    {"id": "garlic", "name": "garlic", "qty": 4, "unit": "clove", "group": "Fruit and vegetables"},
+    {"id": "dill", "name": "fresh dill", "qty": 20, "unit": "g", "group": "Fruit and vegetables"},
+    {"id": "soured-cream", "name": "soured cream", "qty": 150, "unit": "g", "group": "Dairy", "note": "The thickest you can find. Smetana with 18% fat or more, from Eastern European shops, is ideal."},
+    {"id": "rye-bread", "name": "dark rye bread", "qty": 6, "unit": "slice", "group": "Bakery"},
+    {"id": "bay", "name": "bay leaf", "plural": "bay leaves", "qty": 2, "unit": "", "group": "Spices"},
+    {"id": "juniper", "name": "juniper berries", "qty": 1, "unit": "tsp", "group": "Spices"},
+    {"id": "allspice", "name": "allspice berry", "plural": "allspice berries", "qty": 5, "unit": "", "group": "Spices"},
+    {"id": "peppercorns", "name": "black peppercorn", "plural": "black peppercorns", "qty": 10, "unit": "", "group": "Spices"},
+    {"id": "salt", "name": "fine salt", "qty": null, "unit": "tsp", "group": "Spices"},
+    {"id": "sugar", "name": "sugar", "qty": null, "unit": "tsp", "group": "Baking"},
+    {"id": "duck-fat", "name": "rendered duck fat", "qty": 3, "unit": "tbsp", "group": "Meat", "buy": false, "note": "Comes from the skin of the duck legs."},
+    {"id": "water", "name": "water", "qty": 2.7, "unit": "l", "group": "Tap", "buy": false}
+  ],
+  "stages": [
+    {
+      "id": "render", "name": "Render the duck fat", "when": "The day before", "after": [],
+      "prep": [
+        {"id": "duck-skin", "ingredient": "duck", "qty": 4, "unit": "", "form": "skin and loose fat only, pulled off and cut into strips"}
+      ],
+      "steps": [
+        {"id": "render-skin", "text": "Put the skin and fat from {duck-skin} in a cold frying pan with a splash of water. Cook over a low heat, stirring now and then. Keep the skinned legs in the fridge.", "until": "the fat has run out and the skin is golden", "timers": [{"label": "Render the duck skin", "seconds": 1500}]},
+        {"id": "strain-fat", "text": "Strain the fat into a small bowl. Leftover fat keeps for roast potatoes.", "tip": "The crisp skin, sprinkled with salt, is the cook's treat. It goes soft in soup, so eat it now."}
+      ]
+    },
+    {
+      "id": "stock", "name": "Make the duck stock", "when": "The day before", "after": ["render"],
+      "prep": [
+        {"id": "fat-stock", "ingredient": "duck-fat", "qty": 1, "unit": "tbsp", "form": "for browning"},
+        {"id": "onion-halved", "ingredient": "onion", "qty": 1, "unit": "", "form": "halved, root left on"},
+        {"id": "carrot-halved", "ingredient": "carrot", "qty": 1, "unit": "", "form": "peeled and halved lengthways"},
+        {"id": "duck-legs", "ingredient": "duck", "qty": 4, "unit": "", "form": "skinned, on the bone", "shared": true},
+        {"id": "celeriac-chunks", "ingredient": "celeriac", "qty": 150, "unit": "g", "form": "peeled and cut into large chunks"},
+        {"id": "water-stock", "ingredient": "water", "qty": 2.3, "unit": "l", "form": "cold, for the stock"},
+        {"id": "bay-stock", "ingredient": "bay", "qty": 2, "unit": ""},
+        {"id": "juniper-stock", "ingredient": "juniper", "qty": 1, "unit": "tsp", "form": "lightly crushed"},
+        {"id": "allspice-stock", "ingredient": "allspice", "qty": 5, "unit": ""},
+        {"id": "peppercorns-stock", "ingredient": "peppercorns", "qty": 10, "unit": ""}
+      ],
+      "steps": [
+        {"id": "brown-vegetables", "text": "Heat {fat-stock} in the large pot over a medium-high heat. Add {onion-halved} and {carrot-halved}, cut sides down, and leave them alone.", "until": "deep brown underneath", "timers": [{"label": "Brown the onion and carrot", "seconds": 480}], "tip": "This gives the broth its amber colour."},
+        {"id": "start-stock", "text": "Add {duck-legs}, {celeriac-chunks} and {water-stock}. Bring slowly to a simmer and skim off the foam, then add {bay-stock}, {juniper-stock}, {allspice-stock} and {peppercorns-stock}. Add no salt: the sauerkraut brings plenty."},
+        {"id": "simmer-duck", "text": "Cover with the lid slightly open and simmer very gently, with only a few bubbles breaking the surface.", "until": "the meat gives way easily to a fork but has not collapsed", "timers": [{"label": "Check the duck legs", "seconds": 7200}], "tip": "Start checking after an hour and a half. A hard boil clouds the broth and makes the duck stringy."},
+        {"id": "pull-duck", "text": "Lift out the legs. When you can handle them, pull the meat off in large pieces. Put it in a shallow container, moisten it with a ladle of stock, then cool, cover and chill it."},
+        {"id": "simmer-bones", "text": "Put the bones back in the pot and simmer gently.", "timers": [{"label": "Simmer the duck bones", "seconds": 2700}]},
+        {"id": "strain-stock", "text": "Strain the stock through the fine sieve into a clean bowl. Throw away the bones, vegetables and spices, then rinse the pot and pour the stock back in."}
+      ]
+    },
+    {
+      "id": "cabbage", "name": "Bake the sauerkraut", "when": "The day before, while the stock simmers", "after": ["render"],
+      "prep": [
+        {"id": "heat-oven", "task": "Heat the oven to 140 °C, 120 °C fan, gas mark 1"},
+        {"id": "porcini-dried", "ingredient": "porcini", "qty": 25, "unit": "g"},
+        {"id": "water-porcini", "ingredient": "water", "qty": 400, "unit": "ml", "form": "just boiled, for soaking"},
+        {"id": "fat-cabbage", "ingredient": "duck-fat", "qty": 2, "unit": "tbsp", "form": "for the cabbage"},
+        {"id": "onion-sliced", "ingredient": "onion", "qty": 1, "unit": "", "form": "finely sliced"},
+        {"id": "carrot-sticks", "ingredient": "carrot", "qty": 1, "unit": "", "form": "peeled and cut into thin sticks"},
+        {"id": "sauerkraut-drained", "ingredient": "sauerkraut", "qty": 600, "unit": "g", "form": "drained and lightly squeezed, brine kept"}
+      ],
+      "steps": [
+        {"id": "soak-porcini", "text": "Cover {porcini-dried} with {water-porcini} and leave to soak.", "timers": [{"label": "Soak the porcini", "seconds": 1800}]},
+        {"id": "strain-porcini", "text": "Lift out the porcini, squeeze them over the bowl, slice them and put them in the fridge. Strain the soaking liquid through muslin or a coffee filter to catch the grit, and keep it."},
+        {"id": "soften-onion", "text": "Heat {fat-cabbage} in the casserole over a medium heat. Add {onion-sliced} and {carrot-sticks} and cook, stirring often.", "until": "soft and golden", "timers": [{"label": "Soften the onion and carrot", "seconds": 600}]},
+        {"id": "fry-sauerkraut", "text": "Taste the sauerkraut. If it is harshly sour, rinse it once and squeeze it. Stir {sauerkraut-drained} into the onion and fry.", "until": "starting to colour at the edges", "timers": [{"label": "Fry the sauerkraut", "seconds": 600}]},
+        {"id": "bake-covered", "text": "Pour in the porcini liquid and bring to a simmer. Cover and bake, stirring once halfway.", "timers": [{"label": "Uncover the sauerkraut", "seconds": 6300}], "tip": "Add a splash of hot water if it looks dry."},
+        {"id": "bake-uncovered", "text": "Take off the lid, stir and bake again.", "until": "very soft, sweet-smelling and a deep tawny brown", "timers": [{"label": "Brown the sauerkraut", "seconds": 1800}], "tip": "This slow bake is what turns sharp sauerkraut into real shchi. If it is still pale, give it 20 minutes more."}
+      ]
+    },
+    {
+      "id": "combine", "name": "Combine and rest overnight", "when": "The day before", "after": ["stock", "cabbage"],
+      "prep": [],
+      "steps": [
+        {"id": "simmer-together", "text": "Bring the stock to a simmer. Add the baked sauerkraut and the sliced porcini, scraping in everything from the casserole, and simmer gently with the lid slightly open.", "timers": [{"label": "Simmer the shchi", "seconds": 1500}]},
+        {"id": "cool-soup", "text": "Divide the soup between wide, shallow containers so that it cools fast. Cover and put it in the fridge within 1 to 2 hours, next to the duck, and leave overnight.", "timers": [{"label": "Put the shchi in the fridge", "seconds": 3600}], "tip": "The night's rest rounds off the sourness, and sets the fat so that you can lift it off."}
+      ]
+    },
+    {
+      "id": "serve", "name": "Finish and serve", "when": "The next day", "after": ["combine"],
+      "prep": [
+        {"id": "potato-chunks", "ingredient": "potato", "qty": 400, "unit": "g", "form": "peeled and cut into 2 cm chunks"},
+        {"id": "salt-taste", "ingredient": "salt", "qty": null, "unit": "tsp", "form": "to taste"},
+        {"id": "sugar-taste", "ingredient": "sugar", "qty": null, "unit": "tsp", "form": "a pinch, only if needed"},
+        {"id": "garlic-chopped", "ingredient": "garlic", "qty": 3, "unit": "clove", "form": "very finely chopped"},
+        {"id": "dill-chopped", "ingredient": "dill", "qty": 15, "unit": "g", "form": "chopped, for the pot"},
+        {"id": "rye-toasted", "ingredient": "rye-bread", "qty": 6, "unit": "slice", "form": "toasted"},
+        {"id": "garlic-rub", "ingredient": "garlic", "qty": 1, "unit": "clove", "form": "halved, for rubbing"},
+        {"id": "cream-serving", "ingredient": "soured-cream", "qty": 150, "unit": "g", "form": "for serving"},
+        {"id": "dill-serving", "ingredient": "dill", "qty": 5, "unit": "g", "form": "chopped, for serving"}
+      ],
+      "steps": [
+        {"id": "boil-potatoes", "text": "Put {potato-chunks} in a pan, cover with cold water and simmer, then drain.", "until": "just tender", "timers": [{"label": "Check the potatoes", "seconds": 720}], "tip": "They cook separately because the acid in the soup would keep them hard."},
+        {"id": "reheat-soup", "text": "Meanwhile, lift most of the set fat off the soup, leaving a little for flavour. Bring the soup to the boil in the large pot, then turn it down to a simmer."},
+        {"id": "add-duck", "text": "Slide in the duck with its jelly and the drained potatoes. Simmer gently, stirring as little as possible.", "until": "the duck is steaming hot all the way through", "timers": [{"label": "Heat the duck through", "seconds": 480}]},
+        {"id": "season", "text": "Taste, then add {salt-taste}. If it is too sharp, add {sugar-taste}. If it tastes flat, add the kept sauerkraut brine a spoonful at a time."},
+        {"id": "steep", "text": "Take the pot off the heat, stir in {garlic-chopped} and {dill-chopped}, cover and leave to stand.", "timers": [{"label": "Let the shchi stand", "seconds": 600}]},
+        {"id": "serve-soup", "text": "Rub {rye-toasted} with {garlic-rub}. Ladle the shchi into deep, warm bowls, giving each a good share of duck. Top with {cream-serving} and {dill-serving}, and serve with the bread."}
+      ]
+    }
+  ],
+  "notes": [
+    "Not test cooked yet. The amounts and times come from comparing published recipes. The oven temperature for the sauerkraut and boiling the potatoes separately are choices made for this version.",
+    "The time includes about 12 hours in the fridge. You can serve it the same day, but let the stock stand first and skim off the fat.",
+    "Some modern recipes add tomato purée. This one leaves it out, so that the broth stays amber and tastes of duck, porcini and cabbage.",
+    "Freezing: shchi was traditionally frozen between cooking and serving. Freeze the soup and the duck before the potatoes go in. Defrost in the fridge and use within 24 hours.",
+    "Leftovers: the duck and soup should be reheated once only, so heat just what you will eat. Keep the rest in the fridge and finish it within 2 days of cooking. Reheat until steaming hot all the way through."
+  ]
+}
